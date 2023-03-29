@@ -1,0 +1,32 @@
+<?php
+/*
+Plugin Name: Reviews Feed
+Plugin URI: http://smashballoon.com/reviews-feed
+Description: Reviews Feeds  allows you to display completely customizable Reviews feeds from many different providers.
+Version: 1.0
+Author: Smash Balloon
+Author URI: http://smashballoon.com/
+Text Domain: reviews-feed
+*/
+
+/*
+Copyright 2023  Smash Balloon  (email: hey@smashballoon.com)
+This program is paid software; you may not redistribute it under any
+circumstances without the expressed written consent of the plugin author.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+*/
+if (!defined('SBRVER')) {
+	define('SBRVER', '1.0');
+}
+
+if (!defined('SBR_LITE')) {
+    define('SBR_LITE', true);
+}
+
+if (!defined('SBR_PLUGIN_BASENAME')) {
+	define('SBR_PLUGIN_BASENAME', plugin_basename(__FILE__));
+}
+
+require 'bootstrap.php';
