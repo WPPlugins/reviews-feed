@@ -19,6 +19,7 @@ use SmashBalloon\Reviews\Common\Migrations\Reviews_Post;
 use SmashBalloon\Reviews\Common\Settings\SBR_Settings_Builder;
 use SmashBalloon\Reviews\Common\Admin\SBR_About_Builder;
 use SmashBalloon\Reviews\Common\Admin\SBR_Support_Builder;
+use SmashBalloon\Reviews\Common\Tooltip_Wizard;
 
 class ServiceContainer extends ServiceProvider
 {
@@ -43,7 +44,8 @@ class ServiceContainer extends ServiceProvider
         SBR_Support_Builder::class,
         SBR_Admin_Notice::class,
         SBR_Plugin_Insltaller::class,
-        SBR_Blocks::class
+        SBR_Blocks::class,
+        Tooltip_Wizard::class
     ];
 
     public function register(): void

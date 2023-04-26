@@ -74,6 +74,7 @@ class SBR_Feed_Builder extends Feed_Builder {
         $builder_data = [
             'nonce' => wp_create_nonce('sbr-admin'),
             'feedsList' => DB::get_feeds_list(),
+            'feedsCount' => DB::feeds_list_count(),
             'apiKeys' => get_option('sbr_apikeys', []),
             'apiKeyLimits' => get_option('sbr_apikeys_limit', []),
             'sourcesList' => $this->get_sources_list(),
@@ -84,8 +85,13 @@ class SBR_Feed_Builder extends Feed_Builder {
             'pluginNotices' => Util::get_plugin_notices(),
             'pluginStatus' => $this->plugin_status->get_statuses(),
             'isPro' => Util::sbr_is_pro(),
-            'upsellContent' => Util::upsell_modal_content()
+            'upsellContent' => Util::upsell_modal_content(),
+            'upsellSidebarCards' => Util::sidebar_upsell_cards()
+
         ];
+        if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
+			$builder_data['manualSourcePopupInit'] = true;
+		}
 
         $newly_retrieved_source_connection_data = Util::maybe_source_connection_data();
         if ( $newly_retrieved_source_connection_data ) {

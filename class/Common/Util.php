@@ -410,11 +410,11 @@ class Util
         $php_ssl = in_array('https', stream_get_wrappers()) ? "Yes" : "No";
 
         $output = '## SITE/SERVER INFO: ##' . "</br>";
-        $output .= 'Plugin Version:' . self::get_whitespace(11) . esc_html( SBR_MENU_SLUG ) . "</br>";
-        $output .= 'Site URL:' . self::get_whitespace(17) . esc_html( site_url() ) . "</br>";
-        $output .= 'Home URL:' . self::get_whitespace(17) . esc_html( home_url() ) . "</br>";
-        $output .= 'WordPress Version:' . self::get_whitespace(8) . esc_html( get_bloginfo('version') ) . "</br>";
-        $output .= 'PHP Version:' . self::get_whitespace(14) . esc_html( PHP_VERSION ) . "</br>";
+        $output .= 'Plugin Version:' . self::get_whitespace(11) . SBR_MENU_SLUG . "</br>";
+        $output .= 'Site URL:' . self::get_whitespace(17) . site_url() . "</br>";
+        $output .= 'Home URL:' . self::get_whitespace(17) . home_url() . "</br>";
+        $output .= 'WordPress Version:' . self::get_whitespace(8) . get_bloginfo('version') . "</br>";
+        $output .= 'PHP Version:' . self::get_whitespace(14) . PHP_VERSION . "</br>";
         $output .= 'Web Server Info:' . self::get_whitespace(10) . esc_html( $_SERVER['SERVER_SOFTWARE'] ) . "</br>";
         $output .= 'PHP allow_url_fopen:' . self::get_whitespace(6) . $allow_url_fopen . "</br>";
         $output .= 'PHP cURL:' . self::get_whitespace(17) . $php_curl . "</br>";
@@ -440,7 +440,7 @@ class Util
 
         foreach ($plugins as $plugin_path => $plugin) {
             if (in_array($plugin_path, $active_plugins)) {
-                $output .= esc_html( $plugin['Name'] ) . ': ' . esc_html( $plugin['Version'] ) . "</br>";
+                $output .= $plugin['Name'] . ': ' . $plugin['Version'] . "</br>";
             }
         }
 
@@ -531,7 +531,7 @@ class Util
         $output = '## SOURCES: ## </br>';
         $source_list = SBR_Sources::get_sources_list();
         foreach ($source_list as $feed) {
-            $output .= esc_html( $feed['name'] ) . ' ( ' . esc_html( strtoupper( $feed['provider'] ) ). ' => ' . esc_html( $feed['account_id'] ) . ' )';
+            $output .= $feed['name'] . ' ( ' . strtoupper( $feed['provider'] ) . ' => ' . $feed['account_id'] . ' )';
             $output .= '</br>';
         }
         $output .= '</br>';
@@ -552,7 +552,7 @@ class Util
         $api_keys = get_option('sbr_apikeys', []);
 
         foreach ($api_keys as $id => $api) {
-            $output .= esc_html( ucfirst( $id ) ) . ' => ' . esc_html( $api );
+            $output .= ucfirst( $id ) . ' => ' . $api;
             $output .= '</br>';
         }
         $output .= '</br>';
@@ -764,7 +764,6 @@ class Util
         if ($include_default === false) {
             array_shift($languages);
         }
-
         return $languages;
     }
 
@@ -800,7 +799,8 @@ class Util
      *
      * @return array
      */
-    public static function upsell_modal_content() {
+    public static function upsell_modal_content()
+    {
         if(Util::sbr_is_pro()){
             return [];
         }
@@ -940,7 +940,45 @@ class Util
                 'includeContent' => true
             ]
         ];
+    }
 
-
+    /**
+     * Get List of Upsell Sidebar Cards
+     *
+     * @since 1.1
+     *
+     * @return array
+     */
+    public static function sidebar_upsell_cards()
+    {
+        if(Util::sbr_is_pro()){
+            return [];
+        }
+        return [
+            [
+                'heading' => __('Display images', 'sb-reviews'),
+                'description' => __('With the Pro version enable images like avatars and review  photos', 'sb-reviews'),
+                'image'     => 'upswidget-images.png',
+                'modal' => 'authorImageModal'
+            ],
+            [
+                'heading' => __('Get carousel layout', 'sb-reviews'),
+                'description' => __('Show your reviews in a neat carousel with Review Feed Pro', 'sb-reviews'),
+                'image'     => 'upswidget-carousel.png',
+                'modal' => 'carouselModal'
+            ],
+            [
+                'heading' => __('Change your feed style with one-click templates!', 'sb-reviews'),
+                'description' => __('Over 12 templates to choose from', 'sb-reviews'),
+                'image'     => 'upswidget-templates.png',
+                'modal' => 'templateModal'
+            ],
+            [
+                'heading' => __('Only show selected reviews with Moderation mode', 'sb-reviews'),
+                'description' => __('Hide or show only certain reviews', 'sb-reviews'),
+                'image'     => 'upswidget-moderation.png',
+                'modal' => 'moderationModal'
+            ]
+        ];
     }
 }

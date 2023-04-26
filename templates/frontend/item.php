@@ -12,7 +12,7 @@ $item_classes = $this->item_classes( $post );
 <div class="sb-post-item-wrap sb-new <?php echo esc_attr( $item_classes ); ?>">
 	<div class="sb-post-item">
 		<span class="sb-item-provider-icon">
-			<img src="<?php echo esc_html( $this->provider_icon_url( $post, $settings ) ); ?>" alt="<?php echo esc_attr( $this->parser->get_provider_name( $post ) ); ?>" />
+			<img src="<?php echo esc_html( $this->provider_icon_url( $post, $settings ) ); ?>" alt="<?php echo esc_html( $this->parser->get_provider_name( $post ) ); ?>" />
 		</span>
 		<?php $this->render_post_elements( $post ); ?>
 	</div>

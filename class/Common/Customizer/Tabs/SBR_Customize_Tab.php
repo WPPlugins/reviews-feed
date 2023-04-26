@@ -678,6 +678,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
 
                                 ]
                             ],
+                            /*
                             [//Button Icon
                                 'type'      => 'group',
                                 'id'        => 'button_icon_gr',
@@ -686,6 +687,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
 
                                 ]
                             ],
+                            */
                             [//Button Text
                                 'type'      => 'group',
                                 'id'        => 'button_text_gr',

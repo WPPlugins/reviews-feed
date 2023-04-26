@@ -21,7 +21,7 @@ class FeedDisplay {
 
 	public function with_wrap() {
 		$header_data = $this->feed->get_header_data();
-		$header_data = is_array( $header_data ) && sizeof( $header_data ) >= 1 ? $header_data[0] : $header_data;
+		$header_data = is_array( $header_data ) ? $header_data : [];
 		$posts = $this->feed->get_post_set_page();
 		$feed_id = $this->feed->get_feed_id();
 		$shortcode_atts = '{}';
@@ -189,7 +189,7 @@ class FeedDisplay {
 		$return = '';
 		for ( $i = 0; $i < 5 ; $i++ ) {
 			$iconClass = $star_rating - $i < 1 ? ' sb-item-rating-icon-dimmed' : '';
-			if($star_rating - $i === 0.5 ){
+			if($star_rating - $i < 1 && $star_rating - $i >= 0.5){
 				$return .= '<span class="sb-feed-item-icon sb-feed-item-icon-half">
                     <span class="sb-feed-header-icon sb-item-rating-icon-dimmed">' . DisplayElements::get_star_icon() . '</span>
                     <span class="sb-item-rating-icon-halfdimmed">' . DisplayElements::get_star_icon() . '</span>

@@ -211,11 +211,11 @@ class Feed
 			return array();
 		}
 		$remote_header_data = $this->get_remote_header_data($settings);
-		if (!empty($remote_header_data) ) {
+		if (!empty($remote_header_data) && isset($remote_header_data[0]) && isset($remote_header_data[0]['info']) ) {
 			$persistent_business_data_cache = new BusinessDataCache();
 			$persistent_business_data_cache->update_data($settings['sources'][0]['provider'], $remote_header_data[0]['info']['id'], $remote_header_data);
 			$this->feed_cache->update_or_insert('header', json_encode($remote_header_data));
-		}
+        }
 
 
 		return $remote_header_data;
@@ -229,12 +229,21 @@ class Feed
 		return $this->api_request($settings['sources']);
 	}
 
-	public function get_remote_header_data($settings)
+	public function get_remote_header_data_old($settings)
 	{
 		if (empty($settings['sources'])) {
 			return array();
 		}
 		$needed = array($settings['sources'][0]);
+		return $this->api_request($needed, 'sources');
+	}
+
+    public function get_remote_header_data($settings)
+	{
+		if (empty($settings['sources'])) {
+			return array();
+		}
+		$needed = $settings['sources'];
 		return $this->api_request($needed, 'sources');
 	}
 
@@ -382,7 +391,6 @@ class Feed
 
     protected function get_db_lang($provider_id)
     {
-
         $settings = $this->get_settings();
         if ('google' === $this->provider_for_provider_id($provider_id)) {
             return $settings['apiCallLanguage'];
@@ -390,6 +398,7 @@ class Feed
 
         return '';
     }
+
 
 	protected function provider_for_provider_id( $provider_id ) {
 		foreach ( $this->settings['sources'] as $single_source ) {

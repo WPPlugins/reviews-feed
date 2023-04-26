@@ -400,7 +400,7 @@ function sbr_get_fb_connection_urls( $is_settings = false ) {
 	$admin_url_state = ($is_settings) ? admin_url('admin.php?page=sbr-settings') : admin_url('admin.php?page=sbr');
 	//If the admin_url isn't returned correctly then use a fallback
 	if ($admin_url_state == '/wp-admin/admin.php?page=sbr' || $admin_url_state == '/wp-admin/admin.php?page=sbr&tab=configuration') {
-		$admin_url_state = "http://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+		$admin_url_state = esc_url( "http://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]" );
 	}
 	$sb_admin_email = get_option('admin_email');
 	$urls['page']  = 'https://connect.smashballoon.com/auth/fb/?wordpress_user=' . $sb_admin_email . '&vn=' . SBRVER . '&v=pro&prod=reviews&state=';

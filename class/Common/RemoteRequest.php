@@ -45,7 +45,6 @@ class RemoteRequest {
             $args['language'] = $this->args['language'];
         }
 
-
         $settings = new SettingsManagerService();
 
         $relay    = new SBRelay( $settings );

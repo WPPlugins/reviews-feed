@@ -3,7 +3,7 @@ Contributors: smashballoon, craig-at-smash-balloon, am, smub
 Tags: Google reviews, reviews, ratings, yelp, Google business
 Requires at least: 4.1
 Tested up to: 6.2
-Stable tag: 1.0
+Stable tag: 1.0.1
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -192,3 +192,11 @@ We understand that sometimes you need help, have issues or just have questions. 
 * Choose a language for your Google reviews content to display in or leave reviews untranslated.
 * Collect and permanently store new Google reviews and Yelp reviews over time. Use our feature to load more reviews on the page.
 * Encourage visitors to leave their own reviews with a link to Google or Yelp to rate your business.
+
+== Changelog ==
+= 1.0.1 =
+* Fix: Fixed PHP error "undefined index" when header data was not available for a feed.
+* Fix: Changed relative file paths to absolute paths to prevent rare fatal PHP error when activating.
+
+= 1.0 =
+* New: Launched Reviews Feed!

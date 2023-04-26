@@ -65,7 +65,7 @@ class SBR_Support_Builder extends Support_Builder
 			    'content'       => [
 				    [
 					    'text' => __('Getting Started with Reviews Feed', 'sb-reviews'),
-					    'link' => 'https://smashballoon.com/doc/how-to-create-a-feed-using-the-free-reviews-feed-wordpress-plugin/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Create a Feed'
+					    'link' => 'https://smashballoon.com/docs/getting-started/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Create a Feed'
 				    ],
 				    [
 					    'text' => __('How to Create a Yelp API Key', 'sb-reviews'),
@@ -78,7 +78,7 @@ class SBR_Support_Builder extends Support_Builder
 			    ],
 			    'button' => [
 				    'text' => __('More help on Getting started', 'sb-reviews'),
-				    'link' => 'https://smashballoon.com/doc/how-to-create-a-feed-using-the-free-reviews-feed-wordpress-plugin/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Getting Started'
+				    'link' => 'https://smashballoon.com/docs/getting-started/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Getting Started'
 			    ]
 		    ],
 		    [
@@ -88,7 +88,7 @@ class SBR_Support_Builder extends Support_Builder
 			    'content' => [
 				    [
 					    'text' => __('Guide to GDPR Compliance', 'sb-reviews'),
-					    'link' => 'https://smashballoon.com/doc/reviews-feed--gdpr-compliance/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=GDPR Compliance'
+					    'link' => 'https://smashballoon.com/docs/reviews-feed--gdpr-compliance/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=GDPR Compliance'
 				    ],
 				    [
 					    'text' => __('How to Resolve Error Messages', 'sb-reviews'),
@@ -115,7 +115,7 @@ class SBR_Support_Builder extends Support_Builder
 				    ],
 				    [
 					    'text' => __('License Tiers Explained (additional review providers)', 'sb-reviews'),
-					    'link' => 'https://smashballoon.com/doc/license-tiers-explained/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=License Tiers Explained'
+					    'link' => 'https://smashballoon.com/docs/license-tiers-explained/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=License Tiers Explained'
 				    ],
 				    [
 					    'text' => __('How do I Embed My Feed Directly in a Template?', 'sb-reviews'),
@@ -129,6 +129,7 @@ class SBR_Support_Builder extends Support_Builder
 		    ]
 	    ];
     }
+
 
 
     public function get_support_info(){

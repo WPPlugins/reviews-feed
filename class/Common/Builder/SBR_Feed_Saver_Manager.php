@@ -8,18 +8,13 @@
 namespace SmashBalloon\Reviews\Common\Builder;
 
 use SmashBalloon\Reviews\Common\Customizer\DB;
-use SmashBalloon\Reviews\Common\Integrations\Providers\Facebook;
 use SmashBalloon\Reviews\Common\Integrations\Providers\Google;
-use SmashBalloon\Reviews\Common\Integrations\Providers\TripAdvisor;
 use SmashBalloon\Reviews\Common\Integrations\Providers\Yelp;
 use SmashBalloon\Reviews\Common\Integrations\SBRelay;
 use SmashBalloon\Reviews\Common\Services\SettingsManagerService;
 use SmashBalloon\Reviews\Common\Traits\SBR_Feed_Templates_Settings;
-use SmashBalloon\Reviews\Common\Utils\AjaxUtil;
 use SmashBalloon\Reviews\Common\Util;
 use SmashBalloon\Reviews\Common\FeedCache;
-use SmashBalloon\Reviews\Common\Integrations\Providers\BaseProvider;
-use SmashBalloon\Reviews\Pro\Feed;
 
 
 class SBR_Feed_Saver_Manager {
@@ -35,14 +30,18 @@ class SBR_Feed_Saver_Manager {
         add_action('wp_ajax_sbr_feed_saver_manager_duplicate_feed', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'duplicate_feed'));
         add_action('wp_ajax_sbr_feed_saver_manager_delete_feeds', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'delete_feed'));
         add_action('wp_ajax_sbr_feed_saver_manager_fly_preview', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'feed_customizer_fly_preview'));
+        add_action('wp_ajax_sbr_feed_saver_manager_start_moderation_mode', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'start_moderation_mode'));
 
 
         add_action('wp_ajax_sbr_feed_saver_manager_add_source', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'add_source'));
+        add_action('wp_ajax_sbr_feed_saver_manager_add_facebook_souce', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'add_facebook_souce'));
+        add_action('wp_ajax_sbr_feed_saver_manager_connect_manual_facebook', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'add_manual_facebook_souce'));
         add_action('wp_ajax_sbr_feed_saver_manager_delete_source', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'delete_souce'));
         add_action('wp_ajax_sbr_feed_saver_manager_update_api_key', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'update_api_key'));
 		add_action('wp_ajax_sbr_import_feed_settings', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'import_feed_settings'));
 		add_action('wp_ajax_sbr_clear_all_caches', array('SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'clear_all_caches'));
 
+		add_action( 'wp_ajax_sbr_feed_saver_manager_get_feed_list_page', array( 'SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager', 'get_feed_list_page' ) );
 
     }
 
@@ -81,6 +80,8 @@ class SBR_Feed_Saver_Manager {
 
         $update_feed = isset($settings_data['update_feed']) ? true : false;
         unset($settings_data['update_feed'] );
+
+		$settings_data = self::sanitize_settings( $settings_data );
 
         //Check if New
         if ( $is_new_feed ) {
@@ -123,7 +124,7 @@ class SBR_Feed_Saver_Manager {
                 $feed_cache->clear('all');
                 $feed_cache->clear('posts');
                 if (isset($_POST['get_posts']) && $_POST['get_posts'] == true) {
-                    $feed = Util::sbr_is_pro() ? new Feed($settings_data, $feed_id, $feed_cache) : new \SmashBalloon\Reviews\Common\Feed($settings_data, $feed_id, $feed_cache);
+                    $feed = Util::sbr_is_pro() ? new \SmashBalloon\Reviews\Pro\Feed($settings_data, $feed_id, $feed_cache) : new \SmashBalloon\Reviews\Common\Feed($settings_data, $feed_id, $feed_cache);
 
                     $feed->init();
                     $feed->get_set_cache();
@@ -162,6 +163,7 @@ class SBR_Feed_Saver_Manager {
 
         $feeds_id = json_decode( stripslashes( $_POST['feeds_ids'] ) );
 		if ( ! empty( $feeds_id ) && is_array( $feeds_id ) ) {
+			$feeds_id = array_map( 'absint', $feeds_id );
             DB::delete_feeds_query( $feeds_id );
 		}
 	}
@@ -204,48 +206,19 @@ class SBR_Feed_Saver_Manager {
                 'posts' => []
             ];
 			$preview_settings = json_decode(stripslashes($_POST['previewSettings']), true);
-			$sanitized_values = array();
-			foreach ($preview_settings as $key => $value) {
-				if (is_bool( $value )) {
-					// already a safe value
-					$sanitized_values[ $key ] = $value;
-				} elseif (is_int( $value )) {
-					// already a safe value
-					$sanitized_values[ $key ] = $value;
-				} elseif (is_array( $value )) {
-					if (empty( $value )) {
-						$sanitized_values[ $key ] = array();
-					} else {
-						foreach ($value as $key2 => $item) {
-							if (is_bool( $item )) {
-								// already a safe value
-								$sanitized_values[ $key ][ $key2 ] = $item;
-							} elseif (is_int( $item )) {
-								// already a safe value
-								$sanitized_values[ $key ][ $key2 ] = $item;
-							} else {
-								$sanitized_values[ $key ][ $key2 ] = sanitize_text_field( $item );
-							}
-						}
-					}
+			$preview_settings = self::sanitize_settings( $preview_settings );
 
-				} else {
-					$sanitized_values[ $key ] = sanitize_text_field( $value );
-				}
-			}
-			$preview_settings = $sanitized_values;
-
-            $feed_id = filter_var($_POST['feedID'], FILTER_VALIDATE_INT);
+            $feed_id = absint( $_POST['feedID'] );
             $feed_cache = new FeedCache($feed_id, 30000);
             $feed_cache->clear('posts');
-            $feed = Util::sbr_is_pro() ? new Feed( $preview_settings , $feed_id, $feed_cache) : new \SmashBalloon\Reviews\Common\Feed($preview_settings, $feed_id, $feed_cache);
+            $feed = Util::sbr_is_pro() ? new \SmashBalloon\Reviews\Pro\Feed( $preview_settings , $feed_id, $feed_cache) : new \SmashBalloon\Reviews\Common\Feed($preview_settings, $feed_id, $feed_cache);
             $feed->init();
 
             $feed->get_set_cache();
             $posts            = $feed->get_post_set_page();
 
             $feed_id          = absint( $_POST['feedID'] );
-			$feed_name        = sanitize_text_field( wp_unslash( $_POST['feedName'] ) );
+			$feed_name        = sanitize_text_field( wp_unslash($_POST['feedName'] ) );
 
             if ( isset( $posts['data'] ) ) {
                 $posts = $posts['data'];
@@ -279,6 +252,42 @@ class SBR_Feed_Saver_Manager {
 	}
 
     /**
+	 * Used to Start the Moderation Mode & retrieve Reviews
+	 *
+	 *
+	 *
+	 * @since 1.0
+	 */
+	public static function start_moderation_mode() {
+        check_ajax_referer('sbr-admin', 'nonce');
+
+        if (!sbr_current_user_can('manage_reviews_feed_options')) {
+            wp_send_json_error();
+        }
+		if ( isset( $_POST['feedID'] ) && isset( $_POST['previewSettings'] ) ) {
+			$preview_settings = json_decode(stripslashes($_POST['previewSettings']), true);
+			$preview_settings = self::sanitize_settings( $preview_settings );
+            $feed_id = absint($_POST['feedID'] );
+
+            $preview_settings['numPostDesktop'] = 100;
+            $preview_settings['numPostTablet'] = 100;
+            $preview_settings['numPostMobile'] = 100;
+
+            $feed = Util::sbr_is_pro() ? new \SmashBalloon\Reviews\Pro\Feed( $preview_settings , $feed_id, new FeedCache($feed_id, 30000)) : new \SmashBalloon\Reviews\Common\Feed($preview_settings, $feed_id, new FeedCache($feed_id, 30000));
+            $feed->init();
+            $posts = $feed->get_posts_for_moderation();
+
+            echo sbr_json_encode(
+                [
+                    'posts' => $posts
+                ]
+            );
+		}
+		wp_die();
+	}
+
+
+    /**
     * Used to Add Sources
     *
     *
@@ -296,11 +305,11 @@ class SBR_Feed_Saver_Manager {
         if ( isset( $_POST['provider'] ) && isset( $_POST['providerIdUrl'] ) ) {
 
             if( isset( $_POST['apiKey'] ) && !empty( $_POST['apiKey'] ) && $_POST['apiKey'] !== null ){
-				$data = array(
-					'provider' => sanitize_text_field( $_POST['provider'] ),
-					'providerIdUrl' => sanitize_text_field( $_POST['providerIdUrl'] ),
-					'apiKey' => sanitize_text_field( $_POST['apiKey'] ),
-				);
+	            $data = array(
+		            'provider' => sanitize_text_field( $_POST['provider'] ),
+		            'providerIdUrl' => sanitize_text_field( $_POST['providerIdUrl'] ),
+		            'apiKey' => sanitize_text_field( $_POST['apiKey'] ),
+	            );
                 $return = self::process_source_apikey( $data );
             }
             echo sbr_json_encode(
@@ -310,6 +319,113 @@ class SBR_Feed_Saver_Manager {
         wp_die();
     }
 
+    /**
+    * Used to Add Facebook Sources
+    *
+    *
+    *
+    * @since 1.0
+    */
+    public static function add_facebook_souce()
+    {
+        check_ajax_referer('sbr-admin', 'nonce');
+
+        if (!sbr_current_user_can('manage_reviews_feed_options')) {
+            wp_send_json_error();
+        }
+
+        if( isset( $_POST['selectedFacebookPages'] ) && ! empty( $_POST['selectedFacebookPages'] )){
+            $relay = new SBRelay(new SettingsManagerService());
+            $facebook = new \SmashBalloon\Reviews\Pro\Integrations\Providers\Facebook($relay);
+
+            $selected_facebook_pages = json_decode( stripslashes( $_POST['selectedFacebookPages'] ), true );
+            foreach ( $selected_facebook_pages as $page ) {
+	            $page['id'] = sanitize_text_field( $page['id'] );
+	            $page['access_token'] = sanitize_text_field( $page['access_token'] );
+
+                $relay_args = [
+                    'place_id' => $page['id'],
+                    'api_key' => $page['access_token']
+                ];
+                $info = $facebook->getSourcesInfo( $relay_args );
+                if( $info !== false ) {
+                    $info = json_decode($info, true);
+                    //Checks if there is an error
+                    if( isset( $info['error'] ) ){
+                        return $info;
+                    }
+                    $info['info']['provider'] = 'facebook';
+                    $info['info']['access_token'] = $page['access_token'];
+
+                    SBR_Sources::update_or_insert($info['info']);
+                }
+            }
+        }
+
+        echo sbr_json_encode(
+            [
+                'sourcesList' => SBR_Sources::get_sources_list()
+            ]
+        );
+        wp_die();
+    }
+
+    /**
+    * Used to Add Manual Facebook Source
+    *
+    *
+    *
+    * @since 1.0
+    */
+    public static function add_manual_facebook_souce()
+    {
+        check_ajax_referer('sbr-admin', 'nonce');
+
+        if (!sbr_current_user_can('manage_reviews_feed_options')) {
+            wp_send_json_error();
+        }
+
+        if(
+            isset( $_POST['pageType'] ) && ! empty( $_POST['pageType'] ) &&
+            isset( $_POST['pageId'] ) && ! empty( $_POST['pageId'] ) &&
+            isset( $_POST['pageToken'] ) && ! empty( $_POST['pageToken'] )
+        )
+        {
+            $relay = new SBRelay(new SettingsManagerService());
+            $facebook = new \SmashBalloon\Reviews\Pro\Integrations\Providers\Facebook($relay);
+
+            $page_id  = sanitize_text_field( $_POST['pageId'] );
+            $access_token = sanitize_text_field( $_POST['pageToken'] );
+
+            $relay_args = [
+                'place_id' => $page_id,
+                'api_key' => $access_token
+            ];
+            $info = $facebook->getSourcesInfo( $relay_args );
+            if( $info !== false ) {
+                $info = json_decode($info, true);
+                //Checks if there is an error
+                if( isset( $info['error'] ) || !isset( $info['info'] )){
+                    echo sbr_json_encode([ 'error' => true ]);
+                    wp_die();
+                }
+                $info['info']['provider'] = 'facebook';
+                $info['info']['access_token'] = $access_token;
+                SBR_Sources::update_or_insert($info['info']);
+                echo sbr_json_encode(
+                    [
+                        'sourcesList' => SBR_Sources::get_sources_list()
+                    ]
+                );
+            } elseif( isset( $info['error'] ) || !isset( $info['info'] )) {
+                echo sbr_json_encode([ 'error' => true ]);
+            }
+        }
+
+
+
+        wp_die();
+    }
 
     /**
     * Used to Add Sources
@@ -345,11 +461,11 @@ class SBR_Feed_Saver_Manager {
                     $info = $yelp->removeSource($relay_args);
                 break;
                 case 'tripadvisor':
-                    $tripadvisor = new TripAdvisor($relay);
+                    $tripadvisor = new \SmashBalloon\Reviews\Pro\Integrations\Providers\TripAdvisor($relay);
                     $info = $tripadvisor->removeSource($relay_args);
                 break;
                 case 'facebook':
-                    $tripadvisor = new Facebook($relay);
+                    $tripadvisor = new \SmashBalloon\Reviews\Pro\Integrations\Providers\Facebook($relay);
                     $info = $tripadvisor->removeSource($relay_args);
                     break;
             }
@@ -423,7 +539,7 @@ class SBR_Feed_Saver_Manager {
      * @since 1.0
      */
     public static function process_source_apikey( $data ){
-        $key_name = $data['provider'] . '_api_key';
+        $key_name = sanitize_key( $data['provider'] ) . '_api_key';
         $provider = isset( $data['provider'] ) ? $data['provider'] : false;
         $api_keys = get_option('sbr_apikeys', []);
         $relay_args = [];
@@ -438,7 +554,7 @@ class SBR_Feed_Saver_Manager {
 	        }            //Check if we need to add the API Key
             if( isset( $data['apiKey'] ) && !empty( $data['apiKey'] ) && !is_null($data['apiKey']) && $data['apiKey'] !== 'null'){
                 $relay_args['api_key'] = $data['apiKey'];
-            } elseif( isset( $api_keys[ $provider ] ) && !empty($api_keys[ $provider]) && $api_keys[ $provider ] !== null){
+            }elseif( isset( $api_keys[ $provider ] ) && !empty($api_keys[ $provider]) && $api_keys[ $provider ] !== null){
                 $relay_args['api_key'] = $api_keys[ $provider ];
             }
 
@@ -468,7 +584,7 @@ class SBR_Feed_Saver_Manager {
                     $info = $yelp->getSourcesInfo($relay_args);
                 break;
                 case 'tripadvisor':
-                    $tripadvisor = new TripAdvisor($relay);
+                    $tripadvisor = new \SmashBalloon\Reviews\Pro\Integrations\Providers\TripAdvisor($relay);
                     $info = $tripadvisor->getSourcesInfo($relay_args);
                 break;
             }
@@ -531,7 +647,7 @@ class SBR_Feed_Saver_Manager {
 		        'provider' => sanitize_text_field( $_POST['provider'] ),
 		        'apiKey' => sanitize_text_field( $_POST['apiKey'] ),
 	        );
-            $return = self::process_source_apikey($data);
+            $return = self::process_source_apikey( $data );
         }
         echo sbr_json_encode(
             $return
@@ -791,21 +907,13 @@ class SBR_Feed_Saver_Manager {
         if (function_exists('sg_cachepress_purge_cache')) {
             sg_cachepress_purge_cache();
         }
-        // Litespeed Cache
-        if (method_exists('LiteSpeed_Cache_API', 'purge')) {
-            LiteSpeed_Cache_API::purge('esi.reviews-feed');
-        }
+
         if (class_exists('W3_Plugin_TotalCacheAdmin')) {
             $plugin_totalcacheadmin = & w3_instance('W3_Plugin_TotalCacheAdmin');
             $plugin_totalcacheadmin->flush_all();
         }
         if (function_exists('rocket_clean_domain')) {
             rocket_clean_domain();
-        }
-
-        if (class_exists('autoptimizeCache')) {
-            /* Clear autoptimize */
-            autoptimizeCache::clearall();
         }
 
         if (has_action('litespeed_purge_all')) {
@@ -818,5 +926,59 @@ class SBR_Feed_Saver_Manager {
         wp_die();
     }
 
+	public static function sanitize_settings( $raw_settings ) {
+		$sanitized_values = array();
+		foreach ($raw_settings as $key => $value) {
+			if (is_bool( $value )) {
+				// already a safe value
+				$sanitized_values[ $key ] = $value;
+			} elseif (is_int( $value )) {
+				// already a safe value
+				$sanitized_values[ $key ] = $value;
+			} elseif (is_array( $value )) {
+				if (empty( $value )) {
+					$sanitized_values[ $key ] = array();
+				} else {
+					foreach ($value as $key2 => $item) {
+						if (is_bool( $item )) {
+							// already a safe value
+							$sanitized_values[ $key ][ $key2 ] = $item;
+						} elseif (is_int( $item )) {
+							// already a safe value
+							$sanitized_values[ $key ][ $key2 ] = $item;
+						} else {
+							$sanitized_values[ $key ][ $key2 ] = sanitize_text_field( $item );
+						}
+					}
+				}
+
+			} else {
+				$sanitized_values[ $key ] = sanitize_text_field( $value );
+			}
+		}
+
+		return $sanitized_values;
+	}
+
+
+    /**
+	 * Get a list of feeds with a limit and offset like a page
+	 *
+	 * @since 1..1
+	 */
+	public static function get_feed_list_page()
+    {
+		check_ajax_referer('sbr-admin', 'nonce');
+
+        if (!sbr_current_user_can('manage_reviews_feed_options')) {
+            wp_send_json_error();
+        }
+
+		$args = array( 'page' => (int)sanitize_text_field( wp_unslash( $_POST['page'] ) ) );
+		$feeds_data = DB::get_feeds_list($args);
+
+        echo wp_json_encode($feeds_data);
+        wp_die();
+	}
 
 }

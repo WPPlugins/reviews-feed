@@ -1,9 +1,6 @@
 <?php
 
 if (!defined('SBR_DBVERSION')) {
-	// composer autoload
-	include 'vendor/autoload.php';
-
 	define('SBR_DBVERSION', '1.0');
 }
 
@@ -19,10 +16,6 @@ if (!defined('SBR_PLUGIN_URL')) {
 	define('SBR_PLUGIN_URL', plugin_dir_url(__FILE__));
 }
 
-
-if (!defined('SBR_PLUGIN_DIR')) {
-	define('SBR_PLUGIN_DIR', plugin_dir_path(__FILE__));
-}
 
 if (!defined('SBR_REST_DOMAIN')) {
 	define('SBR_REST_DOMAIN', 'SBR/v1');
@@ -119,11 +112,11 @@ if ( ! defined( 'SBR_STORE_URL' ) ) {
 if ( ! defined( 'SBR_PLUGIN_NAME' ) ) {
 	define( 'SBR_PLUGIN_NAME', 'Reviews Feed Pro' );
 }
-include_once trailingslashit(SBR_PLUGIN_DIR) . 'class/sbr-functions.php';
+require_once trailingslashit(SBR_PLUGIN_DIR) . 'vendor/autoload.php';
+require_once trailingslashit(SBR_PLUGIN_DIR) . 'class/sbr-functions.php';
 
 //Customizer container config
 $customizerContainer = \Smashballoon\Customizer\V2\Container::getInstance();
 $customizerContainer->set(\Smashballoon\Customizer\V2\Config\Proxy::class, new \SmashBalloon\Reviews\Common\Builder\Config\Proxy());
 $serviceContainerClass = SmashBalloon\Reviews\Common\Util::sbr_is_pro() ? \SmashBalloon\Reviews\Pro\ServiceContainer::class : \SmashBalloon\Reviews\Common\ServiceContainer::class;
 $commonServiceContainer = \SmashBalloon\Reviews\Common\Container::get_instance()->get($serviceContainerClass)->register();
-

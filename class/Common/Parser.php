@@ -77,17 +77,32 @@ class Parser {
 		return '';
 	}
 
-	public function get_average_rating( $business ) {
-		if ( ! empty( $business['info']['rating'] ) ) {
-			return $business['info']['rating'];
-		}
+	public function get_average_rating($businesses) {
+        if(is_array($businesses)){
+            $average_rating = 0;
+            $number = 0;
+            foreach ($businesses as $business) {
+                if ( ! empty( $business['info']['rating'] ) ) {
+                    $average_rating += floatval($business['info']['rating']);
+                    $number+=1;
+                }
+            }
+            $number = $number === 0 ? 1 : $number;
+            return round($average_rating/$number, 1);
+        }
 		return '';
 	}
 
-	public function get_num_ratings( $business ) {
-		if ( ! empty( $business['info']['total_rating'] ) ) {
-			return $business['info']['total_rating'];
-		}
+	public function get_num_ratings( $businesses ) {
+        if(is_array($businesses)){
+            $total_rating = 0;
+            foreach ($businesses as $business) {
+                if ( ! empty( $business['info']['total_rating'] ) ) {
+                    $total_rating += intval($business['info']['total_rating']);
+                }
+            }
+            return $total_rating;
+        }
 		return '';
 	}
 

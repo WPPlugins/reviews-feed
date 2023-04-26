@@ -72,6 +72,9 @@ class SBR_Settings_Builder extends Settings_Builder {
             'assetsURL' => SB_COMMON_ASSETS,
             'upsellContent' => Util::upsell_modal_content()
         ];
+        if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
+			$settings_data['manualSourcePopupInit'] = true;
+		}
         $newly_retrieved_source_connection_data = Util::maybe_source_connection_data();
         if ($newly_retrieved_source_connection_data) {
             $settings_data['newSourceData'] = $newly_retrieved_source_connection_data;
