@@ -46,6 +46,7 @@ class SBR_About_Builder extends About_Builder
             'assetsURL' => SB_COMMON_ASSETS,
             'plugins' => Util::get_plugins_info(),
             'recommendedPlugins' => Util::get_smashballoon_recommended_plugins_info(),
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
         ];
 
         return $aboutus_data;

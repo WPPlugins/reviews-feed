@@ -121,8 +121,8 @@ class SBR_Feed_Saver_Manager {
             }
             else {
                 $feed_cache = new FeedCache($feed_id);
-                $feed_cache->clear('all');
-                $feed_cache->clear('posts');
+                #$feed_cache->clear('all');
+               # $feed_cache->clear('posts');
                 if (isset($_POST['get_posts']) && $_POST['get_posts'] == true) {
                     $feed = Util::sbr_is_pro() ? new \SmashBalloon\Reviews\Pro\Feed($settings_data, $feed_id, $feed_cache) : new \SmashBalloon\Reviews\Common\Feed($settings_data, $feed_id, $feed_cache);
 
@@ -434,7 +434,8 @@ class SBR_Feed_Saver_Manager {
     *
     * @since 1.0
     */
-    public static function delete_souce(){
+    public static function delete_souce()
+    {
         check_ajax_referer('sbr-admin', 'nonce');
 
         if (!sbr_current_user_can('manage_reviews_feed_options')) {
@@ -465,8 +466,16 @@ class SBR_Feed_Saver_Manager {
                     $info = $tripadvisor->removeSource($relay_args);
                 break;
                 case 'facebook':
-                    $tripadvisor = new \SmashBalloon\Reviews\Pro\Integrations\Providers\Facebook($relay);
-                    $info = $tripadvisor->removeSource($relay_args);
+                    $facebook = new \SmashBalloon\Reviews\Pro\Integrations\Providers\Facebook($relay);
+                    $info = $facebook->removeSource($relay_args);
+                    break;
+                case 'trustpilot':
+                    $trustpilot = new \SmashBalloon\Reviews\Pro\Integrations\Providers\TrustPilot($relay);
+                    $info = $trustpilot->removeSource($relay_args);
+                    break;
+                case 'wordpress.org':
+                    $WordpressOrg = new \SmashBalloon\Reviews\Pro\Integrations\Providers\WordpressOrg($relay);
+                    $info = $WordpressOrg->removeSource($relay_args);
                     break;
             }
         }
@@ -538,7 +547,8 @@ class SBR_Feed_Saver_Manager {
      *
      * @since 1.0
      */
-    public static function process_source_apikey( $data ){
+    public static function process_source_apikey( $data )
+    {
         $key_name = sanitize_key( $data['provider'] ) . '_api_key';
         $provider = isset( $data['provider'] ) ? $data['provider'] : false;
         $api_keys = get_option('sbr_apikeys', []);
@@ -547,11 +557,27 @@ class SBR_Feed_Saver_Manager {
 
         if( $provider !== false ){
             //If there is no providerIdUrl set, then the call is just for checking the API KEY
-	        if ( $provider === 'tripadvisor' ) {
-		        $relay_args['place_id'] = isset( $data['providerIdUrl'] ) ? self::get_place_id_tripadvisor( $data['providerIdUrl'] ) : 'XXX';
-	        } else {
-		        $relay_args['place_id'] = isset( $data['providerIdUrl'] ) ? self::get_place_id( $data['providerIdUrl'] ) : 'XXX';
-	        }            //Check if we need to add the API Key
+            switch ($provider) {
+                case 'tripadvisor':
+		            $relay_args['place_id'] = isset( $data['providerIdUrl'] ) ? self::get_place_id_tripadvisor( $data['providerIdUrl'] ) : 'XXX';
+                    break;
+                case 'trustpilot':
+		            $relay_args['place_id'] = $data['providerIdUrl'];
+                    break;
+                case 'wordpress.org':
+                        $wordpressorg_args = self::get_place_id_wordpressorg( $data['providerIdUrl'] );
+                        $relay_args['place_id'] = $wordpressorg_args['type'] .'/'. $wordpressorg_args['slug'];
+                        $relay_args['type'] = $wordpressorg_args['type'];
+                        $relay_args['slug'] = $wordpressorg_args['slug'];
+                    break;
+                default:
+		            $relay_args['place_id'] = isset( $data['providerIdUrl'] ) ? self::get_place_id( $data['providerIdUrl'] ) : 'XXX';
+                    break;
+            }
+
+
+
+            //Check if we need to add the API Key
             if( isset( $data['apiKey'] ) && !empty( $data['apiKey'] ) && !is_null($data['apiKey']) && $data['apiKey'] !== 'null'){
                 $relay_args['api_key'] = $data['apiKey'];
             }elseif( isset( $api_keys[ $provider ] ) && !empty($api_keys[ $provider]) && $api_keys[ $provider ] !== null){
@@ -587,10 +613,17 @@ class SBR_Feed_Saver_Manager {
                     $tripadvisor = new \SmashBalloon\Reviews\Pro\Integrations\Providers\TripAdvisor($relay);
                     $info = $tripadvisor->getSourcesInfo($relay_args);
                 break;
+                case 'trustpilot':
+                    $trustpilot = new \SmashBalloon\Reviews\Pro\Integrations\Providers\TrustPilot($relay);
+                    $info = $trustpilot->getSourcesInfo($relay_args);
+                break;
+                case 'wordpress.org':
+                    $wordpressorg = new \SmashBalloon\Reviews\Pro\Integrations\Providers\WordpressOrg($relay);
+                    $info = $wordpressorg->getSourcesInfo($relay_args);
+                break;
             }
             if( $info !== false ) {
                 $info = json_decode($info, true);
-
                 //Checks if there is an error
                 if( isset( $info['error'] ) ){
                     if( $info['error'] === 'sourceLimitExceeded' ){
@@ -625,6 +658,7 @@ class SBR_Feed_Saver_Manager {
 
                 if( isset( $info['info']['id'] ) ){
                     $info['info']['provider'] = $provider;
+                    $info['info']['name'] = htmlspecialchars_decode( html_entity_decode($info['info']['name']) );
                     SBR_Sources::update_or_insert( $info['info'] );
                     $return['message'] = 'addedSource';
                 }
@@ -761,7 +795,8 @@ class SBR_Feed_Saver_Manager {
         return end( $res );
     }
 
-	public static function get_place_id_tripadvisor( $place_url ){
+	public static function get_place_id_tripadvisor( $place_url )
+    {
 		// probably a place ID
 		if ( (bool) filter_var( $place_url, FILTER_VALIDATE_URL ) === false ) {
 			return $place_url;
@@ -779,6 +814,24 @@ class SBR_Feed_Saver_Manager {
 		}
 		return $place_url;
 	}
+
+    //WordPress Org Theme/Plugin Source
+    public static function get_place_id_wordpressorg( $place_url )
+    {
+        $broken_up = explode( '/',
+                parse_url(
+                    trim( $place_url, '/'),
+                    PHP_URL_PATH
+                ));
+
+        $slug = $broken_up[count($broken_up) - 1];
+        $type = strpos( $place_url, 'theme' ) !== false ? 'theme' : 'plugin';
+        return [
+            'type' => $type,
+            'slug' => $slug
+        ];
+	}
+
 
 	public static function cast_boolean( $value ) {
 		if ( $value === 'true' || $value === true || $value === 'on' ) {

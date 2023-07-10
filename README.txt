@@ -3,7 +3,7 @@ Contributors: smashballoon, craig-at-smash-balloon, am, smub
 Tags: Google reviews, reviews, ratings, yelp, Google business
 Requires at least: 4.1
 Tested up to: 6.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -148,7 +148,7 @@ This is a feature of the [Pro version](https://smashballoon.com/reviews-feed/?ut
 This is a feature of the [Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-mod-mode&utm_content=ProVersion) of the plugin, which lets you easily show specific reviews or hide certain ratings from your feed. 
 = Are other review providers available besides Yelp and Google? =
 
-Our [Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-more-providers&utm_content=ProVersion) offers support for Facebook reviews in the “Plus” tier and additionally TripAdvisor reviews in the “Elite” tier. Support for other review providers is coming soon!
+Our [Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-more-providers&utm_content=ProVersion) offers support for Facebook reviews and Trustpilot Reviews in the “Plus” tier and additionally TripAdvisor reviews and WordPress.org reviews in the “Elite” tier. Support for other review providers is coming soon!
 
 == Screenshots ==
 
@@ -194,6 +194,10 @@ We understand that sometimes you need help, have issues or just have questions. 
 * Encourage visitors to leave their own reviews with a link to Google or Yelp to rate your business.
 
 == Changelog ==
+= 1.0.2 =
+* Fix: Fixed an issue causing duplicate reviews to show for Google sources under certain circumstances.
+* Fix: Fixed the default URL to leave a review not working under some circumstances.
+
 = 1.0.1 =
 * Fix: Fixed PHP error "undefined index" when header data was not available for a feed.
 * Fix: Changed relative file paths to absolute paths to prevent rare fatal PHP error when activating.

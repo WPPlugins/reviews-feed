@@ -51,8 +51,63 @@ class PostAggregator {
 			"SELECT * FROM $table_name
 					WHERE $where_clause ORDER BY time_stamp DESC LIMIT 150", ARRAY_A );
 
-		return $results;
+        $results  =  self::remove_duplicated_posts_list( $results  );
+        return $results;
 	}
+
+    public static function remove_duplicated_posts_list( $posts_list, $type = 'db' ){
+        $posts_db = [];
+        $posts_list_result = [];
+        foreach ($posts_list as $postKey => $post) {
+            if(  $type === 'db' ){
+                $post_json =  isset($post['json_data']) ? json_decode( $post['json_data'], true ) : null;
+                $post_json['source'] = ['id' => $post['provider_id']];
+            }else{
+                $post_json = $post;
+            }
+
+            if( $post_json !== null ){
+                $search_value = $post_json['source']['id'] . '-' . $post_json['rating'] . '-' . $post_json['time'] . '-' . $post_json['reviewer']['name']. '-' . $post_json['provider']['name'];
+                if( !in_array( $search_value, $posts_db ) ){
+                    array_push($posts_db, $search_value );
+                    array_push($posts_list_result, $post );
+                }
+            }
+        }
+        return $posts_list_result;
+    }
+
+    public static function remove_duplicated_posts_routine(){
+        global $wpdb;
+		$table_name = esc_sql( $wpdb->prefix . self::POSTS_TABLE_NAME );
+        $posts_db = [];
+        $posts_id_todelete = [];
+
+		$results = $wpdb->get_results(
+			"SELECT * FROM $table_name", ARRAY_A );
+
+        foreach ($results  as $post) {
+            $post_json =  isset($post['json_data']) ? json_decode( $post['json_data'], true ) : null;
+            if( $post_json !== null ){
+                $search_value = $post['provider_id']  . '-' . $post_json['rating'] . '-' . $post_json['time'] . '-' . $post_json['reviewer']['name']. '-' . $post_json['provider']['name'];
+                if( in_array( $search_value, $posts_db ) ){
+                    array_push($posts_id_todelete, $post['id'] );
+                }else{
+                    array_push($posts_db, $search_value );
+                }
+            }
+        }
+
+        if( sizeof($posts_id_todelete) > 0 )  {
+            $posts_ids = implode(',', $posts_id_todelete);
+            $wpdb->query(
+                "DELETE FROM $table_name WHERE id IN ($posts_ids)"
+            );
+        }
+
+
+    }
+
 
 	public function db_posts_for_media_finding_and_resizing_set( $requests_needed ) {
 		global $wpdb;
@@ -68,6 +123,8 @@ class PostAggregator {
 
 		return $results;
 	}
+
+
 
 	public function normalize_db_post_set( $results ) {
 		$normalized_set = array();

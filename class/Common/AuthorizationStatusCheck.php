@@ -79,14 +79,16 @@ class AuthorizationStatusCheck {
 		$allowed = array(
 			'google',
 			'yelp'
-		);
+        );
 
         if( Util::sbr_is_pro() ){
             if ( $this->get_license_tier() >= 2 ) {
                 $allowed[] = 'facebook';
+                $allowed[] = 'trustpilot';
             }
             if ( $this->get_license_tier() === 3 ) {
                 $allowed[] = 'tripadvisor';
+                $allowed[] = 'wordpress.org';
             }
         }
 		return $allowed;

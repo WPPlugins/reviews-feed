@@ -8,7 +8,7 @@ use SmashBalloon\Reviews\Common\SBR_Settings;
 class ProxyProvider extends \Smashballoon\Customizer\V2\ProxyProvider{
 
     public function get_settings_class(){
-       # if ( ! sbr_is_pro_version() ) {
+       # if ( ! \SmashBalloon\Reviews\Common\Util::sbr_is_pro() ) {
             return new SBR_Settings( [], sbr_get_database_settings() );
         #}
        # return new SBR_Settings_Pro( [], sbr_get_database_settings() );

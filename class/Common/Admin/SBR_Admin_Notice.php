@@ -16,7 +16,7 @@ class SBR_Admin_Notice extends ServiceProvider{
         }
 
         add_action('admin_notices', [$this, 'apikey_limit_notice']);
-
+        add_action( 'wp_ajax_sbr_dismiss_license_notice', [ $this, 'sbr_dismiss_license_notice' ] );
     }
 
 
@@ -31,7 +31,6 @@ class SBR_Admin_Notice extends ServiceProvider{
 
         return $is_admin_bubble;
     }
-
 
     public function apikey_limit_notice(){
         $api_limits = get_option('sbr_apikeys_limit', []);
@@ -51,6 +50,22 @@ class SBR_Admin_Notice extends ServiceProvider{
             </p>
         </div>
         <?php
+    }
+
+     /**
+     * CFF Dismiss Notice
+     *
+     * @since 1.1
+     */
+    public function sbr_dismiss_license_notice() {
+        check_ajax_referer( 'sbr-admin' , 'nonce');
+        if ( ! sbr_current_user_can('manage_reviews_feed_options') ) {
+            wp_send_json_error(); // This auto-dies.
+        }
+
+        global $current_user;
+        $user_id = $current_user->ID;
+        update_user_meta( $user_id, 'sbr_ignore_dashboard_license_notice', true );
     }
 
 }

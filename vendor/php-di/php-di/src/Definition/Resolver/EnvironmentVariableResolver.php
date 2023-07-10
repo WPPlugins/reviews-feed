@@ -21,15 +21,17 @@ class EnvironmentVariableResolver implements DefinitionResolver
      * @var callable
      */
     private $variableReader;
-    public function __construct(DefinitionResolver $definitionResolver, $variableReader = null)
+    public function __construct(DefinitionResolver $definitionResolver, $variableReader = 'getenv')
     {
         $this->definitionResolver = $definitionResolver;
-        $this->variableReader = $variableReader ?? [$this, 'getEnvVariable'];
+        $this->variableReader = $variableReader;
     }
     /**
      * Resolve an environment variable definition to a value.
      *
      * @param EnvironmentVariableDefinition $definition
+     *
+     * {@inheritdoc}
      */
     public function resolve(Definition $definition, array $parameters = [])
     {
@@ -50,14 +52,5 @@ class EnvironmentVariableResolver implements DefinitionResolver
     public function isResolvable(Definition $definition, array $parameters = []) : bool
     {
         return \true;
-    }
-    protected function getEnvVariable(string $variableName)
-    {
-        if (isset($_ENV[$variableName])) {
-            return $_ENV[$variableName];
-        } elseif (isset($_SERVER[$variableName])) {
-            return $_SERVER[$variableName];
-        }
-        return \getenv($variableName);
     }
 }

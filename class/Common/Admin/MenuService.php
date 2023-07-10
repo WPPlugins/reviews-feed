@@ -21,10 +21,18 @@ class MenuService extends ServiceProvider
             $notice = ' <span class="sbr-notice-alert update-plugins"><span>!</span></span>';
         }
 
+        $sbr_notifications = new SBR_Notifications();
+	    $notifications = $sbr_notifications->get();
+
+        $notice_bubble = '';
+        if ( empty( $notice ) && ! empty( $notifications ) && is_array( $notifications ) ) {
+            $notice_bubble = ' <span class="sbr-notice-alert"><span>'.count( $notifications ).'</span></span>';
+        }
+
         $menu_title = check_license_valid() ? __('All Feeds', 'feed-for-reviews') : __('Set up Plugin', 'feed-for-reviews');
         $page = add_menu_page(
             $menu_title,
-            __('Reviews Feed', 'feed-for-reviews') . $notice,
+            __('Reviews Feed', 'feed-for-reviews') . $notice . $notice_bubble,
             'manage_options',
             SBR_MENU_SLUG
         );

@@ -3,15 +3,8 @@
 declare (strict_types=1);
 namespace SmashBalloon\Reviews\Vendor\DI\Definition\Resolver;
 
-use SmashBalloon\Reviews\Vendor\DI\Definition\ArrayDefinition;
-use SmashBalloon\Reviews\Vendor\DI\Definition\DecoratorDefinition;
 use SmashBalloon\Reviews\Vendor\DI\Definition\Definition;
-use SmashBalloon\Reviews\Vendor\DI\Definition\EnvironmentVariableDefinition;
 use SmashBalloon\Reviews\Vendor\DI\Definition\Exception\InvalidDefinition;
-use SmashBalloon\Reviews\Vendor\DI\Definition\FactoryDefinition;
-use SmashBalloon\Reviews\Vendor\DI\Definition\InstanceDefinition;
-use SmashBalloon\Reviews\Vendor\DI\Definition\ObjectDefinition;
-use SmashBalloon\Reviews\Vendor\DI\Definition\SelfResolvingDefinition;
 use SmashBalloon\Reviews\Vendor\DI\Proxy\ProxyFactory;
 use SmashBalloon\Reviews\Vendor\Psr\Container\ContainerInterface;
 /**
@@ -56,7 +49,7 @@ class ResolverDispatcher implements DefinitionResolver
     public function resolve(Definition $definition, array $parameters = [])
     {
         // Special case, tested early for speed
-        if ($definition instanceof SelfResolvingDefinition) {
+        if ($definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\SelfResolvingDefinition) {
             return $definition->resolve($this->container);
         }
         $definitionResolver = $this->getDefinitionResolver($definition);
@@ -65,7 +58,7 @@ class ResolverDispatcher implements DefinitionResolver
     public function isResolvable(Definition $definition, array $parameters = []) : bool
     {
         // Special case, tested early for speed
-        if ($definition instanceof SelfResolvingDefinition) {
+        if ($definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\SelfResolvingDefinition) {
             return $definition->isResolvable($this->container);
         }
         $definitionResolver = $this->getDefinitionResolver($definition);
@@ -79,32 +72,32 @@ class ResolverDispatcher implements DefinitionResolver
     private function getDefinitionResolver(Definition $definition) : DefinitionResolver
     {
         switch (\true) {
-            case $definition instanceof ObjectDefinition:
+            case $definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\ObjectDefinition:
                 if (!$this->objectResolver) {
                     $this->objectResolver = new ObjectCreator($this, $this->proxyFactory);
                 }
                 return $this->objectResolver;
-            case $definition instanceof DecoratorDefinition:
+            case $definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\DecoratorDefinition:
                 if (!$this->decoratorResolver) {
                     $this->decoratorResolver = new DecoratorResolver($this->container, $this);
                 }
                 return $this->decoratorResolver;
-            case $definition instanceof FactoryDefinition:
+            case $definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\FactoryDefinition:
                 if (!$this->factoryResolver) {
                     $this->factoryResolver = new FactoryResolver($this->container, $this);
                 }
                 return $this->factoryResolver;
-            case $definition instanceof ArrayDefinition:
+            case $definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\ArrayDefinition:
                 if (!$this->arrayResolver) {
                     $this->arrayResolver = new ArrayResolver($this);
                 }
                 return $this->arrayResolver;
-            case $definition instanceof EnvironmentVariableDefinition:
+            case $definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\EnvironmentVariableDefinition:
                 if (!$this->envVariableResolver) {
                     $this->envVariableResolver = new EnvironmentVariableResolver($this);
                 }
                 return $this->envVariableResolver;
-            case $definition instanceof InstanceDefinition:
+            case $definition instanceof \SmashBalloon\Reviews\Vendor\DI\Definition\InstanceDefinition:
                 if (!$this->instanceResolver) {
                     $this->instanceResolver = new InstanceInjector($this, $this->proxyFactory);
                 }

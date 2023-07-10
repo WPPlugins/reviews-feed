@@ -70,7 +70,8 @@ class SBR_Settings_Builder extends Settings_Builder {
             'pluginStatus' => $this->plugin_status->get_statuses(),
             'isPro' => Util::sbr_is_pro(),
             'assetsURL' => SB_COMMON_ASSETS,
-            'upsellContent' => Util::upsell_modal_content()
+            'upsellContent' => Util::upsell_modal_content(),
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
         ];
         if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
 			$settings_data['manualSourcePopupInit'] = true;

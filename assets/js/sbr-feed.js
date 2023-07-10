@@ -2923,7 +2923,8 @@ if(!sbr_js_exists) {
 			initCarousel: function() {
 				var $self = $(this.el),
 					feed = this;
-				$self.find('.sb-feed-posts').addClass('sbr_carousel').attr('role','carousel');
+				//$self.find('.sb-feed-posts').addClass('sbr_carousel').attr('role','carousel');
+				$self.find('.sb-feed-posts').addClass('sbr_carousel');
 				$self.find('.sb-load-button-ctn').remove();
 				var arrows = this.settings.carousel[0],
 					pagination = this.settings.carousel[1],

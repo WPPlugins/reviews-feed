@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit4413224b71d632fef3d02bd0e1c5cd7f
+class ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2
 {
     public static $files = array (
         'sb_rf_b33e3d135e5d9e47d845c576147bda89' => __DIR__ . '/..' . '/php-di/php-di/src/functions.php',
@@ -15,9 +15,10 @@ class ComposerStaticInit4413224b71d632fef3d02bd0e1c5cd7f
         array (
             'Smashballoon\\Stubs\\' => 19,
             'Smashballoon\\Customizer\\V2\\' => 27,
+            'SmashBalloon\\Reviews\\Vendor\\SuperClosure\\' => 41,
             'SmashBalloon\\Reviews\\Vendor\\Psr\\Container\\' => 42,
+            'SmashBalloon\\Reviews\\Vendor\\PhpParser\\' => 38,
             'SmashBalloon\\Reviews\\Vendor\\PhpDocReader\\' => 41,
-            'SmashBalloon\\Reviews\\Vendor\\Laravel\\SerializableClosure\\' => 56,
             'SmashBalloon\\Reviews\\Vendor\\Invoker\\' => 36,
             'SmashBalloon\\Reviews\\Vendor\\DI\\' => 31,
             'SmashBalloon\\Reviews\\' => 21,
@@ -33,17 +34,21 @@ class ComposerStaticInit4413224b71d632fef3d02bd0e1c5cd7f
         array (
             0 => __DIR__ . '/..' . '/smashballoon/customizer/app/V2',
         ),
+        'SmashBalloon\\Reviews\\Vendor\\SuperClosure\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/jeremeamia/superclosure/src',
+        ),
         'SmashBalloon\\Reviews\\Vendor\\Psr\\Container\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
+        'SmashBalloon\\Reviews\\Vendor\\PhpParser\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
+        ),
         'SmashBalloon\\Reviews\\Vendor\\PhpDocReader\\' => 
         array (
             0 => __DIR__ . '/..' . '/php-di/phpdoc-reader/src/PhpDocReader',
-        ),
-        'SmashBalloon\\Reviews\\Vendor\\Laravel\\SerializableClosure\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/laravel/serializable-closure/src',
         ),
         'SmashBalloon\\Reviews\\Vendor\\Invoker\\' => 
         array (
@@ -66,9 +71,9 @@ class ComposerStaticInit4413224b71d632fef3d02bd0e1c5cd7f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit4413224b71d632fef3d02bd0e1c5cd7f::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit4413224b71d632fef3d02bd0e1c5cd7f::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit4413224b71d632fef3d02bd0e1c5cd7f::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2::$classMap;
 
         }, null, ClassLoader::class);
     }

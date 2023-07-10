@@ -86,12 +86,13 @@ class SBR_Feed_Builder extends Feed_Builder {
             'pluginStatus' => $this->plugin_status->get_statuses(),
             'isPro' => Util::sbr_is_pro(),
             'upsellContent' => Util::upsell_modal_content(),
-            'upsellSidebarCards' => Util::sidebar_upsell_cards()
-
+            'upsellSidebarCards' => Util::sidebar_upsell_cards(),
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
         ];
         if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
 			$builder_data['manualSourcePopupInit'] = true;
 		}
+
 
         $newly_retrieved_source_connection_data = Util::maybe_source_connection_data();
         if ( $newly_retrieved_source_connection_data ) {
@@ -185,7 +186,6 @@ class SBR_Feed_Builder extends Feed_Builder {
 
 	        $feed->init();
             $feed->get_set_cache();
-
 	        $posts = $feed->get_post_set_page();
             if( isset( $settings['sortRandomEnabled'] ) && $settings['sortRandomEnabled'] === true){
                 shuffle( $posts );

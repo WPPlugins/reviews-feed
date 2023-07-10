@@ -113,7 +113,6 @@ class FeedCache {
 		}
 
 		$this->is_expired = $expired;
-
 		if ( $this->cache_time < 1 ) {
 			$this->is_expired = true;
 		}

@@ -7,6 +7,6 @@ class Config extends \Smashballoon\Customizer\V2\Config{
     public $statuses_option = 'sbr_statuses';
 
     public function isPro(){
-        return sbr_is_pro_version();
+        return \SmashBalloon\Reviews\Common\Util::sbr_is_pro();
     }
 }

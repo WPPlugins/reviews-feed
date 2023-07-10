@@ -127,12 +127,13 @@ class Parser {
 		return '';
 	}
 
-	public function get_review_url( $business ) {
+	public function get_review_url( $business, $source ) {
 
 		if ( ! empty( $business['review_url'] ) ) {
 			return $business['review_url'];
 		}
 		if ( ! empty( $business['info']['url'] ) ) {
+
 			if ( strpos( $business['info']['url'], 'https://www.facebook.com' ) === 0) {
 				return $this->convert_to_fb_review_url( $business['info']['url'] );
 			} elseif ( strpos( $business['info']['url'], 'https://www.yelp.com' ) === 0) {
@@ -140,11 +141,18 @@ class Parser {
 			} else if ( strpos( $business['info']['url'], 'https://www.tripadvisor.com' ) === 0) {
 				return $this->convert_to_tripadvisor_review_url( $business['info']['url'] );
 			}
-
 			return $business['info']['url'];
+		}else{
+			if ( $source['provider'] === 'google' ) {
+				return $this->convert_to_google_review_url( $source['account_id'] );
+			}
 		}
 
 		return '';
+	}
+
+	public function convert_to_google_review_url( $account_id ) {
+		return "https://search.google.com/local/writereview?placeid=" .  $account_id;
 	}
 
 	public function convert_to_fb_review_url( $url ) {

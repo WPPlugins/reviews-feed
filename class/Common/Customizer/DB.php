@@ -161,8 +161,6 @@ class DB extends \Smashballoon\Customizer\V2\DB{
 
 			$results = $wpdb->get_results( $sql, ARRAY_A );
 
-			$results = apply_filters( 'sb_reviews_sources', $results, $args );
-
 			if ( empty( $results ) ) {
 				return array();
 			}
@@ -464,7 +462,7 @@ class DB extends \Smashballoon\Customizer\V2\DB{
     }
 
     /**
-	 * Count the cff_feeds table
+	 * Count the sbr_feeds table
 	 *
 	 * @param array $args
 	 *
@@ -480,6 +478,5 @@ class DB extends \Smashballoon\Customizer\V2\DB{
 		);
 		return isset($results[0]['num_entries']) ? (int)$results[0]['num_entries'] : 0;
 	}
-
 
 }

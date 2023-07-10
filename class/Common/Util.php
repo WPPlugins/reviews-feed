@@ -44,6 +44,20 @@ class Util
                 'placeholder' => __( 'https://yelp.com/...', 'sb-customizer' ),
                 'apiKey' => true,
                 'docLink' => 'https://smashballoon.com/doc/creating-a-yelp-api-key/'
+            ],
+            [
+                'type' => 'trustpilot',
+                'name' => 'TrustPilot',
+                'heading' => __( 'Page URL', 'sb-customizer' ),
+                'placeholder' => __( 'https://trustpilot.com/review/...', 'sb-customizer' ),
+                'onlyDetails' => true
+            ],
+            [
+                'type' => 'wordpress.org',
+                'name' => 'Wordpress.org',
+                'heading' => __( 'Page URL', 'sb-customizer' ),
+                'placeholder' => __( 'https://wordpress.org/...', 'sb-customizer' ),
+                'onlyDetails' => true
             ]
         ];
     }
@@ -134,7 +148,6 @@ class Util
         $api_limits = get_option('sbr_apikeys_limit', []);
         $should_show_notice = is_array($api_limits) && sizeof($api_limits) > 0;
         if ( $should_show_notice ) {
-
             array_push( $notices, [
                 'type' => 'error',
                 'heading' => __( 'New reviews will not display until an API key is entered for your sources.', 'sb-reviews' ),
@@ -152,6 +165,17 @@ class Util
                     ]
                 ]
             ] );
+
+            $noAPIKeyProviders = ['trustpilot', 'wordpress.org'];
+            $noAPIProviderxists = count(array_intersect($noAPIKeyProviders, $api_limits)) ? true : false;
+
+            if( $noAPIProviderxists ){
+                array_push( $notices, [
+                    'type' => 'error',
+                    'heading' => __( 'You have reached the number of allowed sources.', 'sb-reviews' ),
+                    'description' => __('Due to API limitations your feeds will not show new reviews because you have reached the number of allowed sources.', 'sb-reviews'),
+                ] );
+            }
         }
 
 
@@ -818,6 +842,17 @@ class Util
 
                 'includeContent' => true
             ],
+            'trustpilotProvider' => [
+                'heading' => __('Upgrade to Pro to display TrustPilot reviews', 'sb-reviews'),
+                'description' => __('Upgrade to our "Plus" tier to display reviews from the well known travel advice site.', 'sb-reviews'),
+                'image' => 'upsell-trustpilot.png',
+                'buttons' => [
+                    'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=trustpilot-modal&utm_content=LiteUsers50OFF',
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=trustpilot-modal&utm_content=Upgrade',
+                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=trustpilot-modal&utm_content=ViewDemo'
+                ],
+                'includeContent' => true
+            ],
             'tripadvisorProvider' => [
                 'heading' => __('Upgrade to Pro to display TripAdvisor reviews', 'sb-reviews'),
                 'description' => __('Upgrade to our "Elite" tier to display reviews from the well known travel advice site.', 'sb-reviews'),
@@ -826,6 +861,17 @@ class Util
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=tripadvisor-modal&utm_content=LiteUsers50OFF',
                     'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=tripadvisor-modal&utm_content=Upgrade',
                     'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=tripadvisor-modal&utm_content=ViewDemo'
+                ],
+                'includeContent' => true
+            ],
+            'wordpress.orgProvider' => [
+                'heading' => __('Upgrade to Pro to display WordPress.org reviews', 'sb-reviews'),
+                'description' => __('Upgrade to our "Elite" tier to display reviews from the well known travel advice site.', 'sb-reviews'),
+                'image' => 'upsell-wordpress.org.png',
+                'buttons' => [
+                    'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=wordpressorg-modal&utm_content=LiteUsers50OFF',
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=wordpressorg-modal&utm_content=Upgrade',
+                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=wordpressorg-modal&utm_content=ViewDemo'
                 ],
                 'includeContent' => true
             ],

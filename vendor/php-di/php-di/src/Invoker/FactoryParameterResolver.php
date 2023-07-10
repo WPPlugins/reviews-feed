@@ -6,7 +6,6 @@ namespace SmashBalloon\Reviews\Vendor\DI\Invoker;
 use SmashBalloon\Reviews\Vendor\Invoker\ParameterResolver\ParameterResolver;
 use SmashBalloon\Reviews\Vendor\Psr\Container\ContainerInterface;
 use ReflectionFunctionAbstract;
-use ReflectionNamedType;
 /**
  * Inject the container, the definition or any other service using type-hints.
  *
@@ -34,27 +33,17 @@ class FactoryParameterResolver implements ParameterResolver
             $parameters = \array_diff_key($parameters, $resolvedParameters);
         }
         foreach ($parameters as $index => $parameter) {
-            $parameterType = $parameter->getType();
-            if (!$parameterType) {
-                // No type
+            $parameterClass = $parameter->getClass();
+            if (!$parameterClass) {
                 continue;
             }
-            if (!$parameterType instanceof ReflectionNamedType) {
-                // Union types are not supported
-                continue;
-            }
-            if ($parameterType->isBuiltin()) {
-                // Primitive types are not supported
-                continue;
-            }
-            $parameterClass = $parameterType->getName();
-            if ($parameterClass === 'Psr\\Container\\ContainerInterface') {
+            if ($parameterClass->name === 'Psr\\Container\\ContainerInterface') {
                 $resolvedParameters[$index] = $this->container;
-            } elseif ($parameterClass === 'DI\\Factory\\RequestedEntry') {
+            } elseif ($parameterClass->name === 'DI\\Factory\\RequestedEntry') {
                 // By convention the second parameter is the definition
                 $resolvedParameters[$index] = $providedParameters[1];
-            } elseif ($this->container->has($parameterClass)) {
-                $resolvedParameters[$index] = $this->container->get($parameterClass);
+            } elseif ($this->container->has($parameterClass->name)) {
+                $resolvedParameters[$index] = $this->container->get($parameterClass->name);
             }
         }
         return $resolvedParameters;

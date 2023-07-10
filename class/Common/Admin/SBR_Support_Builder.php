@@ -48,7 +48,8 @@ class SBR_Support_Builder extends Support_Builder
             'feedsList' => DB::get_feeds_list(),
             'supportContent' => $this->get_support_content(),
             'supportInfo' => $this->get_support_info(),
-            'isPro' => Util::sbr_is_pro()
+            'isPro' => Util::sbr_is_pro(),
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
         ];
 
         return $aboutus_data;

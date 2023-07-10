@@ -6,6 +6,7 @@
  */
 namespace SmashBalloon\Reviews\Common;
 
+use SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager;
 use SmashBalloon\Reviews\Common\Integrations\SBRelay;
 use SmashBalloon\Reviews\Common\Services\SettingsManagerService;
 
@@ -29,9 +30,15 @@ class RemoteRequest {
 		if ( empty( $this->args['business'] ) ) {
 			return '';
 		}
-
         $business = $this->args['business'];
 		$args     = array( 'place_id' => $business );
+
+        if( $this->provider === 'wordpress.org' ){
+            $wordpressorg_args = SBR_Feed_Saver_Manager::get_place_id_wordpressorg( $this->args['info']['url'] );
+            $args['type'] = $wordpressorg_args['type'];
+            $args['slug'] = $wordpressorg_args['slug'];
+        }
+
         if( $this->provider !== 'facebook' ){
             $api_keys = get_option('sbr_apikeys', []);
             if( isset( $api_keys[ $this->provider ] ) && !empty( $api_keys[ $this->provider ] ) ){

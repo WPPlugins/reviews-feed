@@ -17,7 +17,6 @@ use InvalidArgumentException;
 use SmashBalloon\Reviews\Vendor\PhpDocReader\PhpDocReader;
 use ReflectionClass;
 use ReflectionMethod;
-use ReflectionNamedType;
 use ReflectionParameter;
 use ReflectionProperty;
 use UnexpectedValueException;
@@ -103,16 +102,13 @@ class AnnotationBasedAutowiring implements DefinitionSource, Autowiring
     private function readProperty(ReflectionProperty $property, ObjectDefinition $definition, $classname = null)
     {
         // Look for @Inject annotation
+        /** @var Inject $annotation */
         $annotation = $this->getAnnotationReader()->getPropertyAnnotation($property, 'SmashBalloon\\Reviews\\Vendor\\DI\\Annotation\\Inject');
-        if (!$annotation instanceof Inject) {
+        if ($annotation === null) {
             return;
         }
-        // Try to @Inject("name") or look for @var content
+        // @Inject("name") or look for @var content
         $entryName = $annotation->getName() ?: $this->getPhpDocReader()->getPropertyClass($property);
-        // Try using PHP7.4 typed properties
-        if (\PHP_VERSION_ID > 70400 && $entryName === null && $property->getType() instanceof ReflectionNamedType && (\class_exists($property->getType()->getName()) || \interface_exists($property->getType()->getName()))) {
-            $entryName = $property->getType()->getName();
-        }
         if ($entryName === null) {
             throw new InvalidAnnotation(\sprintf('@Inject found on property %s::%s but unable to guess what to inject, use a @var annotation', $property->getDeclaringClass()->getName(), $property->getName()));
         }
@@ -140,21 +136,24 @@ class AnnotationBasedAutowiring implements DefinitionSource, Autowiring
         }
     }
     /**
+     * @param  ReflectionMethod $method
+     *
      * @return MethodInjection|null
      */
     private function getMethodInjection(ReflectionMethod $method)
     {
         // Look for @Inject annotation
+        /** @var $annotation Inject|null */
         try {
             $annotation = $this->getAnnotationReader()->getMethodAnnotation($method, 'SmashBalloon\\Reviews\\Vendor\\DI\\Annotation\\Inject');
         } catch (InvalidAnnotation $e) {
             throw new InvalidAnnotation(\sprintf('@Inject annotation on %s::%s is malformed. %s', $method->getDeclaringClass()->getName(), $method->getName(), $e->getMessage()), 0, $e);
         }
+        $annotationParameters = $annotation ? $annotation->getParameters() : [];
         // @Inject on constructor is implicit
         if (!($annotation || $method->isConstructor())) {
             return null;
         }
-        $annotationParameters = $annotation instanceof Inject ? $annotation->getParameters() : [];
         $parameters = [];
         foreach ($method->getParameters() as $index => $parameter) {
             $entryName = $this->getMethodParameter($index, $parameter, $annotationParameters);
@@ -169,6 +168,8 @@ class AnnotationBasedAutowiring implements DefinitionSource, Autowiring
     }
     /**
      * @param int                 $parameterIndex
+     * @param ReflectionParameter $parameter
+     * @param array               $annotationParameters
      *
      * @return string|null Entry name or null if not found.
      */
@@ -186,9 +187,9 @@ class AnnotationBasedAutowiring implements DefinitionSource, Autowiring
             return null;
         }
         // Try to use the type-hinting
-        $parameterType = $parameter->getType();
-        if ($parameterType && $parameterType instanceof ReflectionNamedType && !$parameterType->isBuiltin()) {
-            return $parameterType->getName();
+        $parameterClass = $parameter->getClass();
+        if ($parameterClass) {
+            return $parameterClass->getName();
         }
         // Last resort, look for @param tag
         return $this->getPhpDocReader()->getParameterClass($parameter);

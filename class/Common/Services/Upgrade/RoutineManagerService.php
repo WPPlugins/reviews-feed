@@ -8,6 +8,8 @@ use Smashballoon\Stubs\Services\ServiceProvider;
 use SmashBalloon\Reviews\Common\Container;
 use SmashBalloon\Reviews\Common\Services\Upgrade\Routines\UpgradeRoutine;
 use SmashBalloon\Reviews\Common\Services\Upgrade\Routines\V1Routine;
+use SmashBalloon\Reviews\Common\Services\Upgrade\Routines\ClearReviewsDuplicateRoutine;
+use SmashBalloon\Reviews\Common\Services\Upgrade\Routines\NewUserRatingRoutine;
 
 class RoutineManagerService extends ServiceProvider{
     /**
@@ -18,7 +20,9 @@ class RoutineManagerService extends ServiceProvider{
     private $routines = [
         V1Routine::class,
         RegisterWebsiteRoutine::class,
-	    LanguageCacheUpgradeRoutine::class
+	    LanguageCacheUpgradeRoutine::class,
+	    ClearReviewsDuplicateRoutine::class,
+        NewUserRatingRoutine::class
     ];
 
     public function register()

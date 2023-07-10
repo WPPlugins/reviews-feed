@@ -13,6 +13,13 @@ class SBRelay
      */
     private $access_token;
 
+    /**
+     * A list of endpoints that needs a bigger timeout
+     *
+     * @var array
+     */
+    private $slow_endpoints;
+
     public function __construct(SettingsManagerService $settings)
     {
         $saved_settings = $settings->get_settings();
@@ -21,7 +28,13 @@ class SBRelay
             $this->access_token = $saved_settings['access_token'];
         }
 
-
+        $this->slow_endpoints = [
+            'auth/license',
+            'sources/trustpilot',
+            'reviews/trustpilot'.
+            'sources/wordpress.org',
+            'reviews/wordpress.org'
+        ];
     }
 
     /**
@@ -36,6 +49,7 @@ class SBRelay
     public function call(string $endpoint, array $data, string $method = 'POST', bool $require_auth = false): array
     {
         $url = $this->format_url($endpoint);
+
         $headers = [
             'Accept' => 'application/json',
             'Content-Type' => 'application/json'
@@ -59,7 +73,8 @@ class SBRelay
             'body' => $method === 'POST' ? json_encode($data) : $data
         ];
 
-        if ($endpoint === 'auth/license'){
+
+       if (in_array($endpoint, $this->slow_endpoints)){
             $args['timeout'] = 120;
         }
 
@@ -69,7 +84,7 @@ class SBRelay
 
         $response = $callback($url, $args);
         $body = ! is_wp_error( $response )  ? json_decode(wp_remote_retrieve_body($response), true) : [];
-        return $body;
+        return $body !== null ? $body : [];
     }
 
     private function flatten_errors($errors)

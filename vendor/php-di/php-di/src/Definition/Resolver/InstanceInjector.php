@@ -19,6 +19,8 @@ class InstanceInjector extends ObjectCreator
      * Injects dependencies on an existing instance.
      *
      * @param InstanceDefinition $definition
+     *
+     * {@inheritdoc}
      */
     public function resolve(Definition $definition, array $parameters = [])
     {
@@ -28,7 +30,6 @@ class InstanceInjector extends ObjectCreator
             $message = \sprintf('Error while injecting dependencies into %s: %s', \get_class($definition->getInstance()), $e->getMessage());
             throw new DependencyException($message, 0, $e);
         }
-        return $definition;
     }
     public function isResolvable(Definition $definition, array $parameters = []) : bool
     {

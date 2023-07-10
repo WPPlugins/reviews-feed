@@ -112,13 +112,16 @@ class FeedDisplay {
 
 	public function get_review_link( $header_data ) {
 		$settings = $this->feed->get_settings();
-
 		if ( ! empty( $settings['headerButtonLinkTo'] ) && $settings['headerButtonLinkTo'] === 'external' && ! empty( $settings['headerButtonExternalLink'] ) ) {
 			$link = str_replace( array( 'https://', 'http://' ), '', $settings['headerButtonExternalLink'] );
 			return 'https://' . $link;
 		}
-
-		return $this->parser->get_review_url( $header_data );
+		$header_data = isset( $header_data[0] ) ? $header_data[0] : $header_data;
+		$source_data = isset( $settings['sources'][0] ) ? $settings['sources'][0] : [];
+		return $this->parser->get_review_url(
+			$header_data,
+			$source_data
+		);
 	}
 
 	public function is_truncated_yelp_review( $post ) {

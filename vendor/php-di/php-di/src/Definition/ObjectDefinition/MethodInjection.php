@@ -21,7 +21,7 @@ class MethodInjection implements Definition
     private $parameters = [];
     public function __construct(string $methodName, array $parameters = [])
     {
-        $this->methodName = $methodName;
+        $this->methodName = (string) $methodName;
         $this->parameters = $parameters;
     }
     public static function constructor(array $parameters = []) : self

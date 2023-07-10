@@ -493,3 +493,12 @@ function sbr_text_domain()
     load_plugin_textdomain('reviews-feed', false, basename(dirname(__FILE__)) . '/languages');
 }
 add_action('plugins_loaded', 'sbr_text_domain');
+
+function sbr_get_current_time() {
+    $current_time = time();
+
+    // where to do tests
+     //$current_time = strtotime( 'November 25, 2020' );
+
+    return $current_time;
+}

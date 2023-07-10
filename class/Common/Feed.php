@@ -139,7 +139,7 @@ class Feed
 		} else {
 			$this->statuses['from_cache'] = true;
 			$posts = json_decode($this->feed_cache->get('posts'), true);
-			$header_data = json_decode($this->feed_cache->get('header'), true);
+			$header_data = json_decode($this->feed_cache->get('header'), true) ;
 			$error_cache = $this->feed_cache->get('errors');
 			if ( is_string( $error_cache ) ) {
 				$error_cache = json_decode($error_cache, true);
@@ -147,6 +147,7 @@ class Feed
 			$this->set_errors( $error_cache );
 		}
 
+        $posts = PostAggregator::remove_duplicated_posts_list( $posts, 'json');
 		$this->set_posts($posts);
 		$this->set_header_data($header_data);
 	}
@@ -180,7 +181,6 @@ class Feed
 
 	public function posts_from_db() {
 		$settings = $this->get_settings();
-
 		$aggregator = new PostAggregator();
 		$posts = $aggregator->db_post_set( $settings['sources'], $this->settings['apiCallLanguage'] );
 		$posts = $aggregator->normalize_db_post_set( $posts );
@@ -198,7 +198,6 @@ class Feed
 	}
 
 	public function update_cache( $posts ) {
-		$this->feed_cache->clear( 'posts' );
 		$this->feed_cache->update_or_insert( 'posts', json_encode( $posts ) );
 		$this->feed_cache->clear( 'errors' );
 		$this->feed_cache->update_or_insert( 'errors', json_encode( $this->get_errors() ) );
