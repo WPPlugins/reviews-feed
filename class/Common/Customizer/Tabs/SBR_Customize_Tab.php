@@ -180,7 +180,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                     [
                         'type'              => 'slider',
                         'id'                => 'verticalSpacing',
-                        'label'             => __('Verical', 'sb-customizer'),
+                        'label'             => __('Vertical', 'sb-customizer'),
                         'labelIcon'         => 'verticalspacing',
                         'unit'              => 'px',
                         'style'             => [ '.sb-post-item-wrap' => 'margin-bottom:{{value}}px;' ]

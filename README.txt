@@ -2,8 +2,8 @@
 Contributors: smashballoon, craig-at-smash-balloon, am, smub
 Tags: Google reviews, reviews, ratings, yelp, Google business
 Requires at least: 4.1
-Tested up to: 6.2
-Stable tag: 1.0.2
+Tested up to: 6.3
+Stable tag: 1.0.3
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +18,7 @@ https://www.youtube.com/watch?v=MFNuktbnaXE
 
 If a Google business listing has a physical location, you can display your latest reviews for it in an attractive feed. You can also enter the website address of any Yelp business and instantly create a feed of your Yelp reviews as well. Business ratings are an important part of social proof to increase customer confidence in your online business. Website visitors will instantly increase their trust in your business if they can see real customer reviews from real customers.
 
-Showing Google rating and Yelp reviews on your website is one of the best ways to convince site visitors to do business with you and boost your conversions. 
+Showing Google rating and Yelp reviews on your website is one of the best ways to convince site visitors to do business with you and boost your conversions.
 
 Our plugin makes it easy to set up an automatically updating feed of Google reviews and Yelp reviews. After installing the plugin, create a feed by visiting the Reviews Feed menu item that appears in your dashboard. Configure a source of reviews for your feed, customize the look and feel, then use a shortcode to display your reviews feed anywhere on your site. It takes less than a minute to get started.
 
@@ -145,7 +145,7 @@ Yelp also provides a free API key that is easy to obtain. This allows you to con
 This is a feature of the [Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-star-filter&utm_content=ProVersion) of the plugin, which allows you to filter your review feeds, show Yelp review images, show reviews in a carousel + more!
 
 = Can I control the reviews I want to appear in my feed? =
-This is a feature of the [Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-mod-mode&utm_content=ProVersion) of the plugin, which lets you easily show specific reviews or hide certain ratings from your feed. 
+This is a feature of the [Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-mod-mode&utm_content=ProVersion) of the plugin, which lets you easily show specific reviews or hide certain ratings from your feed.
 = Are other review providers available besides Yelp and Google? =
 
 Our [Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-more-providers&utm_content=ProVersion) offers support for Facebook reviews and Trustpilot Reviews in the “Plus” tier and additionally TripAdvisor reviews and WordPress.org reviews in the “Elite” tier. Support for other review providers is coming soon!
@@ -194,6 +194,10 @@ We understand that sometimes you need help, have issues or just have questions. 
 * Encourage visitors to leave their own reviews with a link to Google or Yelp to rate your business.
 
 == Changelog ==
+= 1.0.3 =
+* Tweak: Added support for a combined endpoint to retrieve review and header information for Google in one API request.
+* Fix: Fixed typos in some of the customizer settings.
+
 = 1.0.2 =
 * Fix: Fixed an issue causing duplicate reviews to show for Google sources under certain circumstances.
 * Fix: Fixed the default URL to leave a review not working under some circumstances.

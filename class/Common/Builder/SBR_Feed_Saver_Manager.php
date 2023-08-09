@@ -7,6 +7,7 @@
 
 namespace SmashBalloon\Reviews\Common\Builder;
 
+use SmashBalloon\Reviews\Common\BusinessDataCache;
 use SmashBalloon\Reviews\Common\Customizer\DB;
 use SmashBalloon\Reviews\Common\Integrations\Providers\Google;
 use SmashBalloon\Reviews\Common\Integrations\Providers\Yelp;
@@ -522,6 +523,20 @@ class SBR_Feed_Saver_Manager {
         return is_array( $apikeys_limit ) && in_array( $provider, $apikeys_limit );
     }
 
+
+    public static function check_provider_apikey( $provider ){
+        $apikeys = get_option('sbr_apikeys', []);
+        return is_array( $apikeys ) && isset( $apikeys[$provider] ) && !empty( $apikeys[$provider] );
+    }
+
+    public static function limit_provider_api_calls( $provider ){
+        $providers_to_limit = [
+            'google'
+        ];
+        return ! self::check_provider_apikey( $provider ) && in_array( $provider, $providers_to_limit );
+    }
+
+
     public static function update_api_limit( $provider, $action ){
         $apikeys_limit = get_option('sbr_apikeys_limit', []);
         if( $action === 'add' ){
@@ -603,6 +618,8 @@ class SBR_Feed_Saver_Manager {
             switch ( $provider ) {
                 case 'google':
                     $google = new Google($relay);
+                    $settings = wp_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults());
+                    $relay_args['language'] = $settings['localization'];
                     $info = $google->getSourcesInfo($relay_args);
                 break;
                 case 'yelp':
@@ -659,6 +676,11 @@ class SBR_Feed_Saver_Manager {
                 if( isset( $info['info']['id'] ) ){
                     $info['info']['provider'] = $provider;
                     $info['info']['name'] = htmlspecialchars_decode( html_entity_decode($info['info']['name']) );
+                    if( isset($info['info']['reviews']) ){
+                        $reviews_list = $info['info']['reviews'];
+                        unset($info['info']['reviews']);
+                        self::cache_single_posts_from_set($reviews_list, $info['info'] );
+                    }
                     SBR_Sources::update_or_insert( $info['info'] );
                     $return['message'] = 'addedSource';
                 }
@@ -1033,5 +1055,39 @@ class SBR_Feed_Saver_Manager {
         echo wp_json_encode($feeds_data);
         wp_die();
 	}
+
+     /**
+	 * Cache Single Posts form Posts List
+	 *
+	 * @since 1..1
+	 */
+	public static function cache_single_posts_from_set( $posts, $provider )
+    {
+        $settings = wp_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults());
+        $lang = $settings['localization'];
+        $providers_no_media = ['facebook', 'google'];
+        foreach ( $posts as $single_review ) {
+            $single_review['source'] = $provider;
+			$single_post_cache = Util::sbr_is_pro() ?
+                                new \SmashBalloon\Reviews\Pro\SinglePostCache( $single_review, new \SmashBalloon\Reviews\Pro\MediaFinder($single_review['source']) ) :
+                                new \SmashBalloon\Reviews\Common\SinglePostCache( $single_review );
+
+			$single_post_cache->set_provider_id( $provider['id'] );
+
+			$single_post_cache->set_lang( $lang );
+
+			if ( ! $single_post_cache->db_record_exists() ) {
+				$single_post_cache->resize_avatar( 150 );
+				if ( in_array( $provider['provider'], $providers_no_media,  true ) ) {
+					$single_post_cache->set_storage_data( 'images_done', 1 );
+				}
+				$single_post_cache->store();
+			} else {
+				$single_post_cache->update_single();
+            }
+		}
+    }
+
+
 
 }

@@ -28,14 +28,14 @@ if (!function_exists('humbug_phpscoper_expose_class')) {
         }
     }
 }
-humbug_phpscoper_expose_class('ComposerAutoloaderInit63be3abbe73dc3401223cdf7debca3c2', 'SmashBalloon\Reviews\Vendor\ComposerAutoloaderInit63be3abbe73dc3401223cdf7debca3c2');
+humbug_phpscoper_expose_class('ComposerAutoloaderInita87b441ef0ec09de95e76d0b1f524cff', 'SmashBalloon\Reviews\Vendor\ComposerAutoloaderInita87b441ef0ec09de95e76d0b1f524cff');
 humbug_phpscoper_expose_class('UseTest', 'SmashBalloon\Reviews\Vendor\UseTest');
 
 // Function aliases. For more information see:
 // https://github.com/humbug/php-scoper/blob/master/docs/further-reading.md#function-aliases
 if (!function_exists('assertArgs')) { function assertArgs() { return \SmashBalloon\Reviews\Vendor\assertArgs(...func_get_args()); } }
 if (!function_exists('bar')) { function bar() { return \SmashBalloon\Reviews\Vendor\bar(...func_get_args()); } }
-if (!function_exists('composerRequire63be3abbe73dc3401223cdf7debca3c2')) { function composerRequire63be3abbe73dc3401223cdf7debca3c2() { return \SmashBalloon\Reviews\Vendor\composerRequire63be3abbe73dc3401223cdf7debca3c2(...func_get_args()); } }
+if (!function_exists('composerRequirea87b441ef0ec09de95e76d0b1f524cff')) { function composerRequirea87b441ef0ec09de95e76d0b1f524cff() { return \SmashBalloon\Reviews\Vendor\composerRequirea87b441ef0ec09de95e76d0b1f524cff(...func_get_args()); } }
 if (!function_exists('dbDelta')) { function dbDelta() { return \SmashBalloon\Reviews\Vendor\dbDelta(...func_get_args()); } }
 if (!function_exists('ensureDirExists')) { function ensureDirExists() { return \SmashBalloon\Reviews\Vendor\ensureDirExists(...func_get_args()); } }
 if (!function_exists('formatErrorMessage')) { function formatErrorMessage() { return \SmashBalloon\Reviews\Vendor\formatErrorMessage(...func_get_args()); } }

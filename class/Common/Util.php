@@ -54,7 +54,7 @@ class Util
             ],
             [
                 'type' => 'wordpress.org',
-                'name' => 'Wordpress.org',
+                'name' => 'WordPress.org',
                 'heading' => __( 'Page URL', 'sb-customizer' ),
                 'placeholder' => __( 'https://wordpress.org/...', 'sb-customizer' ),
                 'onlyDetails' => true
@@ -844,7 +844,7 @@ class Util
             ],
             'trustpilotProvider' => [
                 'heading' => __('Upgrade to Pro to display TrustPilot reviews', 'sb-reviews'),
-                'description' => __('Upgrade to our "Plus" tier to display reviews from the well known travel advice site.', 'sb-reviews'),
+                'description' => __('Upgrade to our "Plus" tier to display reviews from the well known business review site.', 'sb-reviews'),
                 'image' => 'upsell-trustpilot.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=trustpilot-modal&utm_content=LiteUsers50OFF',
@@ -866,7 +866,7 @@ class Util
             ],
             'wordpress.orgProvider' => [
                 'heading' => __('Upgrade to Pro to display WordPress.org reviews', 'sb-reviews'),
-                'description' => __('Upgrade to our "Elite" tier to display reviews from the well known travel advice site.', 'sb-reviews'),
+                'description' => __('Upgrade to our "Elite" tier to display reviews for plugins and themes.', 'sb-reviews'),
                 'image' => 'upsell-wordpress.org.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=wordpressorg-modal&utm_content=LiteUsers50OFF',
@@ -920,8 +920,8 @@ class Util
                 'includeContent' => true
             ],
             'reviewsMediaModal' => [
-                'heading' => __('Upgrade to Pro to add images and videos', 'sb-reviews'),
-                'description' => __('Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to add images', 'sb-reviews'),
+                'description' => __('Display images from Yelp and Tripadvisor reviews.', 'sb-reviews'),
                 'image' => 'upsell-reviewsmedia.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=lite-upgrade-footer-coupon&utm_content=LiteUsers50OFF',
@@ -943,7 +943,7 @@ class Util
             ],
             'filtersModal' => [
                 'heading' => __('Upgrade to Pro to filter your reviews', 'sb-reviews'),
-                'description' => __('Build brand trust with positive reviews from real customers.', 'sb-reviews'),
+                'description' => __('Display the exact types of reviews you want customers to see.', 'sb-reviews'),
                 'image' => 'upsell-filters.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=star-filter-modal&utm_content=LiteUsers50OFF',

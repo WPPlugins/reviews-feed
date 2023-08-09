@@ -226,7 +226,7 @@ msgid "Spacing"
 msgstr ""
 
 #: Common/Customizer/Tabs/SBR_Customize_Tab.php:174
-msgid "Verical"
+msgid "Vertical"
 msgstr ""
 
 #: Common/Customizer/Tabs/SBR_Customize_Tab.php:182

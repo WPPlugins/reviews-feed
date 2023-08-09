@@ -67,6 +67,10 @@ class SBRelay
                 break;
         }
 
+        if (isset($data['language']) && ( empty($data['language']) || $data['language'] === 'default' || $data['language'] === null)) {
+            unset($data['language']);
+        }
+
         $args = [
             'method' => $method,
             'headers' => $headers,
@@ -78,9 +82,6 @@ class SBRelay
             $args['timeout'] = 120;
         }
 
-        if (isset($this->data['language']) && !empty($this->data['language']) && $this->data['language'] !== 'default') {
-            $args['language'] = $this->data['language'];
-        }
 
         $response = $callback($url, $args);
         $body = ! is_wp_error( $response )  ? json_decode(wp_remote_retrieve_body($response), true) : [];

@@ -1,5 +1,4 @@
 <?php
-
 if (!defined('SBR_DBVERSION')) {
 	define('SBR_DBVERSION', '1.3');
 }

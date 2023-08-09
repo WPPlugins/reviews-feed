@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2
+class ComposerStaticInita87b441ef0ec09de95e76d0b1f524cff
 {
     public static $files = array (
         'sb_rf_b33e3d135e5d9e47d845c576147bda89' => __DIR__ . '/..' . '/php-di/php-di/src/functions.php',
@@ -71,9 +71,9 @@ class ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit63be3abbe73dc3401223cdf7debca3c2::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita87b441ef0ec09de95e76d0b1f524cff::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita87b441ef0ec09de95e76d0b1f524cff::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita87b441ef0ec09de95e76d0b1f524cff::$classMap;
 
         }, null, ClassLoader::class);
     }

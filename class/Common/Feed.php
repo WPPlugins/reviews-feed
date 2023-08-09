@@ -139,7 +139,7 @@ class Feed
 		} else {
 			$this->statuses['from_cache'] = true;
 			$posts = json_decode($this->feed_cache->get('posts'), true);
-			$header_data = json_decode($this->feed_cache->get('header'), true) ;
+			$header_data = $this->feed_cache->get('header') !== null ? json_decode($this->feed_cache->get('header'), true) : $this->update_header_cache_from_source();
 			$error_cache = $this->feed_cache->get('errors');
 			if ( is_string( $error_cache ) ) {
 				$error_cache = json_decode($error_cache, true);
@@ -215,10 +215,37 @@ class Feed
 			$persistent_business_data_cache->update_data($settings['sources'][0]['provider'], $remote_header_data[0]['info']['id'], $remote_header_data);
 			$this->feed_cache->update_or_insert('header', json_encode($remote_header_data));
         }
-
-
 		return $remote_header_data;
 	}
+
+	public function update_header_cache_from_source()
+	{
+		$settings = $this->get_settings();
+
+		if (empty($settings['sources'])) {
+			return array();
+		}
+		$remote_header_data = [
+				[
+					'info' => [
+					'id' => $settings['sources'][0]['info']['id'],
+					'name' => $settings['sources'][0]['info']['name'],
+					'rating' => $settings['sources'][0]['info']['rating'],
+					'total_rating' => $settings['sources'][0]['info']['total_rating'],
+					'url' => $settings['sources'][0]['info']['url']
+				]
+			]
+		];
+
+		$persistent_business_data_cache = new BusinessDataCache();
+		$persistent_business_data_cache->update_data($settings['sources'][0]['provider'], $settings['sources'][0]['info']['id'], $remote_header_data );
+		$this->feed_cache->update_or_insert('header', json_encode( $remote_header_data ));
+
+		return $remote_header_data ;
+	}
+
+
+
 
 	public function get_remote_posts($settings)
 	{
@@ -279,8 +306,11 @@ class Feed
                     $request['language'] = Util::get_api_call_language($this->settings);
                 }
 
-				$remote_request = new RemoteRequest($request['provider'], $request, $type);
-				$new_data = $remote_request->fetch();
+
+				if( ! SBR_Feed_Saver_Manager::limit_provider_api_calls( $request['provider'] ) ){
+					$remote_request = new RemoteRequest($request['provider'], $request, $type);
+					$new_data = $remote_request->fetch();
+				}
 
 				if (isset($new_data['data'])) {
 					if ( ! empty( $new_data['data']['error'] ) ) {
