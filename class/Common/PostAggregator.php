@@ -44,7 +44,6 @@ class PostAggregator {
 	public function db_post_set( $requests_needed ) {
 		global $wpdb;
 		$table_name = esc_sql( $wpdb->prefix . self::POSTS_TABLE_NAME );
-
 		$where_clause = $this->build_provider_business_where_clause( $requests_needed );
 
 		$results = $wpdb->get_results(

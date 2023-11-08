@@ -49,6 +49,7 @@ class SBR_Support_Builder extends Support_Builder
             'supportContent' => $this->get_support_content(),
             'supportInfo' => $this->get_support_info(),
             'isPro' => Util::sbr_is_pro(),
+            'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
             'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
         ];
 
@@ -60,71 +61,71 @@ class SBR_Support_Builder extends Support_Builder
         $utm_source = Util::sbr_is_pro() ? 'reviews-pro' : 'reviews-free';
 	    return [
 		    [
-			    'heading'       => __('Getting Started', 'sb-reviews'),
-			    'description'   => __( 'Some helpful resources to get you started', 'sb-reviews' ),
+			    'heading'       => __('Getting Started', 'reviews-feed'),
+			    'description'   => __( 'Some helpful resources to get you started', 'reviews-feed' ),
 			    'icon'          => 'rocketicon',
 			    'content'       => [
 				    [
-					    'text' => __('Getting Started with Reviews Feed', 'sb-reviews'),
+					    'text' => __('Getting Started with Reviews Feed', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/docs/getting-started/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Create a Feed'
 				    ],
 				    [
-					    'text' => __('How to Create a Yelp API Key', 'sb-reviews'),
+					    'text' => __('How to Create a Yelp API Key', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/doc/creating-a-yelp-api-key/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Yelp API Key'
 				    ],
 				    [
-					    'text' => __('How to Create a Google API Key', 'sb-reviews'),
+					    'text' => __('How to Create a Google API Key', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/doc/creating-a-google-api-key/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Google API Key'
 				    ],
 			    ],
 			    'button' => [
-				    'text' => __('More help on Getting started', 'sb-reviews'),
+				    'text' => __('More help on Getting started', 'reviews-feed'),
 				    'link' => 'https://smashballoon.com/docs/getting-started/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Getting Started'
 			    ]
 		    ],
 		    [
-			    'heading' => __('Docs & Troubleshooting', 'sb-reviews'),
-			    'description' => __('Run into an issue? Check out our help docs.', 'sb-reviews'),
+			    'heading' => __('Docs & Troubleshooting', 'reviews-feed'),
+			    'description' => __('Run into an issue? Check out our help docs.', 'reviews-feed'),
 			    'icon' => 'bookopen',
 			    'content' => [
 				    [
-					    'text' => __('Guide to GDPR Compliance', 'sb-reviews'),
-					    'link' => 'https://smashballoon.com/docs/reviews-feed--gdpr-compliance/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=GDPR Compliance'
+					    'text' => __('Why do I only see a few reviews?', 'reviews-feed'),
+					    'link' => 'https://smashballoon.com/doc/why-do-i-only-see-a-few-reviews/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=GDPR Compliance'
 				    ],
 				    [
-					    'text' => __('How to Resolve Error Messages', 'sb-reviews'),
+					    'text' => __('How to Resolve Error Messages', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/doc/reviews-feed-error-message-reference/?reviews&utm_campaign=' . $utm_source . '&utm_source=front-end-error&utm_medium=no-posts-found&utm_content=ErrorMessageReference'
 				    ],
 				    [
-					    'text' => __('Translating Google Reviews', 'sb-reviews'),
+					    'text' => __('Translating Google Reviews', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/doc/language-reviews-feed/?reviews&utm_campaign=' . $utm_source . '&utm_source=support&utm_medium=help-docs-language&utm_content=Translating'
 				    ],
 			    ],
 			    'button' => [
-				    'text' => __('View Documentation', 'sb-reviews'),
+				    'text' => __('View Documentation', 'reviews-feed'),
 				    'link' => 'https://smashballoon.com/docs/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=View Documentation'
 			    ]
 		    ],
 		    [
-			    'heading' => __('Additional Resources', 'sb-reviews'),
-			    'description' => __('To help you get the most out of the plugin', 'sb-reviews'),
+			    'heading' => __('Additional Resources', 'reviews-feed'),
+			    'description' => __('To help you get the most out of the plugin', 'reviews-feed'),
 			    'icon' => 'bookplus',
 			    'content' => [
 				    [
-					    'text' => __('Can I Display Multiple Reviews on One Page?', 'sb-reviews'),
+					    'text' => __('Can I Display Multiple Reviews on One Page?', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/doc/can-i-display-multiple-reviews-feeds-on-my-site-or-on-the-same-page/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Google API Key'
 				    ],
 				    [
-					    'text' => __('License Tiers Explained (additional review providers)', 'sb-reviews'),
+					    'text' => __('License Tiers Explained (additional review providers)', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/docs/license-tiers-explained/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=License Tiers Explained'
 				    ],
 				    [
-					    'text' => __('How do I Embed My Feed Directly in a Template?', 'sb-reviews'),
+					    'text' => __('How do I Embed My Feed Directly in a Template?', 'reviews-feed'),
 					    'link' => 'https://smashballoon.com/doc/how-do-i-embed-the-reviews-feed-directly-into-a-theme-template/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=Embed in Template'
 				    ],
 			    ],
 			    'button' => [
-				    'text' => __('View Blog', 'sb-reviews'),
+				    'text' => __('View Blog', 'reviews-feed'),
 				    'link' => 'https://smashballoon.com/blog/?reviews&utm_campaign=' .  $utm_source . '&utm_source=support&utm_medium=docs&utm_content=View Blog'
 			    ]
 		    ]

@@ -83,12 +83,17 @@ class SBR_Settings {
      *
      * @since 1.0
      */
-    public static function get_settings_by_feed_id($feed_id, $preview_settings = false){
+    public static function get_settings_by_feed_id($feed_id, $preview_settings = false, $single_review = false){
         global $wpdb;
 
         if (is_array($preview_settings)) {
             return $preview_settings;
         }
+
+		if( $single_review && intval($feed_id) < 1)
+		{
+			return sbr_settings_defaults();
+		}
 
         if (intval($feed_id) < 1) {
             return false;

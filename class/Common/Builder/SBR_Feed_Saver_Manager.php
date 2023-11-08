@@ -504,12 +504,12 @@ class SBR_Feed_Saver_Manager {
         $filename = $_FILES['feedFile']['name'];
 		$ext = pathinfo( $filename, PATHINFO_EXTENSION );
 		if ( 'json' !== $ext ) {
-			wp_send_json_error( ['message' => __( 'Supports only Json file', 'feeds-for-reviews' )] );
+			wp_send_json_error( ['message' => __( 'Supports only Json file', 'reviews-feed' )] );
 		}
 
 		$imported_settings = file_get_contents( $_FILES['feedFile']['tmp_name'] );
 		if ( empty( $imported_settings ) ) {
-			wp_send_json_error( ["message" => __( "Don't have file, Please try again", "feeds-for-reviews" )] );
+			wp_send_json_error( ["message" => __( "Don't have file, Please try again", "reviews-feed" )] );
 		}
 
 		$feed_return = SBR_Feed_Saver_Manager::import_feed( $imported_settings );
@@ -683,6 +683,7 @@ class SBR_Feed_Saver_Manager {
                     }
                     SBR_Sources::update_or_insert( $info['info'] );
                     $return['message'] = 'addedSource';
+                    $return['newAddedSource'] = $info['info'];
                 }
                 $return['apiKeys']      = get_option('sbr_apikeys', []);
                 $return['sourcesList']  = SBR_Sources::get_sources_list();
@@ -894,7 +895,7 @@ class SBR_Feed_Saver_Manager {
 		$return = [ 'success' => false ];
 
 		if ( empty( $feed_json['sourcesList'] ) ) {
-			$return['message'] = __( 'No feed source is included. Cannot upload feed.', 'feeds-for-reviews' );
+			$return['message'] = __( 'No feed source is included. Cannot upload feed.', 'reviews-feed' );
 			return $return;
 		}
 
@@ -906,12 +907,12 @@ class SBR_Feed_Saver_Manager {
 		if ( $feed_saver->update_or_insert() ) {
 			$return = array(
 				'success' => true,
-				'message' => __( 'Feed settings imported successfully.', 'feeds-for-reviews' ),
+				'message' => __( 'Feed settings imported successfully.', 'reviews-feed' ),
 				'feed_id' => $feed_saver->get_feed_id(),
 			);
 			return $return;
 		} else {
-			$return['message'] = __( 'Could not import feed. Please try again', 'feeds-for-reviews' );
+			$return['message'] = __( 'Could not import feed. Please try again', 'reviews-feed' );
 		}
 		return $return;
 	}

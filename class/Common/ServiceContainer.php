@@ -12,6 +12,7 @@ use SmashBalloon\Reviews\Common\Integrations\Providers\Google;
 use SmashBalloon\Reviews\Common\Integrations\Providers\Yelp;
 use SmashBalloon\Reviews\Common\Services\CLIService;
 use SmashBalloon\Reviews\Common\Services\FeedCacheUpdateService;
+use SmashBalloon\Reviews\Common\Services\SBR_Upgrader;
 use SmashBalloon\Reviews\Common\Services\SettingsManagerService;
 use SmashBalloon\Reviews\Common\Services\ShortcodeService;
 use Smashballoon\Stubs\Services\ServiceProvider;
@@ -49,7 +50,8 @@ class ServiceContainer extends ServiceProvider
         SBR_Blocks::class,
         Tooltip_Wizard::class,
         SBR_Notifications::class,
-        SBR_New_User::class
+        SBR_New_User::class,
+        SBR_Upgrader::class,
     ];
 
     public function register(): void

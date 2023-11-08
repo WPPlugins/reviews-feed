@@ -13,6 +13,7 @@ use Smashballoon\Stubs\Traits\Singleton;
 class Container {
     use Singleton;
 
+
     /**
      * @return \DI\Container
      */

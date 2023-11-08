@@ -15,18 +15,20 @@ class FeedDisplay {
 	public function __construct( Feed $feed, Parser $parser ) {
 		$this->feed = $feed;
 		$this->parser = $parser;
-		$settings = wp_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults());
+		$settings = sbr_recursive_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults());
 		$this->translations = $settings['translations'];
 	}
 
 	public function with_wrap() {
-		$header_data = $this->feed->get_header_data();
+		$header_data = ! $this->feed->is_single_manual_review() ? $this->feed->get_header_data() : [];
 		$header_data = is_array( $header_data ) ? $header_data : [];
 		$posts = $this->feed->get_post_set_page();
 		$feed_id = $this->feed->get_feed_id();
+
 		$shortcode_atts = '{}';
 		$settings = $this->feed->get_settings();
 		$parser = $this->parser;
+
 		wp_enqueue_script( 'sbr_scripts' );
 
 		ob_start();
@@ -99,8 +101,11 @@ class FeedDisplay {
 	}
 
 	public function get_header_heading_content() {
-		$settings = $this->feed->get_settings();
+		if( $this->feed->is_init_wpml() ){
+			return __( 'Reviews', 'reviews-feed' );
+		}
 
+		$settings = $this->feed->get_settings();
 		if ( ! empty( $settings['headerHeadingContent'] ) ) {
 			return $settings['headerHeadingContent'];
 		}
@@ -108,6 +113,9 @@ class FeedDisplay {
 		return __( 'Reviews', 'reviews-feed' );
 	}
 
+	public function get_header_button_text( ) {
+		return isset( $this->translations['writeReview'] ) && !$this->feed->is_init_wpml() ? $this->translations['writeReview'] : __( 'Write a Review', 'reviews-feed' );
+	}
 
 
 	public function get_review_link( $header_data ) {
@@ -215,6 +223,11 @@ class FeedDisplay {
 	}
 
 	public function date( $post, $translations ) {
+
+		if( ! isset( $post['time'] ) || $post['time'] === null || !$post['time'] ){
+			return '';
+		}
+
 		$settings = $this->feed->get_settings();
 		$timestamp = $this->parser->get_time( $post );
 
@@ -222,21 +235,21 @@ class FeedDisplay {
 		$date_formats = self::get_date_formats();
 
 		if ( intval( $settings['dateFormat'] ) === 1 ) {
-			$second = $translations['second'];
-			$seconds = $translations['seconds'];
-			$minute = $translations['minute'];
-			$minutes = $translations['minutes'];
-			$hour = $translations['hour'];
-			$hours = $translations['hours'];
-			$day = $translations['day'];
-			$days = $translations['days'];
-			$week = $translations['week'];
-			$weeks = $translations['weeks'];
-			$month = $translations['month'];
-			$months = $translations['months'];
-			$year = $translations['years'];
-			$years = $translations['years'];
-			$ago = $translations['ago'];
+			$second 	= $this->feed->is_init_wpml() ? __('second', 'reviews-feed') : $translations['second'];
+			$seconds 	= $this->feed->is_init_wpml() ? __('seconds', 'reviews-feed') : $translations['seconds'];
+			$minute 	= $this->feed->is_init_wpml() ? __('minute', 'reviews-feed') : $translations['minute'];
+			$minutes 	= $this->feed->is_init_wpml() ? __('minutes', 'reviews-feed') : $translations['minutes'];
+			$hour 		= $this->feed->is_init_wpml() ? __('hour', 'reviews-feed') : $translations['hour'];
+			$hours 		= $this->feed->is_init_wpml() ? __('hours', 'reviews-feed') : $translations['hours'];
+			$day 		= $this->feed->is_init_wpml() ? __('day', 'reviews-feed') : $translations['day'];
+			$days 		= $this->feed->is_init_wpml() ? __('days', 'reviews-feed') : $translations['days'];
+			$week 		= $this->feed->is_init_wpml() ? __('week', 'reviews-feed') : $translations['week'];
+			$weeks 		= $this->feed->is_init_wpml() ? __('weeks', 'reviews-feed') : $translations['weeks'];
+			$month 		= $this->feed->is_init_wpml() ? __('month', 'reviews-feed') : $translations['month'];
+			$months 	= $this->feed->is_init_wpml() ? __('months', 'reviews-feed') : $translations['months'];
+			$year 		= $this->feed->is_init_wpml() ? __('years', 'reviews-feed') : $translations['years'];
+			$years 		= $this->feed->is_init_wpml() ? __('years', 'reviews-feed') : $translations['years'];
+			$ago 		= $this->feed->is_init_wpml() ? __('ago', 'reviews-feed') : $translations['ago'];
 
 			$lengths = array("60", "60", "24", "7", "4.35", "12", "10");
 			$periods = array($second, $minute, $hour, $day, $week, $month, $year, "decade");

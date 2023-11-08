@@ -361,21 +361,21 @@ class Feed_Locator{
 
 		$locations = array(
 			array(
-				'label' => __( 'Content', 'sbr' ),
+				'label' => __( 'Content', 'reviews-feed' ),
 				'html_locations' => array( 'content', 'unknown' )
 			),
 			array(
-				'label' => __( 'Header', 'sbr' ),
+				'label' => __( 'Header', 'reviews-feed' ),
 				'html_locations' => array( 'header' ),
 				'group_by' => 'feed_id'
 			),
 			array(
-				'label' => __( 'Sidebar', 'sbr' ),
+				'label' => __( 'Sidebar', 'reviews-feed' ),
 				'html_locations' => array( 'sidebar' ),
 				'group_by' => 'feed_id'
 			),
 			array(
-				'label' => __( 'Footer', 'sbr' ),
+				'label' => __( 'Footer', 'reviews-feed' ),
 				'html_locations' => array( 'footer' ),
 				'group_by' => 'feed_id'
 			)

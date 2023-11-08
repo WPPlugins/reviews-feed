@@ -1,5 +1,9 @@
 <?php
 use SmashBalloon\Reviews\Common\Util;
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
+
 function sbr_json_encode( $thing ){
 	if (function_exists('wp_json_encode')) {
 		return wp_json_encode($thing);
@@ -238,6 +242,10 @@ function sbr_settings_defaults(){
 
         //Translation
         'localization'=> 'default',
+
+		//Filter By Length
+        'filterCharCountMin'=> 28,
+        'filterCharCountMax'=> '',
 	];
 }
 
@@ -266,6 +274,7 @@ function sbr_plugin_settings_defaults(){
             'year' => __('year', 'sb-customizer'),
             'years' => __('year', 'sb-customizer'),
             'ago' => __('ago', 'sb-customizer'),
+            'writeReview' => __('Write a Review', 'sb-customizer'),
         ]
 	];
 }
@@ -422,20 +431,20 @@ function sbr_plugin_action_links( $links ){
     $support_link = check_license_valid() ? admin_url('admin.php?page=sbr-support') : admin_url('admin.php?page=sbr');
 	$links = array_merge(
 		array(
-			'<a href="' . esc_url( $settings_link ) . '">' . __('Settings', 'sb-reviews') . '</a>'
+			'<a href="' . esc_url( $settings_link ) . '">' . __('Settings', 'reviews-feed') . '</a>'
 		), $links);
 
     if( !Util::sbr_is_pro() ){
         $links = array_merge(
             array(
-                '<a href="https://smashballoon.com/instagram-feed/?utm_campaign=reviews-free&utm_source=plugins-page&utm_medium=upgrade-link&utm_content=UpgradeToPro" target="_blank" style="font-weight:bold; color: #50a56d;">' . __('Upgrade to Pro', 'sb-reviews') . '</a>'
+                '<a href="https://smashballoon.com/reviews-feed/?utm_campaign=reviews-free&utm_source=plugins-page&utm_medium=upgrade-link&utm_content=UpgradeToPro" target="_blank" style="font-weight:bold; color: #50a56d;">' . __('Upgrade to Pro', 'reviews-feed') . '</a>'
             ),
             $links
         );
     }else{
         $links = array_merge(
             array(
-                '<a href="' . esc_url($support_link) . '">' . __('Support', 'sb-reviews') . '</a>'
+                '<a href="' . esc_url($support_link) . '">' . __('Support', 'reviews-feed') . '</a>'
             ),
             $links
         );
@@ -492,7 +501,7 @@ function sbr_text_domain()
 {
     load_plugin_textdomain('reviews-feed', false, basename(dirname(__FILE__)) . '/languages');
 }
-add_action('plugins_loaded', 'sbr_text_domain');
+add_action('init', 'sbr_text_domain');
 
 function sbr_get_current_time() {
     $current_time = time();
@@ -501,4 +510,19 @@ function sbr_get_current_time() {
      //$current_time = strtotime( 'November 25, 2020' );
 
     return $current_time;
+}
+
+
+function sbr_recursive_parse_args( $args, $defaults ) {
+    $new_args = (array) $defaults;
+
+    foreach ( $args as $key => $value ) {
+    	if ( is_array( $value ) && isset( $new_args[ $key ] ) ) {
+        	$new_args[ $key ] = sbr_recursive_parse_args( $value, $new_args[ $key ] );
+        }
+        else {
+        	$new_args[ $key ] = $value;
+        }
+    }
+	return $new_args;
 }

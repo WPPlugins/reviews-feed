@@ -40,7 +40,7 @@ class SBR_Plugin_Insltaller extends ServiceProvider{
             wp_send_json_error();
         }
 
-        $error = esc_html__('Could not install addon. Please download from smashballoon.com and install manually.', 'sbr-customizer');
+        $error = esc_html__('Could not install addon. Please download from smashballoon.com and install manually.', 'reviews-feed');
 
         if (empty($_POST['plugin'])) {
             wp_send_json_error($error);
@@ -100,7 +100,7 @@ class SBR_Plugin_Insltaller extends ServiceProvider{
             wp_send_json_success( [
                 'plugins' => Util::get_plugins_info(),
                 'recommendedPlugins' => Util::get_smashballoon_recommended_plugins_info(),
-                'message' => !is_wp_error($activated) ? __('Plugin Installed & Activated.', 'sbr-customizer') : __('Plugin Installed.', 'sbr-customizer')
+                'message' => !is_wp_error($activated) ? __('Plugin Installed & Activated.', 'reviews-feed') : __('Plugin Installed.', 'reviews-feed')
             ] );
 
         }

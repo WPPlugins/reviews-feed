@@ -17,7 +17,9 @@
  *
  * @since 2.2
  */
-
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
 use SmashBalloon\Reviews\Common\Parser;
 
 $parser = new Parser();

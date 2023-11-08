@@ -47,6 +47,14 @@ class SBR_General_Tab extends SB_SettingsPage_Tab {
                 'separator' => true
             ],
 
+            'licensekeyfree_section' => [
+                'type' => 'licensekeyfree',
+                'heading' => __('License Key', 'sb-customizer'),
+                'isFreeSetting' => true,
+                'description' => __('Your license key provides access to updates and support', 'sb-customizer'),
+                'separator' => true
+            ],
+
             'sources_section' => [
                 'heading' => __('Manage Sources', 'sb-customizer'),
                 'inputDescription' => __('Add or remove connected accounts', 'sb-customizer'),

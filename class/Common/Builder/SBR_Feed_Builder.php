@@ -79,7 +79,7 @@ class SBR_Feed_Builder extends Feed_Builder {
             'apiKeyLimits' => get_option('sbr_apikeys_limit', []),
             'sourcesList' => $this->get_sources_list(),
             'providers' => Util::get_providers(),
-            'pluginSettings' => wp_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults()),
+            'pluginSettings' => sbr_recursive_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults()),
             'connectFBUrls' => sbr_get_fb_connection_urls(),
             'assetsURL' => SB_COMMON_ASSETS,
             'pluginNotices' => Util::get_plugin_notices(),
@@ -87,7 +87,9 @@ class SBR_Feed_Builder extends Feed_Builder {
             'isPro' => Util::sbr_is_pro(),
             'upsellContent' => Util::upsell_modal_content(),
             'upsellSidebarCards' => Util::sidebar_upsell_cards(),
-            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1),
+            'themeSupportsWidgets' => current_theme_supports( 'widgets' ),
+            'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
         ];
         if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
 			$builder_data['manualSourcePopupInit'] = true;
@@ -182,7 +184,7 @@ class SBR_Feed_Builder extends Feed_Builder {
 
 	        $feed_settings = SBR_Settings::get_settings_by_feed_id( $feed_id );
 
-	        $feed = Util::sbr_is_pro() ? new \SmashBalloon\Reviews\Pro\Feed($feed_settings, $feed_id, new FeedCache($feed_id, 3000)) : new \SmashBalloon\Reviews\Common\Feed( $feed_settings, $feed_id, new FeedCache( $feed_id, 3000 ) );
+	        $feed = Util::sbr_is_pro() ? new \SmashBalloon\Reviews\Pro\Feed($feed_settings, $feed_id, new \SmashBalloon\Reviews\Pro\FeedCache($feed_id, 3000)) : new \SmashBalloon\Reviews\Common\Feed( $feed_settings, $feed_id, new FeedCache( $feed_id, 3000 ) );
 
 	        $feed->init();
             $feed->get_set_cache();

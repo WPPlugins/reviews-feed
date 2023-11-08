@@ -68,6 +68,11 @@ class SBR_Translation_Tab extends SB_SettingsPage_Tab {
                         'heading' => __('Dates', 'sb-customizer'),
                         'elements' => [
                             [
+                                'id' => 'writeReview',
+                                'text' => __('Write a Review', 'sb-customizer'),
+                                'description' => __('Used for header “Write a Review” button', 'sb-customizer'),
+                            ],
+                            [
                                 'id' => 'second',
                                 'text' => __('second', 'sb-customizer'),
                                 'description' => __('Used for “Posted a second ago”', 'sb-customizer'),

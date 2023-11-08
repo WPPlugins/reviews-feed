@@ -15,12 +15,12 @@ class FeedCache {
 	/**
 	 * @var int
 	 */
-	private $feed_id;
+	protected $feed_id;
 
 	/**
 	 * @var string
 	 */
-	private $suffix;
+	protected $suffix;
 
 	/**
 	 * @var int
@@ -56,6 +56,8 @@ class FeedCache {
 	 * @var array
 	 */
 	private $errors;
+
+
 
 	/**
 	 * SBI_Cache constructor. Set the feed id, cache key, legacy
@@ -436,6 +438,8 @@ class FeedCache {
 		return self::CACHE_KEY . $this->feed_id . '_' . $this->suffix;
 	}
 
+
+
 	/**
 	 * Add suffix to cache keys used in the customizer
 	 *
@@ -446,6 +450,7 @@ class FeedCache {
 	private function maybe_customizer_suffix() {
 		$additional_suffix = '';
 		$in_customizer     = ! empty( $_POST['previewSettings'] ) || ( isset( $_GET['page'] ) && $_GET['page'] === 'sbr' );
+
 		if ( $in_customizer ) {
 			$additional_suffix .= '_CUSTOMIZER';
 

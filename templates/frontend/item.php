@@ -6,6 +6,9 @@
  * @version 1.0 Reviews Feed by Smash Balloon
  *
  */
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
 
 $item_classes = $this->item_classes( $post );
 ?>

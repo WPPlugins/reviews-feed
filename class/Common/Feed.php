@@ -22,23 +22,23 @@ class Feed
 
 	protected $statuses = array();
 
-	private $settings;
+	protected $settings;
 
-	private $feed_id;
+	protected $feed_id;
 	private $feed_style;
 
 	private $flag_media_check;
     private $providers_languages;
 
+
+
 	public function __construct($settings, $feed_id, FeedCache $feed_cache)
 	{
 		$this->feed_cache = $feed_cache;
 		$this->feed_id = $feed_id;
-
 		$this->settings = $settings;
 		$this->settings['apiCallLanguage'] = Util::get_api_call_language($settings);
 		$this->feed_style = is_array($settings) && isset($settings['feed_style']) ? $settings['feed_style'] : '';
-
 		$this->statuses = array(
 			'from_cache' => false,
 			'post_found_before_filter' => false,
@@ -56,6 +56,7 @@ class Feed
 			'facebook',
 			'google'
 		];
+
 	}
 
 	public function init()
@@ -64,11 +65,13 @@ class Feed
 			$this->add_error( sprintf( __( 'No feed with the ID %d found.', 'reviews-feed' ), $this->feed_id ), sprintf( __( 'Please go to the %sReviews Feed%s settings page to create a feed.', 'reviews-feed' ), '<a href="' . esc_url( admin_url( 'admin.php?page=sbr' ) ) . '" target="_blank" rel="noopener noreferrer">', '</a>' ) );
 			return;
 		}
-		if ( empty( $this->settings['sources'] ) ) {
+		if ( empty( $this->settings['sources'] ) && ! $this->is_single_manual_review() ) {
 			$this->add_error( sprintf( __( 'No sources available for this feed.', 'reviews-feed' ), $this->feed_id ), sprintf( __( 'Please go to the %sReviews Feed%s settings page add sources for this feed to use.', 'reviews-feed' ), '<a href="' . esc_url( admin_url( 'admin.php?page=sbr' ) ) . '" target="_blank" rel="noopener noreferrer">', '</a>' ) );
 			return;
 		}
-		$this->hydrate_sources();
+		if( ! $this->is_single_manual_review() ){
+			$this->hydrate_sources();
+		}
 	}
 
 	public function get_settings()
@@ -129,27 +132,34 @@ class Feed
 		return $this->header_data;
 	}
 
+	public function is_single_manual_review()
+	{
+		return isset( $this->settings['singleManualReview'] ) && $this->settings['singleManualReview'] === true;
+	}
+
 	public function get_set_cache()
 	{
-		$this->feed_cache->retrieve_and_set();
+		if( ! $this->is_single_manual_review() ){
+			$this->feed_cache->retrieve_and_set();
 
-		if ( $this->feed_cache->is_expired() ) {
-			$posts = $this->update_posts_cache();
-			$header_data = $this->update_header_cache();
-		} else {
-			$this->statuses['from_cache'] = true;
-			$posts = json_decode($this->feed_cache->get('posts'), true);
-			$header_data = $this->feed_cache->get('header') !== null ? json_decode($this->feed_cache->get('header'), true) : $this->update_header_cache_from_source();
-			$error_cache = $this->feed_cache->get('errors');
-			if ( is_string( $error_cache ) ) {
-				$error_cache = json_decode($error_cache, true);
+			if ( $this->feed_cache->is_expired() ) {
+				$posts = $this->update_posts_cache();
+				$header_data = $this->update_header_cache();
+			} else {
+				$this->statuses['from_cache'] = true;
+				$posts = json_decode($this->feed_cache->get('posts'), true);
+				$header_data = $this->feed_cache->get('header') !== null ? json_decode($this->feed_cache->get('header'), true) : $this->update_header_cache_from_source();
+				$error_cache = $this->feed_cache->get('errors');
+				if ( is_string( $error_cache ) ) {
+					$error_cache = json_decode($error_cache, true);
+				}
+				$this->set_errors( $error_cache );
 			}
-			$this->set_errors( $error_cache );
-		}
 
-        $posts = PostAggregator::remove_duplicated_posts_list( $posts, 'json');
-		$this->set_posts($posts);
-		$this->set_header_data($header_data);
+			$posts = PostAggregator::remove_duplicated_posts_list( $posts, 'json');
+			$this->set_posts($posts);
+			$this->set_header_data($header_data);
+		}
 	}
 
 	public function update_posts_cache()
@@ -324,7 +334,7 @@ class Feed
 						$message .= '<br><br>';
 						$message .= sprintf( __( 'This is affecting the source %s for %s. New reviews will not be fetched until this is resolved.', 'reviews-feed' ), wp_strip_all_tags( $request['name'] ), wp_strip_all_tags( $request['provider'] ) );
 						$message .= '<br><br>';
-						$this->add_error( $message, sprintf( __( 'Troubleshoot by visiting %serror message reference page%s.', 'reviews-feed' ), '<a href="https://smashballoon.com/docs/reviews-error-message-reference/?reviews&utm_campaign=reviews-pro&utm_source=feed&utm_medium=apierror&utm_content=Error%20Message%20Reference" target="_blank" rel="noopener noreferrer">', '</a>' ) );
+						$this->add_error( $message, sprintf( __( 'Troubleshoot by visiting %serror message reference page%s.', 'reviews-feed' ), '<a href="https://smashballoon.com/doc/reviews-feed-error-message-reference/?reviews&utm_campaign=reviews-pro&utm_source=feed&utm_medium=apierror&utm_content=Error%20Message%20Reference" target="_blank" rel="noopener noreferrer">', '</a>' ) );
 					}
 					$new_data = $this->add_source_to_post_set( $request, $new_data );
 					$to_push = $type === 'reviews' ? [
@@ -356,8 +366,14 @@ class Feed
 
 	public function get_post_set_page($page = 1)
 	{
-		$posts = $this->get_posts();
+		if( $this->is_single_manual_review() )
+		{
+			return [
+				$this->hydrate_single_manual_review( $this->settings['singleManualReviewContent'] )
+			];
+		}
 
+		$posts = $this->get_posts();
 		$max = $this->settings['numPostDesktop'];
 		if ($this->settings['numPostTablet'] > $this->settings['numPostDesktop']) {
 			$max = $this->settings['numPostTablet'];
@@ -452,6 +468,9 @@ class Feed
 		$is_sortbyrating = isset($settings['sortByRatingEnabled']) && !empty($settings['sortByRatingEnabled']) && $settings['sortByRatingEnabled'] == true ? true : false;
 		$is_randomize = isset($settings['sortRandomEnabled']) && !empty($settings['sortRandomEnabled']) && $settings['sortRandomEnabled'] == true ? true : false;
 
+		$is_minchar = isset($settings['filterCharCountMin']) && !empty($settings['filterCharCountMin']) ? true : false;
+		$is_maxchar = isset($settings['filterCharCountMax']) && !empty($settings['filterCharCountMax']) ? true : false;
+
 		$sort_by_date = $settings['sortByDate'];
 		$sort_by_rating = $settings['sortByRating'];
 
@@ -512,7 +531,13 @@ class Feed
 				}
 			}
 
-			if ($passes_star_filter === true && $passes_word_filter && $passes_moderation) {
+			//Max Length and Min Length checking
+			$text_length = strlen($post['text']);
+			$passes_minchar_filter = ( !$is_minchar || ( $is_minchar && $text_length >= intval($settings['filterCharCountMin']) ) )? true : false;
+			$passes_maxchar_filter = ( !$is_maxchar || ( $is_maxchar && $text_length <= intval($settings['filterCharCountMax']) ) )? true : false;
+
+
+			if ($passes_star_filter === true && $passes_word_filter && $passes_moderation && $passes_minchar_filter && $passes_maxchar_filter) {
 				$keep_post = true;
 			}
 
@@ -580,6 +605,26 @@ class Feed
 		return $post_set;
 	}
 
+	public function hydrate_single_manual_review( $review )
+	{
+		return [
+			'review_id'		=> uniqid(),
+			'text' 			=> $review['content'],
+			'rating' 		=> $review['rating'],
+			'time' 			=> $review['time'],
+			'reviewer' 		=> [
+					'name' 		=> $review['name'],
+					'avatar' 	=> $review['avatar']
+			],
+			'provider'		=> [
+				'name' => $review['provider']
+			]
+		];
 
+	}
+
+	public function is_init_wpml(){
+        return false;
+    }
 
 }

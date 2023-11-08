@@ -11,6 +11,7 @@ use Smashballoon\Customizer\V2\Settings_Builder;
 use SmashBalloon\Reviews\Common\AuthorizationStatusCheck;
 use SmashBalloon\Reviews\Common\Builder\SBR_Sources;
 use SmashBalloon\Reviews\Common\Customizer\DB;
+use SmashBalloon\Reviews\Common\Services\SBR_Upgrader;
 use SmashBalloon\Reviews\Common\Util;
 
 class SBR_Settings_Builder extends Settings_Builder {
@@ -60,7 +61,7 @@ class SBR_Settings_Builder extends Settings_Builder {
             'nonce' => wp_create_nonce('sbr-admin'),
             'apiKeys' => get_option('sbr_apikeys', []),
             'apiKeyLimits' => get_option('sbr_apikeys_limit', []),
-            'pluginSettings' => wp_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults() ),
+            'pluginSettings' => sbr_recursive_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults() ),
             'currentTab' => 'sb-general-tab',
             'sourcesList' => SBR_Sources::get_sources_list(),
             'providers' => Util::get_providers(),
@@ -71,7 +72,9 @@ class SBR_Settings_Builder extends Settings_Builder {
             'isPro' => Util::sbr_is_pro(),
             'assetsURL' => SB_COMMON_ASSETS,
             'upsellContent' => Util::upsell_modal_content(),
-            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1),
+            'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
+            'isDevUrl' => SBR_Upgrader::is_dev_url(  home_url() )
         ];
         if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
 			$settings_data['manualSourcePopupInit'] = true;

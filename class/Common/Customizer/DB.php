@@ -208,10 +208,13 @@ class DB extends \Smashballoon\Customizer\V2\DB{
 		} elseif ( strpos( $args['id'], ',' ) !== false ) {
 			$id_array = explode( ',', str_replace( ' ', '', esc_sql( $args['id'] ) ) );
 		}
+
 		if ( isset( $id_array ) ) {
+			$id_array = array_filter($id_array, function($value) {
+				return !is_null($value) && $value !== '' && !empty($value);
+			});
 			$id_string = "'" . implode( "' , '", array_map( 'esc_sql', $id_array ) ) . "'";
 		}
-
 
         $privilege = '';
 		if ( isset( $id_string ) ) {

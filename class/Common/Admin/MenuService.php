@@ -29,10 +29,10 @@ class MenuService extends ServiceProvider
             $notice_bubble = ' <span class="sbr-notice-alert"><span>'.count( $notifications ).'</span></span>';
         }
 
-        $menu_title = check_license_valid() ? __('All Feeds', 'feed-for-reviews') : __('Set up Plugin', 'feed-for-reviews');
+        $menu_title = check_license_valid() ? __('All Feeds', 'reviews-feed') : __('Set up Plugin', 'reviews-feed');
         $page = add_menu_page(
             $menu_title,
-            __('Reviews Feed', 'feed-for-reviews') . $notice . $notice_bubble,
+            __('Reviews Feed', 'reviews-feed') . $notice . $notice_bubble,
             'manage_options',
             SBR_MENU_SLUG
         );

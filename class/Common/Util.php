@@ -1,5 +1,4 @@
 <?php
-
 namespace SmashBalloon\Reviews\Common;
 use SmashBalloon\Reviews\Common\Builder\SBR_Sources;
 use SmashBalloon\Reviews\Common\Customizer\DB;
@@ -133,6 +132,26 @@ class Util
         return $current_screen !== null && !empty($current_screen) && strpos($current_screen->id, $page) !== false;
     }
 
+    /**
+     * Check Notices for no Provider API KEY
+     *
+     *
+     * @return boolean
+     *
+     * @since 1.0
+     */
+    public static function check_notice_provider_nokey($api_limits)
+    {
+        $noapi_providers = ['wordpress.org', 'trustpilot'];
+        $is_true = $api_limits == $noapi_providers ? false : true;
+
+        foreach ($noapi_providers as $provider) {
+            if( $api_limits == [$provider] ){
+                $is_true = false;
+            }
+        }
+        return $is_true;
+    }
 
     /**
      * Returns a list of notices to be displayed in the SB Reviews Pages
@@ -146,38 +165,37 @@ class Util
         $notices = [];
 
         $api_limits = get_option('sbr_apikeys_limit', []);
-        $should_show_notice = is_array($api_limits) && sizeof($api_limits) > 0;
+        $should_show_notice = is_array($api_limits) && sizeof($api_limits) > 0 && Util::check_notice_provider_nokey($api_limits);
         if ( $should_show_notice ) {
             array_push( $notices, [
                 'type' => 'error',
-                'heading' => __( 'New reviews will not display until an API key is entered for your sources.', 'sb-reviews' ),
-                'description' => __('Due to API limitations your feeds will not show new reviews until you enter an API key on the settings page.', 'sb-reviews'),
+                'heading' => __( 'New reviews will not display until an API key is entered for your sources.', 'reviews-feed' ),
+                'description' => __('Due to API limitations your feeds will not show new reviews until you enter an API key on the settings page.', 'reviews-feed'),
                 'actions' => [
                     [
                         'type' => 'primary',
-                        'text' => __('How to create an API key', 'sb-reviews'),
+                        'text' => __('How to create an API key', 'reviews-feed'),
                         'link' => admin_url('admin.php?page=sbr-settings')
                     ],
                     [
                         'type' => 'secondary',
-                        'text' => __('Go to Settings page', 'sb-reviews'),
+                        'text' => __('Go to Settings page', 'reviews-feed'),
                         'link' => admin_url('admin.php?page=sbr-settings')
                     ]
                 ]
             ] );
-
-            $noAPIKeyProviders = ['trustpilot', 'wordpress.org'];
-            $noAPIProviderxists = count(array_intersect($noAPIKeyProviders, $api_limits)) ? true : false;
-
-            if( $noAPIProviderxists ){
-                array_push( $notices, [
-                    'type' => 'error',
-                    'heading' => __( 'You have reached the number of allowed sources.', 'sb-reviews' ),
-                    'description' => __('Due to API limitations your feeds will not show new reviews because you have reached the number of allowed sources.', 'sb-reviews'),
-                ] );
-            }
         }
 
+        $noAPIKeyProviders = ['trustpilot', 'wordpress.org'];
+        $noAPIProviderxists = count(array_intersect($noAPIKeyProviders, $api_limits)) ? true : false;
+
+        if( $noAPIProviderxists ){
+            array_push( $notices, [
+                'type' => 'error',
+                'heading' => __( 'You have reached the number of allowed sources.', 'reviews-feed' ),
+                'description' => __('Due to API limitations your feeds will not show new reviews because you have reached the number of allowed sources.', 'reviews-feed'),
+            ] );
+        }
 
         return $notices;
     }
@@ -233,8 +251,8 @@ class Util
                 'plugin' => $plugins_list['facebook']['pro'],
                 'link' => $plugins_list['facebook']['link'],
                 'download_plugin' => 'https://downloads.wordpress.org/plugin/custom-facebook-feed.zip',
-                'title' => __('Custom Facebook Feed', 'custom-facebook-feed'),
-                'description' => __('Add Facebook posts from your timeline, albums and much more.', 'custom-facebook-feed'),
+                'title' => __('Custom Facebook Feed', 'reviews-feed'),
+                'description' => __('Add Facebook posts from your timeline, albums and much more.', 'reviews-feed'),
                 'icon' => 'fb-icon.svg',
                 'activated' => $plugins_list['facebook']['activated'],
                 'type' => $plugins_list['facebook']['type'],
@@ -243,8 +261,8 @@ class Util
                 'plugin' => $plugins_list['instagram']['pro'],
                 'link' => $plugins_list['instagram']['link'],
                 'download_plugin' => 'https://downloads.wordpress.org/plugin/instagram-feed.zip',
-                'title' => __('Instagram Feed', 'custom-facebook-feed'),
-                'description' => __('A quick and elegant way to add your Instagram posts to your website. ', 'custom-facebook-feed'),
+                'title' => __('Instagram Feed', 'reviews-feed'),
+                'description' => __('A quick and elegant way to add your Instagram posts to your website. ', 'reviews-feed'),
                 'icon' => 'insta-icon.svg',
                 'activated' => $plugins_list['instagram']['activated'],
                 'type' => $plugins_list['instagram']['type'],
@@ -253,8 +271,8 @@ class Util
                 'plugin' => $plugins_list['twitter']['pro'],
                 'link' => $plugins_list['twitter']['link'],
                 'download_plugin' => 'https://downloads.wordpress.org/plugin/custom-twitter-feeds.zip',
-                'title' => __('Custom Twitter Feeds', 'custom-facebook-feed'),
-                'description' => __('A customizable way to display tweets from your Twitter account. ', 'custom-facebook-feed'),
+                'title' => __('Custom Twitter Feeds', 'reviews-feed'),
+                'description' => __('A customizable way to display tweets from your Twitter account. ', 'reviews-feed'),
                 'icon' => 'twitter-icon.svg',
                 'activated' => $plugins_list['twitter']['activated'],
                 'type' => $plugins_list['twitter']['type'],
@@ -263,8 +281,8 @@ class Util
                 'plugin' => $plugins_list['youtube']['pro'],
                 'link' => $plugins_list['youtube']['link'],
                 'download_plugin' => 'https://downloads.wordpress.org/plugin/feeds-for-youtube.zip',
-                'title' => __('Feeds for YouTube', 'custom-facebook-feed'),
-                'description' => __('A simple yet powerful way to display videos from YouTube. ', 'custom-facebook-feed'),
+                'title' => __('Feeds for YouTube', 'reviews-feed'),
+                'description' => __('A simple yet powerful way to display videos from YouTube. ', 'reviews-feed'),
                 'icon' => 'youtube-icon.svg',
                 'activated' => $plugins_list['youtube']['activated'],
                 'type' => $plugins_list['youtube']['type'],
@@ -788,6 +806,17 @@ class Util
         if ($include_default === false) {
             array_shift($languages);
         }
+
+        //Detect if WPMl is active then add the option
+        if( defined('ICL_SITEPRESS_VERSION') && Util::sbr_is_pro() ){
+            $position = $include_default ? 2 : 1;
+            $languages = array_merge(
+                array_slice($languages, 0, $position),
+                ['wpml' => 'Automatically by WPML'],
+                array_slice($languages, $position)
+            );
+        }
+
         return $languages;
     }
 
@@ -798,9 +827,24 @@ class Util
      *
      * @return string
      */
-    public static function get_api_call_language($settings) {
-		$args = isset( $settings['localization'] ) && $settings['localization'] !== 'default' ? $settings : wp_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults());
+
+    public static function get_settings_language($settings) {
+        $args = isset( $settings['localization'] ) && $settings['localization'] !== 'default'
+                ? $settings
+                : wp_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults());
+
         return $args['localization'];
+    }
+
+    /**
+     * Get Language for API call
+     *
+     * @since 1.0
+     *
+     * @return string
+     */
+    public static function get_api_call_language($settings) {
+        return Util::sbr_is_pro() ? \SmashBalloon\Reviews\Pro\Helpers\SBR_WPML::get_current_language( Util::get_settings_language( $settings ) ) : Util::get_settings_language( $settings );
     }
 
     /**
@@ -831,157 +875,144 @@ class Util
 
         return [
             'facebookProvider' => [
-                'heading' => __('Upgrade to Pro to display Facebook reviews', 'sb-reviews'),
-                'description' => __('Upgrade to our "Plus" tier to display reviews from the well known social media platform.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to display Facebook reviews', 'reviews-feed'),
+                'description' => __('Upgrade to our "Plus" tier to display reviews from the well known social media platform.', 'reviews-feed'),
                 'image' => 'upsell-facebook.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=facebook-modal&utm_content=LiteUsers50OFF',
                     'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=facebook-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=facebook-modal&utm_content=ViewDemo'
+                # 'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=responsive-modal&utm_content=ViewDemo'
                 ],
 
                 'includeContent' => true
             ],
             'trustpilotProvider' => [
-                'heading' => __('Upgrade to Pro to display TrustPilot reviews', 'sb-reviews'),
-                'description' => __('Upgrade to our "Plus" tier to display reviews from the well known business review site.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to display TrustPilot reviews', 'reviews-feed'),
+                'description' => __('Upgrade to our "Plus" tier to display reviews from the well known business review site.', 'reviews-feed'),
                 'image' => 'upsell-trustpilot.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=trustpilot-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=trustpilot-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=trustpilot-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=trustpilot-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'tripadvisorProvider' => [
-                'heading' => __('Upgrade to Pro to display TripAdvisor reviews', 'sb-reviews'),
-                'description' => __('Upgrade to our "Elite" tier to display reviews from the well known travel advice site.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to display TripAdvisor reviews', 'reviews-feed'),
+                'description' => __('Upgrade to our "Elite" tier to display reviews from the well known travel advice site.', 'reviews-feed'),
                 'image' => 'upsell-tripadvisor.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=tripadvisor-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=tripadvisor-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=tripadvisor-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=tripadvisor-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'wordpress.orgProvider' => [
-                'heading' => __('Upgrade to Pro to display WordPress.org reviews', 'sb-reviews'),
-                'description' => __('Upgrade to our "Elite" tier to display reviews for plugins and themes.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to display WordPress.org reviews', 'reviews-feed'),
+                'description' => __('Upgrade to our "Elite" tier to display reviews for plugins and themes.', 'reviews-feed'),
                 'image' => 'upsell-wordpress.org.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=wordpressorg-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=wordpressorg-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=wordpressorg-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=wordpressorg-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'carouselModal' => [
-                'heading' => __('Upgrade to Pro to get Carousel layout', 'sb-reviews'),
-                'description' => __('An eye-catching rotating slider of your videos to add extra content in minimal space on your website.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to get Carousel layout', 'reviews-feed'),
+                'description' => __('An eye-catching rotating slider of your videos to add extra content in minimal space on your website.', 'reviews-feed'),
                 'image' => 'upsell-carousel.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=carousel-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=carousel-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=carousel-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=carousel-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'moreReviewsModal' => [
-                'heading' => __('Upgrade to Pro to display more reviews', 'sb-reviews'),
-                'description' => __('More layout settings to customize the look and feel of your reviews even more.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to display more reviews', 'reviews-feed'),
+                'description' => __('More layout settings to customize the look and feel of your reviews even more.', 'reviews-feed'),
                 'image' => 'upsell-morereviews.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=num-reviews-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=num-reviews-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=num-reviews-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=num-reviews-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'averageRatingModal' => [
-                'heading' => __('Upgrade to Pro to display average rating', 'sb-reviews'),
-                'description' => __('Boost social proof to make more sales conversions with the number of ratings and an average rating.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to display average rating', 'reviews-feed'),
+                'description' => __('Boost social proof to make more sales conversions with the number of ratings and an average rating.', 'reviews-feed'),
                 'image' => 'upsell-averagerating.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=average-rating-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=average-rating-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=average-rating-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=average-rating-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'loadMoreModal' => [
-                'heading' => __('Upgrade to Pro to add load more functionality', 'sb-reviews'),
-                'description' => __('Overwhelm (in a good way) your visitors with additional reviews loaded on the page with a click.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to add load more functionality', 'reviews-feed'),
+                'description' => __('Overwhelm (in a good way) your visitors with additional reviews loaded on the page with a click.', 'reviews-feed'),
                 'image' => 'upsell-loadmore.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=load-more-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=load-more-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=load-more-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=load-more-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'reviewsMediaModal' => [
-                'heading' => __('Upgrade to Pro to add images', 'sb-reviews'),
-                'description' => __('Display images from Yelp and Tripadvisor reviews.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to add images', 'reviews-feed'),
+                'description' => __('Display images from Yelp and Tripadvisor reviews.', 'reviews-feed'),
                 'image' => 'upsell-reviewsmedia.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=lite-upgrade-footer-coupon&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=template-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=template-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=template-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'authorImageModal' => [
-                'heading' => __('Upgrade to Pro to display author images', 'sb-reviews'),
-                'description' => __('Build brand trust with positive reviews from real customers.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to display author images', 'reviews-feed'),
+                'description' => __('Build brand trust with positive reviews from real customers.', 'reviews-feed'),
                 'image' => 'upsell-authorimage.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=author-avatar-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=author-avatar-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=author-avatar-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=author-avatar-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'filtersModal' => [
-                'heading' => __('Upgrade to Pro to filter your reviews', 'sb-reviews'),
-                'description' => __('Display the exact types of reviews you want customers to see.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to filter your reviews', 'reviews-feed'),
+                'description' => __('Show only the most positive reviews and build brand trust with review filtering.', 'reviews-feed'),
                 'image' => 'upsell-filters.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=star-filter-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=star-filter-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=star-filter-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=star-filter-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'moderationModal' => [
-                'heading' => __('Upgrade to Pro to moderate your reviews', 'sb-reviews'),
-                'description' => __('Take complete control of what reviews show in the feed using keyword filters and a visual moderation system.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to moderate your reviews', 'reviews-feed'),
+                'description' => __('Take complete control of what reviews show in the feed using keyword filters and a visual moderation system.', 'reviews-feed'),
                 'image' => 'upsell-moderation.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=moderation-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=moderation-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=moderation-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=moderation-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'templateModal' => [
-                'heading' => __('Upgrade to Pro to get one-click templates!', 'sb-reviews'),
-                'description' => __('Quickly create and preview new feeds with pre-configured options based on popular feed types.', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro to get one-click templates!', 'reviews-feed'),
+                'description' => __('Quickly create and preview new feeds with pre-configured options based on popular feed types.', 'reviews-feed'),
                 'image' => 'upsell-template.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=template-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=template-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=template-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=template-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ],
             'responsiveModal' => [
-                'heading' => __('Upgrade to Pro for responsive layouts', 'sb-reviews'),
-                'description' => __('Take control of your feed layouts by customizing number of reviews & columns', 'sb-reviews'),
+                'heading' => __('Upgrade to Pro for responsive layouts', 'reviews-feed'),
+                'description' => __('Take control of your feed layouts by customizing number of reviews & columns', 'reviews-feed'),
                 'image' => 'upsell-responsive.png',
                 'buttons' => [
                     'lite' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=all-feeds&utm_medium=responsive-modal&utm_content=LiteUsers50OFF',
-                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=temresponsiveplate-modal&utm_content=Upgrade',
-                    'demo' => 'https://smashballoon.com/reviews-feed/demo/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=responsive-modal&utm_content=ViewDemo'
+                    'upgrade' => 'https://smashballoon.com/pricing/reviews-feed/?utm_campaign=reviews-free&utm_source=customizer&utm_medium=temresponsiveplate-modal&utm_content=Upgrade'
                 ],
                 'includeContent' => true
             ]
@@ -1002,26 +1033,26 @@ class Util
         }
         return [
             [
-                'heading' => __('Display images', 'sb-reviews'),
-                'description' => __('With the Pro version enable images like avatars and review  photos', 'sb-reviews'),
+                'heading' => __('Display images', 'reviews-feed'),
+                'description' => __('With the Pro version enable images like avatars and review  photos', 'reviews-feed'),
                 'image'     => 'upswidget-images.png',
                 'modal' => 'authorImageModal'
             ],
             [
-                'heading' => __('Get carousel layout', 'sb-reviews'),
-                'description' => __('Show your reviews in a neat carousel with Review Feed Pro', 'sb-reviews'),
+                'heading' => __('Get carousel layout', 'reviews-feed'),
+                'description' => __('Show your reviews in a neat carousel with Review Feed Pro', 'reviews-feed'),
                 'image'     => 'upswidget-carousel.png',
                 'modal' => 'carouselModal'
             ],
             [
-                'heading' => __('Change your feed style with one-click templates!', 'sb-reviews'),
-                'description' => __('Over 12 templates to choose from', 'sb-reviews'),
+                'heading' => __('Change your feed style with one-click templates!', 'reviews-feed'),
+                'description' => __('Over 12 templates to choose from', 'reviews-feed'),
                 'image'     => 'upswidget-templates.png',
                 'modal' => 'templateModal'
             ],
             [
-                'heading' => __('Only show selected reviews with Moderation mode', 'sb-reviews'),
-                'description' => __('Hide or show only certain reviews', 'sb-reviews'),
+                'heading' => __('Only show selected reviews with Moderation mode', 'reviews-feed'),
+                'description' => __('Hide or show only certain reviews', 'reviews-feed'),
                 'image'     => 'upswidget-moderation.png',
                 'modal' => 'moderationModal'
             ]

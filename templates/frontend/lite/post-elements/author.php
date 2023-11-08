@@ -6,6 +6,9 @@
  * @version 1.0 Reviews Feed by Smash Balloon
  *
  */
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
 ?>
 <div class="sb-item-author-date-ctn sb-fs">
 	<div class="sb-item-author-ctn sb-relative">

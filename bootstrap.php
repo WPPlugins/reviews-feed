@@ -1,4 +1,8 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
+
 if (!defined('SBR_DBVERSION')) {
 	define('SBR_DBVERSION', '1.3');
 }
@@ -62,7 +66,7 @@ if (!defined('SBR_SETTINGSPAGE_TABS_NAMESPACE')) {
 
 //Relay Backend Name Space
 if (!defined('SBR_RELAY_BASE_URL')) {
-    define('SBR_RELAY_BASE_URL', 'https://reviews.smashballoon.com/api/v1.0/');
+   define('SBR_RELAY_BASE_URL', 'https://reviews.smashballoon.com/api/v1.0/');
 }
 
 

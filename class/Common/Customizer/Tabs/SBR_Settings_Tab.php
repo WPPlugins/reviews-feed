@@ -54,7 +54,7 @@ class SBR_Settings_Tab extends SB_Sidebar_Tab {
                 'icon'        => 'filter',
                 'description' => Util::sbr_is_pro() ? '' :
                 sprintf(
-                    __('Upgrade to Pro to apply filters to your reviews feed. %sLearn More%s', 'sb-reviews'),
+                    __('Upgrade to Pro to apply filters to your reviews feed. %sLearn More%s', 'reviews-feed'),
                     '<a>',
                     '</a>'
                 ),
@@ -67,7 +67,7 @@ class SBR_Settings_Tab extends SB_Sidebar_Tab {
                 'controls'    => Util::sbr_is_pro() ? self::get_moderation_controls() : self::get_moderation_free_controls(),
                 'description' => Util::sbr_is_pro() ? '' :
                 sprintf(
-                    __('Upgrade to Pro to moderate your feed. %sLearn More%s', 'sb-reviews'),
+                    __('Upgrade to Pro to moderate your feed. %sLearn More%s', 'reviews-feed'),
                     '<a>',
                     '</a>'
                 ),
@@ -316,8 +316,38 @@ class SBR_Settings_Tab extends SB_Sidebar_Tab {
                         ]
                     ],
                 ]
-            ]
+            ],
             */
+            [//Filter By Length
+                'type'      => 'group',
+                'id'        => 'filter_bycharcount',
+                'heading'   => __('By Character Count', 'sb-customizer'),
+                'controls'  => [
+                    [
+                        'type'          => 'number',
+                        'id'            => 'filterCharCountMin',
+                        'ajaxAction'    => 'feedFlyPreview',
+                        'min'           => 0,
+                        'layout'        => 'third',
+                        'strongheading' => false,
+                        'stacked'       => true,
+                        'heading'       => __('Minimum', 'sb-customizer'),
+                        'trailingText'  => __('characters', 'sb-customizer'),
+                    ],
+                    [
+                        'type'          => 'number',
+                        'id'            => 'filterCharCountMax',
+                        'ajaxAction'    => 'feedFlyPreview',
+                        'min'           => 0,
+                        'layout'        => 'third',
+                        'strongheading' => false,
+                        'stacked'       => true,
+                        'heading'       => __('Maxiumum', 'sb-customizer'),
+                        'trailingText'  => __('characters', 'sb-customizer'),
+                        'placeholder'  => __('Unset', 'sb-customizer'),
+                    ],
+                ]
+            ],
         ];
     }
     /**

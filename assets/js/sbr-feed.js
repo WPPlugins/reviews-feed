@@ -3051,7 +3051,8 @@ if(!sbr_js_exists) {
 							text_limit = typeof feed.settings.misc.contentLength !== 'undefined' ? parseInt(feed.settings.misc.contentLength) : 280;
 						if (text_limit < 1) text_limit = 99999;
 						//Set the full text to be the caption (used in the image alt)
-
+						var captionText = feed.stripEmojihtml($item.find('.sb-item-text').first());
+						/*
 						var captionText = feed.stripEmojihtml($item.find('.sb-item-text').first()),
 							brCount = (captionText.match(/<br>/g) || []).length,
 							brAdjust = true;
@@ -3080,13 +3081,14 @@ if(!sbr_js_exists) {
 
 							text_limit = adjustedTextLimit;
 						}
-
+						*/
 						var short_text = captionText.substring(0, text_limit);
 						short_text = captionText.length > text_limit ? short_text.substr(0, Math.min(short_text.length, short_text.lastIndexOf(" "))) : short_text;
 
 						//Cut the text based on limits set
 						if ($caption.length) {
-							if (short_text === captionText && $item.find('.sb-expand a').attr('data-link') === '') {
+							//if (short_text === captionText && $item.find('.sb-expand a').attr('data-link') === '') {
+							if (short_text === captionText) {
 								$caption.next('.sb-expand').remove();
 							} else {
 
@@ -3095,13 +3097,19 @@ if(!sbr_js_exists) {
 									$item.find('.sb-item-text').html(short_text);
 								}
 								$item.find('.sb-item-text').append($item.find('.sb-expand'));
+								/*
 								if ( $item.find('.sb-expand a').attr('data-link') !== '' ) {
 									$item.find('.sb-expand a').attr('href',$item.find('.sb-expand a').attr('data-link'))
 									$item.find('.sb-expand a').attr('target','blank').attr('rel','noopener noreferrer');
 								} else {
 									$item.find('.sb-expand a').addClass('sb-expand-on-click');
 								}
+								*/
+								$item.find('.sb-expand a').addClass('sb-expand-on-click');
+
 							}
+
+
 						}
 
 						//Show the 'See More' link if needed

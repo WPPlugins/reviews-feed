@@ -89,7 +89,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'heading'     => __('Load More Button', 'sb-customizer'),
                 'description' => Util::sbr_is_pro() ? '' :
                         sprintf(
-                            __('Upgrade to Pro to Load posts asynchronously with Load more button. %sLearn More%s', 'sb-reviews'),
+                            __('Upgrade to Pro to Load posts asynchronously with Load more button. %sLearn More%s', 'reviews-feed'),
                             '<a>',
                             '</a>'
                         ),

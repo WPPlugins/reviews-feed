@@ -45,8 +45,10 @@ class SBR_About_Builder extends About_Builder
             'nonce' => wp_create_nonce('sbr-admin'),
             'assetsURL' => SB_COMMON_ASSETS,
             'plugins' => Util::get_plugins_info(),
+            'isPro' => Util::sbr_is_pro(),
             'recommendedPlugins' => Util::get_smashballoon_recommended_plugins_info(),
-            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1),
+            'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
         ];
 
         return $aboutus_data;

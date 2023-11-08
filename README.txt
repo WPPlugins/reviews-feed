@@ -1,24 +1,24 @@
-=== Reviews Feed - Google Reviews & Yelp Reviews Plugin ===
+=== Reviews Feed – Add Testimonials and Customer Reviews From Google Reviews, Yelp Reviews, TripAdvisor Reviews, and More ===
 Contributors: smashballoon, craig-at-smash-balloon, am, smub
-Tags: Google reviews, reviews, ratings, yelp, Google business
+Tags: Google reviews, reviews, testimonials, yelp, Google business
 Requires at least: 4.1
-Tested up to: 6.3
-Stable tag: 1.0.3
+Tested up to: 6.4
+Stable tag: 1.1
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Display Google reviews and Yelp reviews for any business in a clean, customizable feed on your site.
+Display Google reviews and Yelp reviews from real customers for any business in a clean, customizable feed on your site.
 
 == Description ==
 
-Display Google business reviews and Yelp reviews on your site, either in the same single feed or in multiple different ones.
+Display Google business reviews and Yelp reviews on your site, either in the same single feed or in multiple different ones. Provide social proof through real customer testimonials that will turn site visitors into paying customers.
 
 https://www.youtube.com/watch?v=MFNuktbnaXE
 
 If a Google business listing has a physical location, you can display your latest reviews for it in an attractive feed. You can also enter the website address of any Yelp business and instantly create a feed of your Yelp reviews as well. Business ratings are an important part of social proof to increase customer confidence in your online business. Website visitors will instantly increase their trust in your business if they can see real customer reviews from real customers.
 
-Showing Google rating and Yelp reviews on your website is one of the best ways to convince site visitors to do business with you and boost your conversions.
+Showing Google rating and Yelp reviews on your website is one of the best ways to convince site visitors to do business with you and boost your conversions. Customer testimonials are crucial to building positive brand trust for online businesses.
 
 Our plugin makes it easy to set up an automatically updating feed of Google reviews and Yelp reviews. After installing the plugin, create a feed by visiting the Reviews Feed menu item that appears in your dashboard. Configure a source of reviews for your feed, customize the look and feel, then use a shortcode to display your reviews feed anywhere on your site. It takes less than a minute to get started.
 
@@ -46,6 +46,7 @@ Our plugin makes it easy to set up an automatically updating feed of Google revi
 
 = Pro Version =
 In order to maintain the free version of the plugin on an ongoing basis, and to provide quick and effective support for free, we offer a Pro version of the plugin. The Pro version allows you to:
+* Include Facebook reviews, Trustpilot reviews, TripAdvisor reviews, and WordPress.org reviews
 * Filter reviews by star rating
 * Show reviews in a carousel slider
 * Show images from Yelp reviews that open in a large popup lightbox
@@ -56,6 +57,7 @@ In order to maintain the free version of the plugin on an ongoing basis, and to 
 * Highlight a specific Google review or Yelp review
 * Even more advanced customization options than the free version
 * Block reviews by specific users
+* Integrate with WPML (WordPress Multilingual) to show translated Google reviews in the chosen site language
 
 [Find out more about the Pro version](https://smashballoon.com/reviews-feed/?utm_source=reviews-free&utm_medium=readmefile&utm_campaign=readme-pro-upsell&utm_content=FindOutMore).
 
@@ -194,6 +196,13 @@ We understand that sometimes you need help, have issues or just have questions. 
 * Encourage visitors to leave their own reviews with a link to Google or Yelp to rate your business.
 
 == Changelog ==
+= 1.1 =
+* New: Add a minimum and maximum character length setting to hide short or long reviews if needed. In the feed customizer, visit the Settings tab, Filters sub-tab to configure this setting.
+* Tweak: A source is automatically selected when it's added in the feed creation process.
+* Fix: Fixed an issue that would cause reviews to be shorter than expected.
+* Fix: Fixed the text for expanding reviews.
+* Fix: Fixed issues and PHP warnings that affected sites using PHP 8.1+.
+
 = 1.0.3 =
 * Tweak: Added support for a combined endpoint to retrieve review and header information for Google in one API request.
 * Fix: Fixed typos in some of the customizer settings.
