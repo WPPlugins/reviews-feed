@@ -2,8 +2,8 @@
 Contributors: smashballoon, craig-at-smash-balloon, am, smub
 Tags: Google reviews, reviews, testimonials, yelp, Google business
 Requires at least: 4.1
-Tested up to: 6.6
-Stable tag: 1.1.1
+Tested up to: 6.5
+Stable tag: 1.1.2
 Requires PHP: 7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -198,6 +198,9 @@ We understand that sometimes you need help, have issues or just have questions. 
 * Encourage visitors to leave their own reviews with a link to Google or Yelp to rate your business.
 
 == Changelog ==
+= 1.1.2 =
+* Fix: Fixed an issue that would cause feed sources to update more frequently than intended.
+
 = 1.1.1 =
 * Tweak: Added load more button in sources list.
 * Fix: Miscellaneous fixes and enhancements.
