@@ -42,7 +42,9 @@ class SBR_Admin_Notice extends ServiceProvider{
         <div class="notice notice-error">
             <p>
                 <?php echo sprintf(
-                    __('You have reached the maximum sources limit for (%s), Please enter a valid API key to retrieve new sources. Please add API Key %shere%s', 'reviews-feed'),
+                /* translators: first %s is the name of a review provider (Yelp): The 2nd and third %s are opening and closing anchor HTML tags */
+
+                __('You have reached the review source limit for (%s). In order to add additional sources you\'ll need to create and enter an API key. Please add API key %shere%s.', 'reviews-feed'),
                     ucfirst( join( ", ", $api_limits ) ),
                     '<a href="' . admin_url('admin.php?page=sbr-settings') . '">',
                     '</a>');

@@ -6,7 +6,7 @@ use Smashballoon\Stubs\Services\ServiceProvider;
 
 class LanguageCacheUpgradeRoutine extends ServiceProvider{
     protected $target_version = 1.1;
-	public const POSTS_TABLE_NAME = 'sbr_reviews_posts';
+	public const POSTS_TABLE_NAME = SBR_POSTS_TABLE;
 
     public function register()
     {

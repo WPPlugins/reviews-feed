@@ -29,7 +29,9 @@ class AuthorizationStatusCheck {
 			'provider_source_limit_reached' => $this->get_provider_source_limit_reached(),
 			'tier_allowed_providers' => $this->get_tier_allowed_providers(),
 			'update_frequency' => $this->get_update_frequency(),
-			'last_cron_update' => ! empty( $this->statuses['last_cron_update'] ) ? $this->statuses['last_cron_update'] : 0
+			'last_cron_update' => ! empty( $this->statuses['last_cron_update'] ) ? $this->statuses['last_cron_update'] : 0,
+			'tiers_info' => $this->get_tiers_info()
+
 		);
 
 		return $return;
@@ -69,6 +71,24 @@ class AuthorizationStatusCheck {
 
 		return array();
 	}
+
+	/**
+	 * Get Tiers Info
+	 *
+	 * @return []
+	 */
+	public function get_tiers_info()
+	{
+		return [
+			'google' => 1,
+			'yelp' => 1,
+			'facebook' => 2,
+			'trustpilot' => 2,
+			'tripadvisor' => 3,
+			'wordpress.org' => 3
+		];
+	}
+
 
 	/**
 	 * Tier allowed providers

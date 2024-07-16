@@ -131,7 +131,7 @@ class SBR_Plugin_Insltaller extends ServiceProvider{
         }
 
         wp_send_json_error(
-            __('Could not Activate the Plugin. Please Activate from the Plugins page.', 'sb-customizer')
+            __('Could not Activate the Plugin. Please Activate from the Plugins page.', 'reviews-feed')
         );
 
     }
@@ -159,7 +159,7 @@ class SBR_Plugin_Insltaller extends ServiceProvider{
         }
 
         wp_send_json_error(
-            __('Could not deactivate the Plugin. Please deactivate from the Plugins page.', 'sb-customizer')
+            __('Could not deactivate the Plugin. Please deactivate from the Plugins page.', 'reviews-feed')
         );
 
     }

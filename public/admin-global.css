@@ -26,3 +26,39 @@
 .toplevel_page_sbr [href*="UpgradeToPro"]{
     position: relative;
 }
+
+.sbr-notice-alert {
+    display: inline-block;
+    position: absolute;
+    vertical-align: top;
+    box-sizing: border-box;
+    margin: 0 0 0 4px;
+    padding: 0 5px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background-color: #d63638;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+    z-index: 26;
+}
+
+.sb-men-pro {
+    position: absolute;
+    box-sizing: border-box;
+    margin: 0 0 0 4px;
+    padding: 0 5px;
+    min-width: 18px;
+    height: 19px;
+    border-radius: 9px;
+    background-color: green;
+    color: #fff;
+    font-size: 11px;
+    text-align: center;
+    z-index: 26;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}

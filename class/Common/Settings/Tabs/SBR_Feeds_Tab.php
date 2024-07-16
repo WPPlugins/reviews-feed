@@ -26,7 +26,7 @@ class SBR_Feeds_Tab extends SB_SettingsPage_Tab {
     protected function tab_info(){
         return [
             'id' => 'sb-feeds-tab',
-            'name' => __('Feeds', 'sb-customizer')
+            'name' => __('Feeds', 'reviews-feed')
         ];
     }
 
@@ -41,21 +41,22 @@ class SBR_Feeds_Tab extends SB_SettingsPage_Tab {
         return [
             'caching_section' => [
                 'type' => 'caching',
-                'heading' => __('Caching', 'sb-customizer'),
+                'heading' => __('Caching', 'reviews-feed'),
             ],
             'gdpr_section' => [
                 'id' => 'gdpr',
                 'type' => 'select',
-                'heading' => __('GDPR', 'sb-customizer'),
+                'heading' => __('GDPR', 'reviews-feed'),
                 'info' => sprintf(
-                        __('We will automatically enable GDPR compliance if we detect a supported privacy consent plugin.%sLearn more%s.', 'sb-customizer'),
+                        /* translators: %s: Opening and closing anchor HTML tags */
+                        __('We will automatically enable GDPR compliance if we detect a supported privacy consent plugin.%sLearn more%s.', 'reviews-feed'),
                         '<a href="https://smashballoon.com/gdpr-compliant/?reviews&utm_campaign=reviews-free&utm_source=settings&utm_medium=gdpr-link" target="_blank" rel="noreferrer" >',
                         '</a>'
                 ),
                 'options' => [
-                    'auto' => __('Automatic', 'sb-customizer'),
-                    'yes' => __('Yes', 'sb-customizer'),
-                    'no' => __('No', 'sb-customizer')
+                    'auto' => __('Automatic', 'reviews-feed'),
+                    'yes' => __('Yes', 'reviews-feed'),
+                    'no' => __('No', 'reviews-feed')
                 ],
                 'separator' => true
             ],

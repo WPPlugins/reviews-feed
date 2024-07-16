@@ -8,6 +8,7 @@ namespace SmashBalloon\Reviews\Common;
 
 use SmashBalloon\Reviews\Common\Builder\SBR_Feed_Saver_Manager;
 use SmashBalloon\Reviews\Common\Builder\SBR_Sources;
+use SmashBalloon\Reviews\Common\Helpers\Data_Encryption;
 
 class Feed
 {
@@ -30,6 +31,10 @@ class Feed
 	private $flag_media_check;
     private $providers_languages;
 
+	/**
+	 * Data_Encryption
+	 */
+	private $encryption;
 
 
 	public function __construct($settings, $feed_id, FeedCache $feed_cache)
@@ -56,6 +61,7 @@ class Feed
 			'facebook',
 			'google'
 		];
+		$this->encryption = new Data_Encryption();
 
 	}
 
@@ -175,6 +181,8 @@ class Feed
 				$this->cache_single_posts_from_set($provider_remote_posts['data']['reviews'], $provider_remote_posts['provider_id']);
             }
 		}
+
+
 		$posts = $this->posts_from_db();
 		if ( empty( $posts ) ) {
 			$no_posts_found =__( 'No Posts Found.', 'reviews-feed' );
@@ -184,8 +192,29 @@ class Feed
 				$this->add_error( $no_posts_found, sprintf( __( 'There were no posts found for the sources selected. Make sure reviews are available for this source or change the source by %sediting your feed%s', 'reviews-feed' ), '<a href="' . esc_url( admin_url( 'admin.php?page=sbr' ) ) . '" target="_blank" rel="noopener noreferrer">', '</a>' ) );
 			}
 		}
-		$this->update_cache( $posts );
 
+		$posts = $this->maybe_encrypt_cached_posts($posts);
+		$this->update_cache($posts);
+
+		return $posts;
+	}
+
+
+	/**
+	 * Used to filter Posts and check Facebook that should be encrypted
+	 *
+	 * @param $posts posts list
+	 *
+	 *  @return array
+	 *
+	 */
+	public function maybe_encrypt_cached_posts($posts)
+	{
+		foreach ($posts as $key => $s_post) {
+			if (isset($s_post['provider']['name']) && $s_post['provider']['name'] === 'facebook') {
+				$posts[$key] = $this->encryption->maybe_encrypt(wp_json_encode($s_post));
+			}
+		}
 		return $posts;
 	}
 
@@ -220,10 +249,17 @@ class Feed
 			return array();
 		}
 		$remote_header_data = $this->get_remote_header_data($settings);
-		if (!empty($remote_header_data) && isset($remote_header_data[0]) && isset($remote_header_data[0]['info']) ) {
+		if (!empty($remote_header_data) && isset($remote_header_data[0]) && isset($remote_header_data[0]['info']) && isset($remote_header_data[0]['info']['id'])) {
 			$persistent_business_data_cache = new BusinessDataCache();
 			$persistent_business_data_cache->update_data($settings['sources'][0]['provider'], $remote_header_data[0]['info']['id'], $remote_header_data);
 			$this->feed_cache->update_or_insert('header', json_encode($remote_header_data));
+			$source_to_update = [
+				'id' 			=> $remote_header_data[0]['info']['id'],
+				'provider' 			=> $settings['sources'][0]['provider'],
+				'last_updated' => date('Y-m-d H:i:s'),
+				'info' 		=> json_encode($remote_header_data[0]['info'])
+			];
+			SBR_Sources::update($source_to_update);
         }
 		return $remote_header_data;
 	}
@@ -310,7 +346,15 @@ class Feed
 		$data = array();
 
 		foreach ($requests_needed as $request) {
-			if( ! SBR_Feed_Saver_Manager::check_api_limit( $request['provider'] ) ){
+			if ($request['provider'] === 'collection' && $type === 'sources') {
+				$collection = SBR_Sources::update_collection_ratings($request['account_id']);
+				$info = isset($collection['info']) ? json_decode($collection['info'], true) : [];
+				$data[] = [
+					'info' => $info
+				];
+			}
+
+			if( ! SBR_Feed_Saver_Manager::check_api_limit( $request['provider'] ) && $request['provider'] !== 'collection'){
 
                 if(in_array($request['provider'] , $this->providers_languages) ){
                     $request['language'] = Util::get_api_call_language($this->settings);
@@ -318,8 +362,12 @@ class Feed
 
 
 				if( ! SBR_Feed_Saver_Manager::limit_provider_api_calls( $request['provider'] ) ){
-					$remote_request = new RemoteRequest($request['provider'], $request, $type);
-					$new_data = $remote_request->fetch();
+					if ($request['provider'] === 'facebook') {
+						$new_data = \SmashBalloon\Reviews\Pro\Integrations\Providers\Facebook::get_facebook_info($type, $request);
+					} else {
+						$remote_request = new RemoteRequest($request['provider'], $request, $type);
+						$new_data = $remote_request->fetch();
+					}
 				}
 
 				if (isset($new_data['data'])) {
@@ -345,7 +393,6 @@ class Feed
 				}
 			}
 		}
-
 
 		return $data;
 	}
@@ -479,74 +526,74 @@ class Feed
 
 
 		foreach ($posts as $post) {
-			$keep_post = false;
 
-            //Work Around for facebook Positive / Negative Reviews
-            if( isset( $post['provider'] ) && $post['provider']['name'] === 'facebook' ){
-                if( in_array( $post['rating'], [ 'positive', 'negative' ] ) ){
-                    $post['rating'] = $post['rating'] === 'positive' ? 5 : 1;
-                }
-            }
-
-			$passes_star_filter = !$is_star_filters || ($is_star_filters && (isset($post['rating']) && in_array($post['rating'], $settings['includedStarFilters']))) ? true : false;
-			$has_includeword = false;
-			$has_excludeword = false;
-
-			$passes_word_filter = false;
-			$passes_moderation = true;
-
-
-			if ($is_includeword && !empty($includewords)) {
-				foreach ($includewords as $includeword) {
-					if (strpos(strtolower($post['text']), strtolower($includeword)) !== false) {
-						$has_includeword = true;
+			if (!is_null($post)) {
+				$keep_post = false;
+				//Work Around for facebook Positive / Negative Reviews
+				if (Util::is_facebook_collection_post($post)) {
+					if( in_array( $post['rating'], [ 'positive', 'negative' ] ) ){
+						$post['rating'] = $post['rating'] === 'positive' ? 5 : 1;
 					}
 				}
-			}
 
-			if ($is_excludeword && !empty($excludewords)) {
-				foreach ($excludewords as $excludeword) {
-					if (strpos(strtolower($post['text']), strtolower($excludeword)) !== false) {
-						$has_excludeword = true;
+				$passes_star_filter = !$is_star_filters || ($is_star_filters && (isset($post['rating']) && in_array($post['rating'], $settings['includedStarFilters']))) ? true : false;
+				$has_includeword = false;
+				$has_excludeword = false;
+
+				$passes_word_filter = false;
+				$passes_moderation = true;
+
+
+				if ($is_includeword && !empty($includewords)) {
+					foreach ($includewords as $includeword) {
+						if (strpos(strtolower($post['text']), strtolower($includeword)) !== false) {
+							$has_includeword = true;
+						}
 					}
 				}
-			}
 
-			if (!empty($excludewords) && !empty($includewords)) {
-				$passes_word_filter = $has_includeword && !$has_excludeword;
-			} elseif (!empty($includewords)) {
-				$passes_word_filter = $has_includeword;
-			} else {
-				$passes_word_filter = !$has_excludeword;
-			}
-
-
-			if( $moderatePosts === true && isset( $settings['moderationEnabled'] ) && $settings['moderationEnabled'] === true){
-				$moderation_ids = isset( $settings['moderationType'] ) && $settings['moderationType'] === 'allow' ? $settings['moderationAllowList'] : $settings['moderationBlockList'];
-				if( $settings['moderationType'] === 'allow' ){
-					$passes_moderation = in_array( $post['review_id'], $moderation_ids );
+				if ($is_excludeword && !empty($excludewords)) {
+					foreach ($excludewords as $excludeword) {
+						if (strpos(strtolower($post['text']), strtolower($excludeword)) !== false) {
+							$has_excludeword = true;
+						}
+					}
 				}
-				if ($settings['moderationType'] === 'block') {
-					$passes_moderation = !in_array($post['review_id'], $moderation_ids);
+
+				if (!empty($excludewords) && !empty($includewords)) {
+					$passes_word_filter = $has_includeword && !$has_excludeword;
+				} elseif (!empty($includewords)) {
+					$passes_word_filter = $has_includeword;
+				} else {
+					$passes_word_filter = !$has_excludeword;
+				}
+
+
+				if( $moderatePosts === true && isset( $settings['moderationEnabled'] ) && $settings['moderationEnabled'] === true){
+					$moderation_ids = isset( $settings['moderationType'] ) && $settings['moderationType'] === 'allow' ? $settings['moderationAllowList'] : $settings['moderationBlockList'];
+					if( $settings['moderationType'] === 'allow' ){
+						$passes_moderation = in_array( $post['review_id'], $moderation_ids );
+					}
+					if ($settings['moderationType'] === 'block') {
+						$passes_moderation = !in_array($post['review_id'], $moderation_ids);
+					}
+				}
+
+				//Max Length and Min Length checking
+				$text_length = strlen($post['text']);
+				$passes_minchar_filter = ( !$is_minchar || ( $is_minchar && $text_length >= intval($settings['filterCharCountMin']) ) )? true : false;
+				$passes_maxchar_filter = ( !$is_maxchar || ( $is_maxchar && $text_length <= intval($settings['filterCharCountMax']) ) )? true : false;
+
+
+				if ($passes_star_filter === true && $passes_word_filter && $passes_moderation && $passes_minchar_filter && $passes_maxchar_filter) {
+					$keep_post = true;
+				}
+
+				// $keep_post = apply_filters( 'sbr_passes_filter', $keep_post, $post, $settings );
+				if ( $keep_post ) {
+					$filtered_posts[] = $post;
 				}
 			}
-
-			//Max Length and Min Length checking
-			$text_length = strlen($post['text']);
-			$passes_minchar_filter = ( !$is_minchar || ( $is_minchar && $text_length >= intval($settings['filterCharCountMin']) ) )? true : false;
-			$passes_maxchar_filter = ( !$is_maxchar || ( $is_maxchar && $text_length <= intval($settings['filterCharCountMax']) ) )? true : false;
-
-
-			if ($passes_star_filter === true && $passes_word_filter && $passes_moderation && $passes_minchar_filter && $passes_maxchar_filter) {
-				$keep_post = true;
-			}
-
-			// $keep_post = apply_filters( 'sbr_passes_filter', $keep_post, $post, $settings );
-			if ( $keep_post ) {
-				$filtered_posts[] = $post;
-			}
-
-
 		}
 
 		if (!$is_randomize) {

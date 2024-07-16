@@ -27,7 +27,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
     protected function tab_info(){
         return [
             'id' => 'sb-customize-tab',
-            'name' => __( 'Customize', 'sb-customizer' )
+            'name' => __( 'Customize', 'reviews-feed' )
         ];
     }
 
@@ -41,52 +41,52 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
     protected function tab_sections(){
         return [
             'template_section' => [
-                'heading'     => __('Templates', 'sb-customizer'),
+                'heading'     => __('Templates', 'reviews-feed'),
                 'icon'        => 'templates',
                 'controls'    => self::get_templates_controls(),
                 'separator' => true
             ],
             /*
             'theme_section' => [
-                'heading'     => __('Theme', 'sb-customizer'),
+                'heading'     => __('Theme', 'reviews-feed'),
                 'icon'        => 'theme',
                 'controls'    => self::get_theme_controls(),
                 'separator'   => true
             ],
             */
             'layout_section' => [
-                'heading'     => __('Layout', 'sb-customizer'),
+                'heading'     => __('Layout', 'reviews-feed'),
                 'icon'        => 'layout',
                 'highlight'   => 'posts-layout',
                 'controls'    => self::get_layout_controls(),
             ],
             /*
             'colorpalette_section' => [
-                'heading'     => __('Color Palette', 'sb-customizer'),
+                'heading'     => __('Color Palette', 'reviews-feed'),
                 'icon'        => 'colorpalette',
                 'controls'    => self::get_colorpalette_controls(),
             ],
             'typography_section' => [
-                'heading'     => __('Typography', 'sb-customizer'),
+                'heading'     => __('Typography', 'reviews-feed'),
                 'icon'        => 'typography',
                 'controls'    => self::get_typography_controls(),
                 'separator'   => true
             ],
             */
             'header_section' => [
-                'heading'     => __('Header', 'sb-customizer'),
+                'heading'     => __('Header', 'reviews-feed'),
                 'icon'        => 'header',
                 'highlight'   => 'header',
                 'controls'    => self::get_header_controls()
             ],
             'reviews_section' => [
-                'heading'     => __('Reviews', 'sb-customizer'),
+                'heading'     => __('Reviews', 'reviews-feed'),
                 'icon'        => 'reviews',
                 'highlight'   => 'reviews',
                 'controls'    => self::get_reviews_controls()
             ],
             'loadbutton_section' => [
-                'heading'     => __('Load More Button', 'sb-customizer'),
+                'heading'     => __('Load More Button', 'reviews-feed'),
                 'description' => Util::sbr_is_pro() ? '' :
                         sprintf(
                             __('Upgrade to Pro to Load posts asynchronously with Load more button. %sLearn More%s', 'reviews-feed'),
@@ -150,24 +150,24 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                     [
                         'value' => 'list',
                         'icon'  => 'list',
-                        'label' => __( 'List', 'sb-customizer' )
+                        'label' => __( 'List', 'reviews-feed' )
                     ],
                     /*
                     [
                         'value' => 'grid',
                         'icon'  => 'grid',
-                        'label' => __( 'Grid', 'sb-customizer' )
+                        'label' => __( 'Grid', 'reviews-feed' )
                     ],
                     */
                     [
                         'value' => 'masonry',
                         'icon'  => 'masonry',
-                        'label' => __( 'Masonry', 'sb-customizer' )
+                        'label' => __( 'Masonry', 'reviews-feed' )
                     ],
                     [
                         'value' => 'carousel',
                         'icon'  => 'carousel',
-                        'label' => __( 'Carousel', 'sb-customizer' ),
+                        'label' => __( 'Carousel', 'reviews-feed' ),
                         'upsellModal' => 'carouselModal'
                     ]
                 ]
@@ -175,12 +175,12 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Spacing
                 'type'      => 'group',
                 'id'        => 'layout_spacing',
-                'heading'   => __('Spacing', 'sb-customizer'),
+                'heading'   => __('Spacing', 'reviews-feed'),
                 'controls'  => [
                     [
                         'type'              => 'slider',
                         'id'                => 'verticalSpacing',
-                        'label'             => __('Vertical', 'sb-customizer'),
+                        'label'             => __('Vertical', 'reviews-feed'),
                         'labelIcon'         => 'verticalspacing',
                         'unit'              => 'px',
                         'style'             => [ '.sb-post-item-wrap' => 'margin-bottom:{{value}}px;' ]
@@ -188,7 +188,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                     [
                         'type'              => 'slider',
                         'id'                => 'horizontalSpacing',
-                        'label'             => __('Horizontal', 'sb-customizer'),
+                        'label'             => __('Horizontal', 'reviews-feed'),
                         'condition'         => [
                             'layout' => [
                                 'grid',
@@ -205,7 +205,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Number of Reviews
                 'type'      => 'group',
                 'id'        => 'number_reviews',
-                'heading'   => __('Number of reviews to display', 'sb-customizer'),
+                'heading'   => __('Number of reviews to display', 'reviews-feed'),
                 'controls'  => [
                     [
                         'type'      => 'list',
@@ -241,7 +241,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Grid Columns
                 'type'      => 'group',
                 'id'        => 'grid_columns',
-                'heading'   => __('Columns', 'sb-customizer'),
+                'heading'   => __('Columns', 'reviews-feed'),
                 'condition'         => [
                     'layout' => [
                         'grid'
@@ -281,7 +281,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Masonry Columns
                 'type'      => 'group',
                 'id'        => 'masonry_columns',
-                'heading'   => __('Columns', 'sb-customizer'),
+                'heading'   => __('Columns', 'reviews-feed'),
                 'condition'         => [
                     'layout' => [
                         'masonry'
@@ -321,7 +321,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Carousel Columns & Rows
                 'type'      => 'group',
                 'id'        => 'carousel_columns_rows',
-                'heading'   => __('Columns and Rows', 'sb-customizer'),
+                'heading'   => __('Columns and Rows', 'reviews-feed'),
                 'condition'         => [
                     'layout' => [
                         'carousel'
@@ -330,7 +330,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'controls'  => [
                     [
                         'type'      => 'list',
-                        'heading'   => __('Columns', 'sb-customizer'),
+                        'heading'   => __('Columns', 'reviews-feed'),
                         'controls'  => [
                             [
                                 'type'          => 'number',
@@ -358,7 +358,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                     /*
                     [
                         'type'      => 'list',
-                        'heading'   => __('Rows', 'sb-customizer'),
+                        'heading'   => __('Rows', 'reviews-feed'),
                         'controls'  => [
                             [
                                 'type'          => 'number',
@@ -390,7 +390,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Layout Alignment
                 'type'      => 'group',
                 'id'        => 'layout_alignment',
-                'heading'   => __('Content Alignment', 'sb-customizer'),
+                'heading'   => __('Content Alignment', 'reviews-feed'),
                 'condition'         => [
                     'layout' => [
                         'grid',
@@ -423,7 +423,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Carousel Pagination
                 'type'      => 'group',
                 'id'        => 'carousel_pagination',
-                'heading'   => __('Pagination', 'sb-customizer'),
+                'heading'   => __('Pagination', 'reviews-feed'),
                 'condition'         => [
                     'layout' => [
                         'carousel'
@@ -436,10 +436,10 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'layout'        => 'half',
                         'strongheading' => false,
                         'stacked'       => true,
-                        'heading'       => __( 'Loop Type', 'sb-customizer' ),
+                        'heading'       => __( 'Loop Type', 'reviews-feed' ),
                         'options'       => [
-                            'rewind' => __( 'Rewind', 'sb-customizer' ),
-                            'infinity' => __( 'Infinity', 'sb-customizer' )
+                            'rewind' => __( 'Rewind', 'reviews-feed' ),
+                            'infinity' => __( 'Infinity', 'reviews-feed' )
                         ]
                     ],
                     [
@@ -448,13 +448,13 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'layout'        => 'half',
                         'strongheading' => false,
                         'stacked'       => true,
-                        'heading'       => __( 'Interval Time', 'sb-customizer' ),
+                        'heading'       => __( 'Interval Time', 'reviews-feed' ),
                         'trailingText' => 'ms',
                     ],
                     [
                         'type'      => 'checkbox',
                         'id'        => 'carouselShowArrows',
-                        'label'   => __('Show Navigation Arrows', 'sb-customizer'),
+                        'label'   => __('Show Navigation Arrows', 'reviews-feed'),
                         'stacked'       => true,
                         'options'   => [
                             'enabled' => true,
@@ -464,7 +464,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                     [
                         'type'      => 'checkbox',
                         'id'        => 'carouselShowPagination',
-                        'label'   => __('Show Pagination', 'sb-customizer'),
+                        'label'   => __('Show Pagination', 'reviews-feed'),
                         'stacked'       => true,
                         'options'   => [
                             'enabled' => true,
@@ -474,7 +474,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                     [
                         'type'      => 'checkbox',
                         'id'        => 'carouselEnableAutoplay',
-                        'label'   => __('Enable Autoplay', 'sb-customizer'),
+                        'label'   => __('Enable Autoplay', 'reviews-feed'),
                         'stacked'       => true,
                         'options'   => [
                             'enabled' => true,
@@ -486,12 +486,12 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Content Length
                 'type'      => 'group',
                 'id'        => 'content_lengthreviews',
-                'heading'   => __('Content Length', 'sb-customizer'),
+                'heading'   => __('Content Length', 'reviews-feed'),
                 'controls'  => [
                         [
                             'type'          => 'number',
                             'id'            => 'contentLength',
-                            'trailingText'   => __('characters', 'sb-customizer'),
+                            'trailingText'   => __('characters', 'reviews-feed'),
                         ]
                     ],
             ],
@@ -514,22 +514,22 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'options' => [
                     [
                         'value' => 'inherit',
-                        'label' => __( 'Inherit from Theme', 'sb-customizer' )
+                        'label' => __( 'Inherit from Theme', 'reviews-feed' )
                     ],
                     [
                         'value' => 'light',
                         'icon' => 'sun',
-                        'label' => __( 'Light', 'sb-customizer' )
+                        'label' => __( 'Light', 'reviews-feed' )
                     ],
                     [
                         'value' => 'dark',
                         'icon' => 'moon',
-                        'label' => __( 'Dark', 'sb-customizer' )
+                        'label' => __( 'Dark', 'reviews-feed' )
                     ],
                     [
                         'value' => 'custom',
                         'icon' => 'cog',
-                        'label' => __( 'Custom', 'sb-customizer' )
+                        'label' => __( 'Custom', 'reviews-feed' )
                     ]
             ]
             ],
@@ -564,7 +564,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'type'      => 'switcher',
                 'id'        => 'showHeader',
                 'layout'    => 'third',
-                'label'     => __('Enable', 'sb-customizer'),
+                'label'     => __('Enable', 'reviews-feed'),
                 'options'   => [
                     'enabled' => true,
                     'disabled' => false
@@ -574,14 +574,14 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'type'          => 'checkboxsection',
                 'id'            => 'header_content_sections',
                 'settingId'     => 'headerContent',
-                'topLabel'      => __('Name', 'sb-customizer'),
+                'topLabel'      => __('Name', 'reviews-feed'),
                 'condition'         => [
                     'showHeader' => [ true ]
                 ],
                 'includeTop'    => true,
                 'controls'   => [
                     [//Heading Section
-                        'heading'   => __('Heading', 'sb-customizer'),
+                        'heading'   => __('Heading', 'reviews-feed'),
                         'id'        => 'heading',
                         'highlight'   => 'heading',
                         'controls'  => [
@@ -589,7 +589,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                 'type'          => 'text',
                                 'layout'        => 'third',
                                 'id'            => 'headerHeadingContent',
-                                'heading'       => __('Content', 'sb-customizer'),
+                                'heading'       => __('Content', 'reviews-feed'),
                                 'stacked'       => true,
                                 'strongheading'     => false,
                                 'bottom'    => -2,
@@ -606,12 +606,12 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Heading Color
                                 'type'      => 'group',
                                 'id'        => 'heading_color',
-                                'heading'   => __('Color', 'sb-customizer'),
+                                'heading'   => __('Color', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'colorpicker',
                                         'id'                => 'headingColor',
-                                        'heading'           => __('Text', 'sb-customizer'),
+                                        'heading'           => __('Text', 'reviews-feed'),
                                         'layout'            => 'third',
                                         'stacked'           => true,
                                         'strongheading'     => false,
@@ -627,7 +627,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                 'bottom' => 15,
                             ],
                             [//Heading Spacing
-                                'heading' => __('Element Spacing', 'sb-customizer'),
+                                'heading' => __('Element Spacing', 'reviews-feed'),
                                 'type' => 'heading',
                                 'stacked' => true
                             ],
@@ -635,27 +635,27 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                 'type' => 'distance',
                                 'distancetype' => 'padding',
                                 'id' => 'headerHeadingPadding',
-                                'heading' => __('Padding', 'sb-customizer'),
+                                'heading' => __('Padding', 'reviews-feed'),
                                 'style' => [ '.sb-feed-header-heading' => 'padding:{{value}};' ]
                             ],
                             [
                                 'type' => 'distance',
                                 'distancetype' => 'margin',
                                 'id' => 'headerHeadingMargin',
-                                'heading' => __('Margin', 'sb-customizer'),
+                                'heading' => __('Margin', 'reviews-feed'),
                                 'style' => [ '.sb-feed-header-heading' => 'margin:{{value}};' ]
                             ]
                         ]
                     ],
                     [//Header Button Section
-                        'heading'   => __('Button', 'sb-customizer'),
+                        'heading'   => __('Button', 'reviews-feed'),
                         'id'        => 'button',
                         'highlight'   => 'header-button',
                         'controls'  => [
                             [//Button Link To
                                 'type'      => 'group',
                                 'id'        => 'button_linkto_gr',
-                                'heading'   => __('Link to', 'sb-customizer'),
+                                'heading'   => __('Link to', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'          => 'select',
@@ -663,8 +663,8 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'strongheading' => false,
                                         'stacked'       => true,
                                         'options'       => [
-                                            'google' => __( 'Google (Write a Review)', 'sb-customizer' ),
-                                            'external' => __( 'External Link', 'sb-customizer' )
+                                            'google' => __( 'Google (Write a Review)', 'reviews-feed' ),
+                                            'external' => __( 'External Link', 'reviews-feed' )
                                         ]
                                     ],
                                     [
@@ -682,7 +682,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Button Icon
                                 'type'      => 'group',
                                 'id'        => 'button_icon_gr',
-                                'heading'   => __('Icon', 'sb-customizer'),
+                                'heading'   => __('Icon', 'reviews-feed'),
                                 'controls'  => [
 
                                 ]
@@ -691,7 +691,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Button Text
                                 'type'      => 'group',
                                 'id'        => 'button_text_gr',
-                                'heading'   => __('Text', 'sb-customizer'),
+                                'heading'   => __('Text', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'      => 'font',
@@ -703,7 +703,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Button Color
                                 'type'      => 'group',
                                 'id'        => 'button_color_gr',
-                                'heading'   => __('Color', 'sb-customizer'),
+                                'heading'   => __('Color', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'      => 'colorpicker',
@@ -711,7 +711,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'stacked'   => true,
                                         'strongheading' => false,
                                         'layout'    => 'third',
-                                        'heading'   => __('Text', 'sb-customizer'),
+                                        'heading'   => __('Text', 'reviews-feed'),
                                         'style'     => [ '.sb-feed-header-btn' => 'color:{{value}};']
                                     ],
                                     [
@@ -720,7 +720,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'stacked'   => true,
                                         'strongheading' => false,
                                         'layout'    => 'third',
-                                        'heading'   => __('Background', 'sb-customizer'),
+                                        'heading'   => __('Background', 'reviews-feed'),
                                         'style'     => [ '.sb-feed-header-btn' => 'background:{{value}};']
                                     ],
                                     [
@@ -729,7 +729,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'stacked'   => true,
                                         'strongheading' => false,
                                         'layout'    => 'third',
-                                        'heading'   => __('Text/ Hover', 'sb-customizer'),
+                                        'heading'   => __('Text/ Hover', 'reviews-feed'),
                                         'style'     => [ '.sb-feed-header-btn:hover' => 'color:{{value}};']
                                     ],
                                     [
@@ -738,7 +738,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'stacked'   => true,
                                         'strongheading' => false,
                                         'layout'    => 'third',
-                                        'heading'   => __('Bg/ Hover', 'sb-customizer'),
+                                        'heading'   => __('Bg/ Hover', 'reviews-feed'),
                                         'style'     => [ '.sb-feed-header-btn:hover' => 'background:{{value}};']
                                     ]
 
@@ -747,20 +747,20 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Button Spacing
                                 'type'      => 'group',
                                 'id'        => 'button_spacing',
-                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'padding',
                                         'id'                => 'headerButtonPadding',
-                                        'heading'           => __('Padding', 'sb-customizer'),
+                                        'heading'           => __('Padding', 'reviews-feed'),
                                         'style'             => [ '.sb-feed-header-btn' => 'padding:{{value}};' ]
                                     ],
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'margin',
                                         'id'                => 'headerButtonMargin',
-                                        'heading'           => __('Margin', 'sb-customizer'),
+                                        'heading'           => __('Margin', 'reviews-feed'),
                                         'style'             => [ '.sb-feed-header-btn' => 'margin:{{value}};' ]
                                     ]
 
@@ -769,7 +769,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         ]
                     ],
                     [
-                        'heading'   => __('Average Review Rating', 'sb-customizer'),
+                        'heading'   => __('Average Review Rating', 'reviews-feed'),
                         'id'        => 'averagereview',
                         'highlight'   => 'header-average',
                         'upsellModal' => 'averageRatingModal',
@@ -777,7 +777,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Rating Text
                                 'type'      => 'group',
                                 'id'        => 'rating_gr',
-                                'heading'   => __('Rating', 'sb-customizer'),
+                                'heading'   => __('Rating', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'      => 'font',
@@ -789,7 +789,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Rating Text
                                 'type'      => 'group',
                                 'id'        => 'ratingsubtext_gr',
-                                'heading'   => __('Rating Subtext', 'sb-customizer'),
+                                'heading'   => __('Rating Subtext', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'      => 'font',
@@ -801,7 +801,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Rating Color
                                 'type'      => 'group',
                                 'id'        => 'button_color_gr',
-                                'heading'   => __('Color', 'sb-customizer'),
+                                'heading'   => __('Color', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'      => 'colorpicker',
@@ -809,7 +809,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'layout'    => 'third',
                                         'stacked'   => true,
                                         'strongheading' => false,
-                                        'heading'   => __('Rating Icon', 'sb-customizer'),
+                                        'heading'   => __('Rating Icon', 'reviews-feed'),
                                         'style'     => [ '.sb-feed-header-rating-icons' => 'color:{{value}};']
                                     ],
                                     [
@@ -818,7 +818,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'layout'    => 'third',
                                         'stacked'   => true,
                                         'strongheading' => false,
-                                        'heading'   => __('Rating', 'sb-customizer'),
+                                        'heading'   => __('Rating', 'reviews-feed'),
                                         'style'     => [ '.sb-feed-header-rating' => 'color:{{value}};']
                                     ],
                                     [
@@ -827,7 +827,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'layout'    => 'third',
                                         'stacked'   => true,
                                         'strongheading' => false,
-                                        'heading'   => __('Subtext', 'sb-customizer'),
+                                        'heading'   => __('Subtext', 'reviews-feed'),
                                         'style'     => [ '.sb-feed-header-rating-subtext' => 'color:{{value}};']
                                     ]
                                 ]
@@ -835,20 +835,20 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Rating Spacing
                                 'type'      => 'group',
                                 'id'        => 'rating_spacing',
-                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'padding',
                                         'id'                => 'headerAvReviewPadding',
-                                        'heading'           => __('Padding', 'sb-customizer'),
+                                        'heading'           => __('Padding', 'reviews-feed'),
                                         'style'             => [ '.sb-feed-header-bottom' => 'padding:{{value}};' ]
                                     ],
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'margin',
                                         'id'                => 'headerAvReviewMargin',
-                                        'heading'           => __('Margin', 'sb-customizer'),
+                                        'heading'           => __('Margin', 'reviews-feed'),
                                         'style'             => [ '.sb-feed-header-bottom' => 'margin:{{value}};' ]
                                     ]
 
@@ -862,7 +862,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Header Spacing
                 'type' => 'group',
                 'id' => 'header_spacing',
-                'heading' => __('Element Header Spacing', 'sb-customizer'),
+                'heading' => __('Element Header Spacing', 'reviews-feed'),
                 'condition' => [
                     'showHeader' => [ true ]
                 ],
@@ -874,7 +874,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition' => [
                             'showHeader' => [ true ]
                         ],
-                        'heading' => __('Padding', 'sb-customizer'),
+                        'heading' => __('Padding', 'reviews-feed'),
                         'style' => [ '.sb-feed-header' => 'padding:{{value}};' ]
                     ],
                     [
@@ -884,7 +884,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition' => [
                             'showHeader' => [ true ]
                         ],
-                        'heading' => __('Margin', 'sb-customizer'),
+                        'heading' => __('Margin', 'reviews-feed'),
                         'style' => [ '.sb-feed-header' => 'margin:{{value}};' ]
                     ]
                 ]
@@ -905,7 +905,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 [
                     'type'              => 'section',
                     'id'                 => 'reviews_style_nested',
-                    'heading'           => __('Post Style', 'sb-customizer'),
+                    'heading'           => __('Post Style', 'reviews-feed'),
                     'icon'              => 'theme',
                     'highlight'         => 'reviews',
                     'controls'          => self::get_nested_post_style_controls(),
@@ -913,8 +913,8 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 [
                     'type'              => 'section',
                     'id'                 => 'reviews_individual_nested',
-                    'heading'           => __('Edit Individual Elements', 'sb-customizer'),
-                    'description'       => __('Hide or Show individual elements of a post or edit their options', 'sb-customizer'),
+                    'heading'           => __('Edit Individual Elements', 'reviews-feed'),
+                    'description'       => __('Hide or Show individual elements of a post or edit their options', 'reviews-feed'),
                     'icon'              => 'reviews',
                     'highlight'         => 'reviews',
                     'controls'          => self::get_nested_review_elements_controls(),
@@ -935,7 +935,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'type'      => 'switcher',
                 'id'        => 'showLoadButton',
                 'layout'    => 'third',
-                'label'     => __('Enable', 'sb-customizer'),
+                'label'     => __('Enable', 'reviews-feed'),
                 'hidePro'   => true,
                 'options'   => [
                     'enabled' => true,
@@ -946,7 +946,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Load More Icon
                 'type'      => 'group',
                 'id'        => 'loadmorebutton_icon',
-                'heading'   => __('Icon', 'sb-customizer'),
+                'heading'   => __('Icon', 'reviews-feed'),
                 'condition' => [
                     'showLoadButton' => [ true ]
                 ],
@@ -958,7 +958,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             */[//Load More Text
                 'type'      => 'group',
                 'id'        => 'loadmorebutton_text',
-                'heading'   => __('Text', 'sb-customizer'),
+                'heading'   => __('Text', 'reviews-feed'),
                 'condition' => [
                     'showLoadButton' => [ true ]
                 ],
@@ -970,7 +970,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             'showLoadButton' => [ true ]
                         ],
                         'upsellModal' => 'loadMoreModal',
-                        'heading'           => __('Text', 'sb-customizer'),
+                        'heading'           => __('Text', 'reviews-feed'),
                         'headingstrong'     => false,
                         'stacked'           => true,
                         'layout'            => 'third'
@@ -989,7 +989,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Load More Color
                 'type'      => 'group',
                 'id'        => 'loadmorebutton_color',
-                'heading'   => __('Color', 'sb-customizer'),
+                'heading'   => __('Color', 'reviews-feed'),
                 'condition' => [
                     'showLoadButton' => [ true ]
                 ],
@@ -1001,7 +1001,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition'         => [
                                 'showLoadButton' => [ true ]
                         ],
-                         'heading'          => __('Text', 'sb-customizer'),
+                         'heading'          => __('Text', 'reviews-feed'),
                          'layout'           => 'third',
                          'stacked'          => true,
                          'headingstrong'    => false,
@@ -1014,7 +1014,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition'         => [
                                 'showLoadButton' => [ true ]
                         ],
-                         'heading'          => __('Text', 'sb-customizer'),
+                         'heading'          => __('Text', 'reviews-feed'),
                          'layout'           => 'third',
                          'stacked'          => true,
                          'headingstrong'    => false,
@@ -1027,7 +1027,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition'         => [
                                 'showLoadButton' => [ true ]
                         ],
-                         'heading'          => __('Text / Hover', 'sb-customizer'),
+                         'heading'          => __('Text / Hover', 'reviews-feed'),
                          'layout'           => 'third',
                          'stacked'          => true,
                          'headingstrong'    => false,
@@ -1040,7 +1040,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition'         => [
                                 'showLoadButton' => [ true ]
                         ],
-                         'heading'          => __('Bg / Hover', 'sb-customizer'),
+                         'heading'          => __('Bg / Hover', 'reviews-feed'),
                          'layout'           => 'third',
                          'stacked'          => true,
                          'headingstrong'    => false,
@@ -1051,7 +1051,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Load More Spacing
                 'type'      => 'group',
                 'id'        => 'loadmorebutton_spacing',
-                'heading'   => __('Element Spacing', 'sb-customizer'),
+                'heading'   => __('Element Spacing', 'reviews-feed'),
                 'condition' => [
                     'showLoadButton' => [ true ]
                 ],
@@ -1061,7 +1061,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'distancetype'      => 'padding',
                         'id'                => 'loadButtonPadding',
                         'upsellModal'       => 'loadMoreModal',
-                        'heading'           => __('Padding', 'sb-customizer'),
+                        'heading'           => __('Padding', 'reviews-feed'),
                         'condition'         => [
                             'showLoadButton' => [ true ]
                         ],
@@ -1072,7 +1072,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'distancetype'      => 'margin',
                         'id'                => 'loadButtonMargin',
                         'upsellModal'       => 'loadMoreModal',
-                        'heading'           => __('Margin', 'sb-customizer'),
+                        'heading'           => __('Margin', 'reviews-feed'),
                         'condition'         => [
                             'showLoadButton' => [ true ]
                         ],
@@ -1100,13 +1100,13 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                     [
                         'value' => 'boxed',
                         'icon'  => 'post-boxed',
-                        'label' => __( 'Boxed', 'sb-customizer' )
+                        'label' => __( 'Boxed', 'reviews-feed' )
                     ],
                     [
 
                         'value' => 'regular',
                         'icon'  => 'regular',
-                        'label' => __( 'Regular', 'sb-customizer' )
+                        'label' => __( 'Regular', 'reviews-feed' )
                     ]
                 ]
             ],
@@ -1116,12 +1116,12 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'condition'	=> [
                     'postStyle' => ['boxed']
                 ],
-                'heading'   => __('Colors', 'sb-customizer'),
+                'heading'   => __('Colors', 'reviews-feed'),
                 'controls'  => [
                     [
                         'type'              => 'colorpicker',
                         'id'                => 'boxedBackgroundColor',
-                        'heading'           => __('Background Color', 'sb-customizer'),
+                        'heading'           => __('Background Color', 'reviews-feed'),
                         'condition'	=> [
                             'postStyle' => ['boxed']
                         ],
@@ -1136,7 +1136,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [
                 'type'      => 'group',
                 'id'        => 'reviews_properties',
-                'heading'   => __('Properties', 'sb-customizer'),
+                'heading'   => __('Properties', 'reviews-feed'),
                 'controls'  => [
                     [
                         'type'      => 'boxshadow',
@@ -1144,7 +1144,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition'	=> [
                             'postStyle' => ['boxed']
                         ],
-                        'label'     => __('Box Shadow', 'sb-customizer'),
+                        'label'     => __('Box Shadow', 'reviews-feed'),
                         'style'     => [ '.sb-post-item-wrap' => 'box-shadow:{{value}};' ]
                     ],
                     [
@@ -1153,13 +1153,13 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         'condition'	=> [
                             'postStyle' => ['boxed']
                         ],
-                        'label'     => __('Corner Radius', 'sb-customizer'),
+                        'label'     => __('Corner Radius', 'reviews-feed'),
                         'style'     => [ '.sb-post-item-wrap' => 'border-radius:{{value}};' ]
                     ],
                     [
                         'type'      => 'stroke',
                         'id'        => 'postStroke',
-                        'label'     => __('Stroke', 'sb-customizer'),
+                        'label'     => __('Stroke', 'reviews-feed'),
                         'style'     => [
                                 '[data-post-style="boxed"] .sb-post-item-wrap' => 'border:{{value}};',
                                 '[data-post-style="regular"] .sb-post-item-wrap' => 'border-bottom:{{value}};'
@@ -1171,13 +1171,13 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
             [//Post Item Padding
                 'type'      => 'group',
                 'id'        => 'reviews_item_spacing',
-                'heading'   => __('Element Spacing', 'sb-customizer'),
+                'heading'   => __('Element Spacing', 'reviews-feed'),
                 'controls'  => [
                     [
                         'type'              => 'distance',
                         'distancetype'      => 'padding',
                         'id'                => 'postPadding',
-                        'heading'           => __('Padding', 'sb-customizer'),
+                        'heading'           => __('Padding', 'reviews-feed'),
                         'style'             => [ '.sb-post-item-wrap' => 'padding:{{value}};' ]
                     ]
                 ]
@@ -1198,25 +1198,25 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                 'type'          => 'checkboxsection',
                 'id'            => 'individual_elements_sections',
                 'settingId'     => 'postElements',
-                'topLabel'      => __('Name', 'sb-customizer'),
+                'topLabel'      => __('Name', 'reviews-feed'),
                 'includeTop'    => true,
                 'enableSorting' => Util::sbr_is_pro() ? true : false,
                 'controls'   => [
                     [//Post Rating
-                        'heading'   => __('Rating', 'sb-customizer'),
+                        'heading'   => __('Rating', 'reviews-feed'),
                         'id'        => 'rating',
                         'highlight' => 'post-rating-icon',
                         'controls'  => [
                             [
                                 'type'      => 'group',
                                 'id'        => 'rating_icon',
-                                'heading'   => __('Icon Color', 'sb-customizer'),
+                                'heading'   => __('Icon Color', 'reviews-feed'),
                                 'controls' => [
                                     //ICON CHOOSER HERE
                                     [
                                         'type'              => 'colorpicker',
                                         'id'                => 'ratingIconColor',
-                                        'heading'           => __('Color', 'sb-customizer'),
+                                        'heading'           => __('Color', 'reviews-feed'),
                                         'layout'            => 'third',
                                         'style'             => [ '.sb-item-rating' => 'color:{{value}}' ]
                                     ],
@@ -1226,20 +1226,20 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Rating Spacing
                                 'type'      => 'group',
                                 'id'        => 'rating_icon_spacing',
-                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'padding',
                                         'id'                => 'ratingIconPadding',
-                                        'heading'           => __('Padding', 'sb-customizer'),
+                                        'heading'           => __('Padding', 'reviews-feed'),
                                         'style'             => [ '.sb-item-rating' => 'padding:{{value}};' ]
                                     ],
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'margin',
                                         'id'                => 'ratingIconMargin',
-                                        'heading'           => __('Margin', 'sb-customizer'),
+                                        'heading'           => __('Margin', 'reviews-feed'),
                                         'style'             => [ '.sb-item-rating' => 'margin:{{value}};' ]
                                     ]
                                 ]
@@ -1247,14 +1247,14 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         ]
                     ],
                     [//Post Review Paragraph
-                        'heading'   => __('Review Paragraph', 'sb-customizer'),
+                        'heading'   => __('Review Paragraph', 'reviews-feed'),
                         'id'        => 'text',
                         'highlight' => 'post-text',
                         'controls'  => [
                             [//Paragraph Text Font
                                 'type'      => 'group',
                                 'id'        => 'text_paragraph_font',
-                                'heading'   => __('Font', 'sb-customizer'),
+                                'heading'   => __('Font', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'font',
@@ -1266,14 +1266,14 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Paragraph Text Color
                                 'type'      => 'group',
                                 'id'        => 'text_paragraph_color',
-                                'heading'   => __('Color', 'sb-customizer'),
+                                'heading'   => __('Color', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'colorpicker',
                                         'id'                => 'paragraphColor',
                                         'layout'            => 'third',
                                         'strongheading'     => false,
-                                        'heading'           => __('Text', 'sb-customizer'),
+                                        'heading'           => __('Text', 'reviews-feed'),
                                         'style'             => [ '.sb-item-text' => 'color:{{value}};' ]
                                     ]
                                 ]
@@ -1281,20 +1281,20 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Paragraph Text Spacing
                                 'type'      => 'group',
                                 'id'        => 'text_paragraph_spacing',
-                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'padding',
                                         'id'                => 'paragraphPadding',
-                                        'heading'           => __('Padding', 'sb-customizer'),
+                                        'heading'           => __('Padding', 'reviews-feed'),
                                         'style'             => [ '.sb-item-text' => 'padding:{{value}};' ]
                                     ],
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'margin',
                                         'id'                => 'paragraphMargin',
-                                        'heading'           => __('Margin', 'sb-customizer'),
+                                        'heading'           => __('Margin', 'reviews-feed'),
                                         'style'             => [ '.sb-item-text' => 'margin:{{value}};' ]
                                     ]
                                 ]
@@ -1302,7 +1302,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         ]
                     ],
                     [//Post Author Date
-                        'heading'   => __('Author and Date', 'sb-customizer'),
+                        'heading'   => __('Author and Date', 'reviews-feed'),
                         'id'        => 'author',
                         'highlight' => 'post-author-date',
                         'controls'  => [
@@ -1310,18 +1310,18 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                 'type'          => 'checkboxsection',
                                 'id'            => 'author_content_sections',
                                 'settingId'     => 'authorContent',
-                                'topLabel'      => __('Name', 'sb-customizer'),
+                                'topLabel'      => __('Name', 'reviews-feed'),
                                 'includeTop'    => true,
                                 'controls'   => [
                                     [//Author Name
-                                        'heading'   => __('Author Name', 'sb-customizer'),
+                                        'heading'   => __('Author Name', 'reviews-feed'),
                                         'id'        => 'name',
                                         'highlight' => 'post-author-name',
                                         'controls'  => [
                                             [//Author Font
                                                 'type'      => 'group',
                                                 'id'        => 'author_font',
-                                                'heading'   => __('Font', 'sb-customizer'),
+                                                'heading'   => __('Font', 'reviews-feed'),
                                                 'controls'  => [
                                                     [
                                                         'type'              => 'font',
@@ -1333,20 +1333,20 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                             [//Author Name Spacing
                                                 'type'      => 'group',
                                                 'id'        => 'author_name_spacing',
-                                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                                 'controls'  => [
                                                     [
                                                         'type'              => 'distance',
                                                         'distancetype'      => 'padding',
                                                         'id'                => 'authorNamePadding',
-                                                        'heading'           => __('Padding', 'sb-customizer'),
+                                                        'heading'           => __('Padding', 'reviews-feed'),
                                                         'style'             => [ '.sb-item-author-name' => 'padding:{{value}};' ]
                                                     ],
                                                     [
                                                         'type'              => 'distance',
                                                         'distancetype'      => 'margin',
                                                         'id'                => 'authorNameMargin',
-                                                        'heading'           => __('Margin', 'sb-customizer'),
+                                                        'heading'           => __('Margin', 'reviews-feed'),
                                                         'style'             => [ '.sb-item-author-name' => 'margin:{{value}};' ]
                                                     ]
                                                 ]
@@ -1354,7 +1354,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         ]
                                     ],
                                     [//Author Image
-                                        'heading'   => __('Author Image', 'sb-customizer'),
+                                        'heading'   => __('Author Image', 'reviews-feed'),
                                         'id'        => 'image',
                                         'highlight' => 'post-author-image',
                                         'upsellModal' => 'authorImageModal',
@@ -1367,7 +1367,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                             [
                                                 'type'          => 'number',
                                                 'id'            => 'authorImageBorderRadius',
-                                                'heading'       => __('Border Radius', 'sb-customizer'),
+                                                'heading'       => __('Border Radius', 'reviews-feed'),
                                                 'trailingText'  => 'px',
                                                 'layout'        => 'half',
                                                 'stacked'       => true,
@@ -1378,13 +1378,13 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                             [//Author Image Spacing
                                                 'type'      => 'group',
                                                 'id'        => 'author_image_spacing',
-                                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                                 'controls'  => [
                                                     [
                                                         'type'              => 'distance',
                                                         'distancetype'      => 'margin',
                                                         'id'                => 'authorImageMargin',
-                                                        'heading'           => __('Margin', 'sb-customizer'),
+                                                        'heading'           => __('Margin', 'reviews-feed'),
                                                         'style'             => [ '.sb-item-author-img' => 'margin:{{value}};' ]
                                                     ]
                                                 ]
@@ -1392,14 +1392,14 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         ]
                                     ],
                                     [//Author Date
-                                        'heading'   => __('Date', 'sb-customizer'),
+                                        'heading'   => __('Date', 'reviews-feed'),
                                         'id'        => 'date',
                                         'highlight' => 'post-date',
                                         'controls'  => [
                                             [//Date Font
                                                 'type'      => 'group',
                                                 'id'        => 'date_font',
-                                                'heading'   => __('Font', 'sb-customizer'),
+                                                'heading'   => __('Font', 'reviews-feed'),
                                                 'controls'  => [
                                                     [
                                                         'type'              => 'font',
@@ -1411,7 +1411,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                             [//Date Font
                                                 'type'      => 'group',
                                                 'id'        => 'date_format',
-                                                'heading'   => __('Format', 'sb-customizer'),
+                                                'heading'   => __('Format', 'reviews-feed'),
                                                 'controls'  => [
                                                     [
                                                         'type'          => 'select',
@@ -1430,7 +1430,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                                     [
                                                         'type'          => 'text',
                                                         'id'            => 'dateBeforeText',
-                                                        'heading'       => __('Add text before date', 'sb-customizer'),
+                                                        'heading'       => __('Add text before date', 'reviews-feed'),
                                                         'layout'        => 'half',
                                                         'stacked'       => true,
                                                         'strongheading'  => false
@@ -1438,7 +1438,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                                     [
                                                         'type'          => 'text',
                                                         'id'            => 'dateAfterText',
-                                                        'heading'   => __('Add text after date', 'sb-customizer'),
+                                                        'heading'   => __('Add text after date', 'reviews-feed'),
                                                         'layout'        => 'half',
                                                         'stacked'       => true,
                                                         'strongheading'  => false
@@ -1449,20 +1449,20 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                             [//Date Spacing
                                                 'type'      => 'group',
                                                 'id'        => 'date_spacing',
-                                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                                 'controls'  => [
                                                     [
                                                         'type'              => 'distance',
                                                         'distancetype'      => 'padding',
                                                         'id'                => 'datePadding',
-                                                        'heading'           => __('Padding', 'sb-customizer'),
+                                                        'heading'           => __('Padding', 'reviews-feed'),
                                                         'style'             => [ '.sb-item-author-date' => 'padding:{{value}};' ]
                                                     ],
                                                     [
                                                         'type'              => 'distance',
                                                         'distancetype'      => 'margin',
                                                         'id'                => 'dateMargin',
-                                                        'heading'           => __('Margin', 'sb-customizer'),
+                                                        'heading'           => __('Margin', 'reviews-feed'),
                                                         'style'             => [ '.sb-item-author-date' => 'margin:{{value}};' ]
                                                     ]
                                                 ]
@@ -1475,14 +1475,14 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Author & Date Colors
                                 'type'      => 'group',
                                 'id'        => 'author_date_color',
-                                'heading'   => __('Colors', 'sb-customizer'),
+                                'heading'   => __('Colors', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'colorpicker',
                                         'id'                => 'authorNameColor',
                                         'layout'            => 'half',
                                         'strongheading'     => false,
-                                        'heading'           => __('Author Name', 'sb-customizer'),
+                                        'heading'           => __('Author Name', 'reviews-feed'),
                                         'style'             => [ '.sb-item-author-name' => 'color:{{value}};' ]
                                     ],
                                     [
@@ -1490,7 +1490,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                                         'id'                => 'dateColor',
                                         'layout'            => 'half',
                                         'strongheading'     => false,
-                                        'heading'           => __('Date', 'sb-customizer'),
+                                        'heading'           => __('Date', 'reviews-feed'),
                                         'style'             => [ '.sb-item-author-date' => 'color:{{value}};' ]
                                     ]
                                 ]
@@ -1498,20 +1498,20 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                             [//Author Content Spacing
                                 'type'      => 'group',
                                 'id'        => 'author_content_spacing',
-                                'heading'   => __('Element Spacing', 'sb-customizer'),
+                                'heading'   => __('Element Spacing', 'reviews-feed'),
                                 'controls'  => [
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'padding',
                                         'id'                => 'authorPadding',
-                                        'heading'           => __('Padding', 'sb-customizer'),
+                                        'heading'           => __('Padding', 'reviews-feed'),
                                         'style'             => [ '.sb-item-author-ctn' => 'padding:{{value}};' ]
                                     ],
                                     [
                                         'type'              => 'distance',
                                         'distancetype'      => 'margin',
                                         'id'                => 'authorMargin',
-                                        'heading'           => __('Margin', 'sb-customizer'),
+                                        'heading'           => __('Margin', 'reviews-feed'),
                                         'style'             => [ '.sb-item-author-ctn' => 'margin:{{value}};' ]
                                     ]
                                 ]
@@ -1519,7 +1519,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
                         ]
                     ],
                     [ //Post Media
-                        'heading' => __('Images or Videos', 'sb-customizer'),
+                        'heading' => __('Images or Videos', 'reviews-feed'),
                         'id' => 'media',
                         'upsellModal' => 'reviewsMediaModal',
                         'controls' => [
@@ -1546,7 +1546,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
 	public static function get_date_format_options(){
 		$original = strtotime('2016-07-25T17:30:00+0000');
 		return [
-			'1'			=> __('2 days ago','sb-customizer'),
+			'1'			=> __('2 days ago','reviews-feed'),
 			'2'			=> date('F jS, g:i a', $original),
 			'3'			=> date('F jS', $original),
 			'4'			=> date('D F jS', $original),
@@ -1566,7 +1566,7 @@ class SBR_Customize_Tab extends SB_Sidebar_Tab {
 			'16'		=> date('d M Y, G:i', $original),
 			'17'		=> date('l jS F Y, G:i', $original),
 			'18'		=> date('Y-m-d', $original),
-			'custom'	=> __('Custom','sb-customizer')
+			'custom'	=> __('Custom','reviews-feed')
 		];
 	}
 }

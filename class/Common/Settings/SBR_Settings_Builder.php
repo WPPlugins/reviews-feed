@@ -64,6 +64,7 @@ class SBR_Settings_Builder extends Settings_Builder {
             'pluginSettings' => sbr_recursive_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults() ),
             'currentTab' => 'sb-general-tab',
             'sourcesList' => SBR_Sources::get_sources_list(),
+            'sourcesCount' => SBR_Sources::get_sources_count(),
             'providers' => Util::get_providers(),
             'feedsList' => DB::get_feeds_list(),
             'connectFBUrls' => sbr_get_fb_connection_urls( true ),
@@ -73,8 +74,10 @@ class SBR_Settings_Builder extends Settings_Builder {
             'assetsURL' => SB_COMMON_ASSETS,
             'upsellContent' => Util::upsell_modal_content(),
             'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1),
+            'collectionsPageUrl' => admin_url('admin.php?page=sbr-collections'),
             'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
-            'isDevUrl' => SBR_Upgrader::is_dev_url(  home_url() )
+            'isDevUrl' => SBR_Upgrader::is_dev_url(  home_url() ),
+            'builderUrl'           => admin_url( 'admin.php?page=sbr')
         ];
         if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
 			$settings_data['manualSourcePopupInit'] = true;

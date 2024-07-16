@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('SBR_DBVERSION')) {
-	define('SBR_DBVERSION', '1.3');
+	define('SBR_DBVERSION', '1.4');
 }
 
 if (!defined('SBR_MENU_SLUG')) {
@@ -66,7 +66,7 @@ if (!defined('SBR_SETTINGSPAGE_TABS_NAMESPACE')) {
 
 //Relay Backend Name Space
 if (!defined('SBR_RELAY_BASE_URL')) {
-   define('SBR_RELAY_BASE_URL', 'https://reviews.smashballoon.com/api/v1.0/');
+  define('SBR_RELAY_BASE_URL', 'https://reviews.smashballoon.com/api/v1.0/');
 }
 
 
@@ -95,6 +95,16 @@ if (!defined('SBR_FEED_CACHES_TABLE')) {
 	define('SBR_FEED_CACHES_TABLE', 'sbr_feed_caches');
 }
 
+//Reviews Post Table
+if (!defined('POSTS_TABLE_NAME')) {
+	define('POSTS_TABLE_NAME', 'sbr_reviews_posts');
+}
+
+//Feed Posts
+if (!defined('SBR_POSTS_TABLE')) {
+	define('SBR_POSTS_TABLE', 'sbr_reviews_posts');
+}
+
 //Menu Slug
 if (!defined('SBR_CUSTOMIZER_MENU_SLUG')) {
 	define('SBR_CUSTOMIZER_MENU_SLUG', 'sbr');
@@ -113,9 +123,12 @@ if (!defined('SBR_MINIMUM_INTERVAL')) {
 if ( ! defined( 'SBR_STORE_URL' ) ) {
 	define( 'SBR_STORE_URL', 'https://smashballoon.com/' );
 }
-if ( ! defined( 'SBR_PLUGIN_NAME' ) ) {
-	define( 'SBR_PLUGIN_NAME', 'Reviews Feed Pro' );
+
+if (!defined('SBR_FB_CONNECT_URL')){
+    define('SBR_FB_CONNECT_URL', 'https://connect.smashballoon.com/auth/fb/');
 }
+
+
 require_once trailingslashit(SBR_PLUGIN_DIR) . 'vendor/autoload.php';
 require_once trailingslashit(SBR_PLUGIN_DIR) . 'class/sbr-functions.php';
 

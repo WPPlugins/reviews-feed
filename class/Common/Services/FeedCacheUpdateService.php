@@ -47,9 +47,7 @@ class FeedCacheUpdateService extends ServiceProvider {
 
 	public function should_do_updates() {
 		$statuses = $this->auth_check->get_statuses();
-
 		$time_with_minute_buffer = time() + 60;
-
 		if ( $statuses['last_cron_update'] <  $time_with_minute_buffer - $statuses['update_frequency'] ) {
 			return true;
 		}
@@ -103,7 +101,6 @@ class FeedCacheUpdateService extends ServiceProvider {
 				);
 			}
 		}
-
 		return $wpdb->get_results( $sql, ARRAY_A );
 	}
 

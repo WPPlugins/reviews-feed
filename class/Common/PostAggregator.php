@@ -5,11 +5,12 @@
  * @since 1.0
  */
 namespace SmashBalloon\Reviews\Common;
+use SmashBalloon\Reviews\Common\Helpers\Data_Encryption;
 
 class PostAggregator {
 
 	public const UPLOAD_FOLDER_NAME = 'sbr-feed-images';
-	public const POSTS_TABLE_NAME = 'sbr_reviews_posts';
+	public const POSTS_TABLE_NAME = SBR_POSTS_TABLE;
 
 	/**
 	 * @var array
@@ -57,12 +58,16 @@ class PostAggregator {
     public static function remove_duplicated_posts_list( $posts_list, $type = 'db' ){
         $posts_db = [];
         $posts_list_result = [];
-        foreach ($posts_list as $postKey => $post) {
-            if(  $type === 'db' ){
-                $post_json =  isset($post['json_data']) ? json_decode( $post['json_data'], true ) : null;
+		$encryption = new Data_Encryption();
+		foreach ($posts_list as $postKey => $post) {
+			$post = is_array($post) ? $post : json_decode($encryption->maybe_decrypt($post), true);
+			if(  $type === 'db' ){
+				$post['post_content'] = $post['provider'] === 'facebook' ? $encryption->maybe_decrypt($post['post_content']) : $post['post_content'];
+				$post['json_data'] = $post['provider'] === 'facebook' ? $encryption->maybe_decrypt($post['json_data']) : $post['json_data'];
+                $post_json =  isset($post['json_data']) ? json_decode($post['json_data'], true) : null;
                 $post_json['source'] = ['id' => $post['provider_id']];
-            }else{
-                $post_json = $post;
+            } else {
+				$post_json = $post;
             }
 
             if( $post_json !== null ){
@@ -206,5 +211,223 @@ class PostAggregator {
 		}
 
 		return $where_clause;
+	}
+
+
+	/**
+	 * Get List Provider/Source Posts
+	 *
+	 * @param string $provider_id | int $page
+	 *
+	 * @return array
+	 *
+	 * @since 1.4
+	 */
+	public static function get_source_posts_list($provider_id, $page = 1)
+	{
+		global $wpdb;
+		$table_name = esc_sql($wpdb->prefix . self::POSTS_TABLE_NAME);
+		$limit = 40;
+		$offset = ($page - 1) * $limit;
+		$encryption = new Data_Encryption();
+
+		$results = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT *
+				FROM $table_name
+				WHERE provider_id = %s
+				ORDER BY id DESC
+				LIMIT %d
+				OFFSET %d
+				",
+				$provider_id,
+				$limit,
+				$offset
+			),
+			ARRAY_A
+		);
+
+		$decrypted_results = [];
+		foreach ($results as $s_post) {
+			if ($s_post['provider'] === 'facebook') {
+				$s_post['post_content'] = $encryption->maybe_decrypt($s_post['post_content']);
+				$s_post['json_data'] = $encryption->maybe_decrypt($s_post['json_data']);
+				$json_data = json_decode($s_post['json_data'], true);
+
+				if (isset($json_data['rating']) && !is_numeric($json_data['rating'])) {
+					$rating = isset($json_data['rating']) && $json_data['rating'] === 'negative' ? 1 : 5;
+					$json_data['rating'] = $rating;
+				}
+
+				$s_post['json_data'] = wp_json_encode($json_data);
+			}
+			array_push($decrypted_results,$s_post);
+		}
+		return $decrypted_results;
+	}
+
+	/**
+	 * Delete Review from Collection
+	 *
+	 * @param string $provider_id | string $provider
+	 *
+	 * @return void
+	 *
+	 * @since 1.4
+	 */
+	public static function delete_review($provider_id, $review_id, $provider)
+	{
+		global $wpdb;
+		$table_name = esc_sql($wpdb->prefix . self::POSTS_TABLE_NAME);
+		$provider_value = $provider === 'collection' ? 'none' : $provider;
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM $table_name
+				WHERE provider_id = %s AND provider = %s AND post_id = %s
+				",
+				$provider_id,
+				$provider_value,
+				$review_id
+			)
+        );
+	}
+
+
+	/**
+	 * Select a List of reviews By Review ID
+	 *
+	 * @param array $reviews_ids
+	 *
+	 * @return array|boolean
+	 *
+	 * @since 1.4
+	 */
+	public static function get_list_reviews_by_ids($reviews_ids)
+	{
+		global $wpdb;
+		$table_name = esc_sql($wpdb->prefix . self::POSTS_TABLE_NAME);
+		if (empty($reviews_ids)) {
+			return false;
+		}
+		$reviews_ids_string = "'" . implode('\', \'', $reviews_ids) . "'";
+		$results =
+		$wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT *
+				FROM $table_name
+				WHERE post_id IN ($reviews_ids_string)
+				"
+			),
+			ARRAY_A
+		);
+		return $results;
+	}
+
+	/**
+	 * Select a List of reviews By Review ID
+	 *
+	 * @param string $provider_id | array $reviews_ids
+	 *
+	 * @return void
+	 *
+	 * @since 1.4
+	 */
+	public static function insert_multiple_reviews($provider_id, $reviews_ids)
+	{
+		$reviews_to_insert = PostAggregator::get_list_reviews_by_ids($reviews_ids);
+		$encryption = new Data_Encryption();
+		if (is_array($reviews_to_insert)) {
+			foreach ($reviews_to_insert as $rev) {
+				$review_id = $provider_id . time() . wp_rand();
+				$json_data = $encryption->maybe_decrypt($rev['json_data']);
+				$review = json_decode($json_data, true);
+				$review_store = Util::parse_single_review($review, $provider_id, $review_id);
+				$review_store['json_data'] = $review_store;
+
+				$single_post_cache = new \SmashBalloon\Reviews\Pro\SinglePostCache($review_store, new \SmashBalloon\Reviews\Pro\MediaFinder($review_store['source']));
+				$single_post_cache->set_provider_id($provider_id);
+				$single_post_cache->store();
+			}
+		}
+	}
+
+	/**
+	 * Delete All Reviews from Provider/Source ID
+	 *
+	 * @param string $provider_id
+	 *
+	 * @return void
+	 *
+	 * @since 1.4
+	 */
+	public static function delete_reviews_by_provide_id($provider_id)
+	{
+		global $wpdb;
+		$table_name = esc_sql($wpdb->prefix . self::POSTS_TABLE_NAME);
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM $table_name
+				WHERE provider_id = %s",
+				$provider_id
+			)
+        );
+	}
+
+	/**
+	 * Get List Provider/Source Posts
+	 *
+	 * @param string $provider_id
+	 *
+	 * @return array
+	 *
+	 * @since 1.4
+	 */
+	public static function get_source_all_posts($provider_id)
+	{
+		global $wpdb;
+		$table_name = esc_sql($wpdb->prefix . self::POSTS_TABLE_NAME);
+		$results = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT *
+				FROM $table_name
+				WHERE provider_id = %s
+				",
+				$provider_id
+			),
+			ARRAY_A
+		);
+		return $results;
+	}
+
+
+	/**
+	 * Search Reviews of a specific Provider
+	 *
+	 * @param string $provider_id | string $search_text
+	 *
+	 * @return array
+	 *
+	 * @since 1.4
+	 */
+	public static function search_source_posts_list($provider_id, $search_text)
+	{
+		global $wpdb;
+		$table_name = esc_sql($wpdb->prefix . self::POSTS_TABLE_NAME);
+		$search_text_array = explode(' ', $search_text);
+		$search_string = implode('.*', $search_text_array);
+		$results = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT *
+				FROM $table_name
+				WHERE provider_id = %s
+				AND json_data REGEXP '%s'
+				",
+				$provider_id,
+				$search_string
+			),
+			ARRAY_A
+		);
+		return $results;
+
 	}
 }

@@ -259,22 +259,23 @@ function sbr_plugin_settings_defaults(){
 		'admin_error_notices' => true,
 		'feed_issue_reports' => true,
         'translations' => [
-            'second' => __('second', 'sb-customizer'),
-            'seconds' => __('seconds', 'sb-customizer'),
-            'minute' => __('minute', 'sb-customizer'),
-            'minutes' => __('minutes', 'sb-customizer'),
-            'hour' => __('hour', 'sb-customizer'),
-            'hours' => __('hours', 'sb-customizer'),
-            'day' => __('day', 'sb-customizer'),
-            'days' => __('days', 'sb-customizer'),
-            'week' => __('week', 'sb-customizer'),
-            'weeks' => __('weeks', 'sb-customizer'),
-            'month' => __('month', 'sb-customizer'),
-            'months' => __('months', 'sb-customizer'),
-            'year' => __('year', 'sb-customizer'),
-            'years' => __('year', 'sb-customizer'),
-            'ago' => __('ago', 'sb-customizer'),
-            'writeReview' => __('Write a Review', 'sb-customizer'),
+            'second' => __('second', 'reviews-feed'),
+            'seconds' => __('seconds', 'reviews-feed'),
+            'minute' => __('minute', 'reviews-feed'),
+            'minutes' => __('minutes', 'reviews-feed'),
+            'hour' => __('hour', 'reviews-feed'),
+            'hours' => __('hours', 'reviews-feed'),
+            'day' => __('day', 'reviews-feed'),
+            'days' => __('days', 'reviews-feed'),
+            'week' => __('week', 'reviews-feed'),
+            'weeks' => __('weeks', 'reviews-feed'),
+            'month' => __('month', 'reviews-feed'),
+            'months' => __('months', 'reviews-feed'),
+            'year' => __('year', 'reviews-feed'),
+            'years' => __('year', 'reviews-feed'),
+            'ago' => __('ago', 'reviews-feed'),
+            'writeReview' => __('Write a Review', 'reviews-feed'),
+            'reviewsHeader' => __('Over %s Reviews', 'reviews-feed'),
         ]
 	];
 }
@@ -405,14 +406,31 @@ function sbr_esc_html_with_br( $text ) {
 
 
 function sbr_get_fb_connection_urls( $is_settings = false ) {
-	$urls = array();
-	$admin_url_state = ($is_settings) ? admin_url('admin.php?page=sbr-settings') : admin_url('admin.php?page=sbr');
-	//If the admin_url isn't returned correctly then use a fallback
-	if ($admin_url_state == '/wp-admin/admin.php?page=sbr' || $admin_url_state == '/wp-admin/admin.php?page=sbr&tab=configuration') {
-		$admin_url_state = esc_url( "http://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]" );
+	$urls            	= array();
+	$admin_url_state 	= $is_settings ?
+							admin_url('admin.php?page=sbr-settings') :
+							admin_url('admin.php?page=sbr');
+	$sb_admin_email 	= get_option('admin_email');
+	$nonce           	= wp_create_nonce('cff_con');
+	$sw_flag         	= !empty($_GET['sw-feed']) ? true : false;
+
+	// If the admin_url isn't returned correctly then use a fallback.
+	if (
+		$admin_url_state === '/wp-admin/admin.php?page=sbr'
+		|| $admin_url_state === '/wp-admin/admin.php?page=sbr&tab=configuration'
+	) {
+		$admin_url_state = "http://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
 	}
-	$sb_admin_email = get_option('admin_email');
-	$urls['page']  = 'https://connect.smashballoon.com/auth/fb/?wordpress_user=' . $sb_admin_email . '&vn=' . SBRVER . '&v=pro&prod=reviews&state=';
+
+	$urls['page'] 	= [
+		'connect' 			=> SBR_FB_CONNECT_URL,
+		'wordpress_user'   => $sb_admin_email,
+		'v'                => 'pro',
+		'vn'               => SBRVER,
+		'cff_con'          => $nonce,
+		'sw_feed'          => $sw_flag
+	];
+
 	$urls['stateURL'] = $admin_url_state;
 	return $urls;
 }
@@ -499,7 +517,7 @@ add_action('admin_menu', 'sbr_custom_menu', 40);
 
 function sbr_text_domain()
 {
-    load_plugin_textdomain('reviews-feed', false, basename(dirname(__FILE__)) . '/languages');
+    load_plugin_textdomain('reviews-feed', false, dirname(SBR_PLUGIN_BASENAME) . '/languages');
 }
 add_action('init', 'sbr_text_domain');
 
@@ -525,4 +543,33 @@ function sbr_recursive_parse_args( $args, $defaults ) {
         }
     }
 	return $new_args;
+}
+
+function sbr_doing_openssl()
+{
+	return extension_loaded('openssl');
+}
+
+function sbr_encrypt_decrypt($action, $string)
+{
+	$output = false;
+
+	$encrypt_method = "AES-256-CBC";
+	$secret_key = 'SMA$H.BA[[OON#23121';
+	$secret_iv = '1231394873342102221';
+
+	// hash
+	$key = hash('sha256', $secret_key);
+
+	// iv - encrypt method AES-256-CBC expects 16 bytes - else you will get a warning
+	$iv = substr(hash('sha256', $secret_iv), 0, 16);
+
+	if ($action === 'encrypt') {
+		$output = openssl_encrypt($string, $encrypt_method, $key, 0, $iv);
+		$output = base64_encode($output);
+	} else if ($action === 'decrypt') {
+		$output = openssl_decrypt(base64_decode($string), $encrypt_method, $key, 0, $iv);
+	}
+
+	return $output;
 }

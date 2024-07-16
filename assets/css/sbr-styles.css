@@ -384,7 +384,6 @@
     flex-wrap: wrap;
     margin-top: 15px;
     gap: 8px;
-    padding-top: 24px;
 }
 [id^=sb-reviews-container-] .sb-single-image img,
 [id^=sb-reviews-container-] .sb-single-image {

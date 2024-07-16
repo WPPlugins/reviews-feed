@@ -102,7 +102,7 @@ class Settings_Builder extends ServiceProvider {
         wp_enqueue_script(
             'sb-customizer-app',
             $settings_js_file,
-            null,
+            array('wp-i18n', 'jquery'),
             false,
             true
         );
@@ -114,6 +114,8 @@ class Settings_Builder extends ServiceProvider {
         );
 
         wp_enqueue_media();
+
+        wp_set_script_translations('sb-customizer-app', 'reviews-feed', SBR_PLUGIN_DIR . 'languages/');
     }
 
     /**

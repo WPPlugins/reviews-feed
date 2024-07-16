@@ -99,7 +99,7 @@ class Feed_Builder extends ServiceProvider {
                 ]
             );
 
-            $this->enqueue_date_i18n();
+            self::enqueue_date_i18n();
 
         }
 
@@ -124,7 +124,7 @@ class Feed_Builder extends ServiceProvider {
         wp_enqueue_script(
             'sb-customizer-app',
             $customizer_js_file,
-            null,
+            array('wp-i18n', 'jquery'),
             false,
             true
         );
@@ -136,6 +136,7 @@ class Feed_Builder extends ServiceProvider {
 
         wp_enqueue_media();
 
+        wp_set_script_translations('sb-customizer-app', 'reviews-feed', SBR_PLUGIN_DIR . 'languages/');
     }
 
     public function custom_builder_data(){
@@ -179,7 +180,7 @@ class Feed_Builder extends ServiceProvider {
 	 *
 	 * @since 1.0
 	 */
-	public function enqueue_date_i18n(){
+	public static function enqueue_date_i18n(){
         global $wp_locale;
         wp_enqueue_script(
             "sb-date_i18n",

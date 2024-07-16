@@ -27,13 +27,16 @@ class Parser {
 
 
 	public function get_rating( $post ) {
-		if ( ! empty( $post['rating'] ) ) {
-            if ($post['rating'] === 'positive')
-                return 5;
-    		else
-                return (int) $post['rating'];
+		if (!empty($post['rating'])) {
+			if ($post['rating'] === 'positive'){
+				return 5;
+			} else if ($post['rating'] === 'negative'){
+				return 1;
+			} else {
+				return (int) $post['rating'];
+			}
 		}
-		return 0;
+		return 1;
 	}
 
 	public function get_time( $post ) {

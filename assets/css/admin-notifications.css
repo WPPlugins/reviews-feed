@@ -58,6 +58,9 @@
   text-align: center;
   z-index: 26;
 }
+.sb-men-pro{
+  background-color: greenyellow;
+}
 
 #sbr-notifications {
   position: relative;
@@ -628,4 +631,21 @@ body .sbr_review_step1_notice .sbr-btn-link:not(:last-child) {
   font-size: 12px;
   line-height: 160%;
   color: #141B38;
+}
+.sb-men-pro {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0 0 0 4px;
+  padding: 0 5px;
+  min-width: 18px;
+  height: 19px;
+  border-radius: 9px;
+  background-color: green;
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+  z-index: 26;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
 }

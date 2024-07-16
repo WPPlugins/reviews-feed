@@ -50,7 +50,10 @@ class SBR_Support_Builder extends Support_Builder
             'supportInfo' => $this->get_support_info(),
             'isPro' => Util::sbr_is_pro(),
             'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
-            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1)
+            'collectionsPageUrl' => admin_url('admin.php?page=sbr-collections'),
+            'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1),
+			'tempUser' => \SmashBalloon\Reviews\Common\Admin\SBR_Support_Tool::check_temporary_user_exists(),
+            'builderUrl'           => admin_url( 'admin.php?page=sbr')
         ];
 
         return $aboutus_data;

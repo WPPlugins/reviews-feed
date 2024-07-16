@@ -74,4 +74,22 @@ class Clear_Cache extends ServiceProvider
 			"WHERE cache_key NOT IN ( 'posts_backup', 'header_backup' );"
 		);
 	}
+
+
+	public static function clear_feed_caches_by_id($feeds_ids)
+	{
+		global $wpdb;
+		$cache_table_name = $wpdb->prefix . 'sbr_feed_caches';
+		$feeds_ids_string = "'" . implode('\', \'', $feeds_ids) . "'";
+		$wpdb->query(
+			$wpdb->prepare(
+				"UPDATE $cache_table_name
+				SET cache_value = ''
+				WHERE cache_key NOT IN ( 'posts_backup', 'header_backup' )
+				AND feed_id IN ($feeds_ids_string)
+				"
+			)
+		);
+
+	}
 }

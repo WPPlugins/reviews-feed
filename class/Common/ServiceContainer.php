@@ -4,9 +4,11 @@ namespace SmashBalloon\Reviews\Common;
 
 use SmashBalloon\Reviews\Common\Admin\MenuService;
 use SmashBalloon\Reviews\Common\Admin\SBR_Admin_Notice;
+use SmashBalloon\Reviews\Common\Admin\SBR_Collections_Builder;
 use SmashBalloon\Reviews\Common\Admin\SBR_New_User;
 use SmashBalloon\Reviews\Common\Admin\SBR_Notifications;
 use SmashBalloon\Reviews\Common\Admin\SBR_Plugin_Insltaller;
+use SmashBalloon\Reviews\Common\Admin\SBR_Support_Tool;
 use SmashBalloon\Reviews\Common\Builder\SBR_Feed_Builder;
 use SmashBalloon\Reviews\Common\Integrations\Providers\Google;
 use SmashBalloon\Reviews\Common\Integrations\Providers\Yelp;
@@ -52,6 +54,9 @@ class ServiceContainer extends ServiceProvider
         SBR_Notifications::class,
         SBR_New_User::class,
         SBR_Upgrader::class,
+        SBR_Collections_Builder::class,
+        SBR_Support_Tool::class,
+        Error_Reporter::class
     ];
 
     public function register(): void

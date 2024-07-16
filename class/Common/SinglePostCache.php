@@ -6,11 +6,13 @@
  */
 namespace SmashBalloon\Reviews\Common;
 
+use SmashBalloon\Reviews\Common\Helpers\Data_Encryption;
+
 class SinglePostCache {
 
 	public const UPLOAD_FOLDER_NAME = 'sbr-feed-images';
 
-	public const POSTS_TABLE_NAME = 'sbr_reviews_posts';
+	public const POSTS_TABLE_NAME = SBR_POSTS_TABLE;
 
 	/**
 	 * @var array
@@ -22,6 +24,7 @@ class SinglePostCache {
 	private $storage_data;
 	private $provider_id;
 	private $lang;
+	public $encryption;
 
 	public function __construct( $post_data, $media_finder = null, $provider_id = null ) {
 		$this->post_data = $post_data;
@@ -39,7 +42,7 @@ class SinglePostCache {
 			'aspect_ratio' => 1,
 			'images_done'  => 0
 		);
-
+		$this->encryption = new Data_Encryption();
 	}
 
 	public function get_storage_data() {
@@ -189,7 +192,7 @@ class SinglePostCache {
 
 	public function store() {
         $rating = $this->post_data['rating'];
-        if ($this->post_data['provider']['name'] === 'facebook') {
+        if (Util::is_facebook_collection_post($this->post_data)) {
             $rating = $this->post_data['rating'] === 'positive' ? 5 : 1;
         }
 
@@ -197,8 +200,8 @@ class SinglePostCache {
 			array( 'created_on', date( 'Y-m-d H:i:s' ), '%s' ),
 			array( 'post_id', $this->post_data['review_id'], '%s' ),
 			array( 'time_stamp', date( 'Y-m-d H:i:s', $this->post_data['time'] ), '%s' ),
-			array( 'json_data', wp_json_encode( $this->post_data ), '%s' ),
-			array( 'post_content', $this->post_data['text'], '%s' ),
+			array( 'json_data', $this->should_encrypt($this->post_data, wp_json_encode($this->post_data)), '%s' ),
+			array( 'post_content', $this->should_encrypt($this->post_data, $this->post_data['text']), '%s' ),
 			array( 'rating', $rating, '%d' ),
 			array( 'provider', $this->post_data['provider']['name'], '%s' ),
 			array( 'provider_id', $this->get_provider_id(), '%s' ),
@@ -232,14 +235,14 @@ class SinglePostCache {
     public function update_single()
     {
         $rating = $this->post_data['rating'];
-        if ($this->post_data['provider']['name'] === 'facebook') {
+        if (Util::is_facebook_collection_post($this->post_data)) {
             $rating = $this->post_data['rating'] === 'positive' ? 5 : 1;
         }
 
         $to_store = array(
             array('post_id', $this->post_data['review_id'], '%s'),
             array('time_stamp', date('Y-m-d H:i:s', $this->post_data['time']), '%s'),
-            array('post_content', $this->post_data['text'], '%s'),
+            array('post_content', $this->should_encrypt($this->post_data, $this->post_data['text']), '%s'),
             array('rating', $rating, '%d'),
             array('provider', $this->post_data['provider']['name'], '%s'),
             array('provider_id', $this->get_provider_id(), '%s'),
@@ -349,9 +352,11 @@ class SinglePostCache {
             avatar_id VARCHAR(1000) DEFAULT '' NOT NULL,
             images_done TINYINT(1) DEFAULT 0 NOT NULL,
             last_requested DATE,
+            lang VARCHAR(1000) DEFAULT '' NOT NULL,
             INDEX provider (provider($max_index_length)),
             INDEX business (business($max_index_length)),
-            INDEX provider_business (provider(10), business(15))
+            INDEX provider_business (provider(10), business(15)),
+            INDEX provider_lang (provider(140),lang(51))
         ) $charset_collate;";
 			$wpdb->query( $sql );
 		}
@@ -370,5 +375,43 @@ class SinglePostCache {
 		return $this->post_data['provider']['name'] !== 'yelp' && $this->post_data['provider']['name'] !== 'tripadvisor';
 	}
 
+
+	public function should_encrypt($post, $element)
+	{
+		return $post['provider']['name'] === 'facebook' && $element !== null ? $this->encryption->maybe_encrypt($element) : $element;
+	}
+
+
+	 /**
+	 * Used to update or insert Single Post Data
+	 *
+	 * @param array $post_data
+	 *
+	 * @return bool
+	 *
+	 * @since 6.0
+	 */
+	public static function update_or_insert($post_data)
+	{
+		if (!isset($post_data['id'])) {
+			return false;
+		}
+
+		if (isset($source_data)) {
+			// data from an API request related to the source is saved as a JSON string
+			if (is_object($source_data ) || is_array( $source_data ) ) {
+				$source_data['info'] = sbr_json_encode( $source_data );
+			}
+		}
+
+		if ( self::exists_in_database( $source_data ) ) {
+			$source_data['last_updated'] = date( 'Y-m-d H:i:s' );
+			self::update( $source_data, false );
+		} else {
+			self::insert( $source_data );
+		}
+
+		return true;
+	}
 
 }

@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 <div class="sb-item-rating sb-fs">
         <span class="sb-relative">
             <div class='sb-item-rating-ctn'>
-                <?php echo $this->star_rating_display( $post, $settings ); ?>
+                <?php echo $this->star_rating_display($post, $settings); ?>
             </div>
         </span>
 </div>

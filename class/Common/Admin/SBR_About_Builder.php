@@ -49,6 +49,8 @@ class SBR_About_Builder extends About_Builder
             'recommendedPlugins' => Util::get_smashballoon_recommended_plugins_info(),
             'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1),
             'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
+            'collectionsPageUrl' => admin_url('admin.php?page=sbr-collections'),
+            'builderUrl'           => admin_url( 'admin.php?page=sbr')
         ];
 
         return $aboutus_data;

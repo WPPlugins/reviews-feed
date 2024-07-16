@@ -19,9 +19,10 @@ class Util
             [
                 'type'    => 'google',
                 'name'    => 'Google',
-                'heading' => __( 'Place ID', 'sb-customizer' ),
-                'placeholder' => __( 'Enter Place ID', 'sb-customizer' ),
+                'heading' => __( 'Place ID', 'reviews-feed' ),
+                'placeholder' => __( 'Enter Place ID', 'reviews-feed' ),
                 'apiKey'    => true,
+                'mandatoryApiKey'    => true,
                 'docLink' => 'https://smashballoon.com/doc/creating-a-google-api-key/'
             ],
             [
@@ -31,31 +32,32 @@ class Util
             [
                 'type' => 'tripadvisor',
                 'name' => 'TripAdvisor',
-                'heading' => __( 'Page URL', 'sb-customizer' ),
-                'placeholder' => __( 'https://tripadvisor.com/...', 'sb-customizer' ),
+                'heading' => __( 'Page URL', 'reviews-feed' ),
+                'placeholder' => __( 'https://tripadvisor.com/...', 'reviews-feed' ),
                 'apiKey' => true,
+                'mandatoryApiKey'    => true,
                 'docLink' => 'https://smashballoon.com/doc/creating-a-tripadvisor-api-key/'
             ],
             [
                 'type' => 'yelp',
                 'name' => 'Yelp',
-                'heading' => __( 'Page URL', 'sb-customizer' ),
-                'placeholder' => __( 'https://yelp.com/...', 'sb-customizer' ),
+                'heading' => __( 'Page URL', 'reviews-feed' ),
+                'placeholder' => __( 'https://yelp.com/...', 'reviews-feed' ),
                 'apiKey' => true,
                 'docLink' => 'https://smashballoon.com/doc/creating-a-yelp-api-key/'
             ],
             [
                 'type' => 'trustpilot',
                 'name' => 'TrustPilot',
-                'heading' => __( 'Page URL', 'sb-customizer' ),
-                'placeholder' => __( 'https://trustpilot.com/review/...', 'sb-customizer' ),
+                'heading' => __( 'Page URL', 'reviews-feed' ),
+                'placeholder' => __( 'https://trustpilot.com/review/...', 'reviews-feed' ),
                 'onlyDetails' => true
             ],
             [
                 'type' => 'wordpress.org',
                 'name' => 'WordPress.org',
-                'heading' => __( 'Page URL', 'sb-customizer' ),
-                'placeholder' => __( 'https://wordpress.org/...', 'sb-customizer' ),
+                'heading' => __( 'Page URL', 'reviews-feed' ),
+                'placeholder' => __( 'https://wordpress.org/...', 'reviews-feed' ),
                 'onlyDetails' => true
             ]
         ];
@@ -71,7 +73,16 @@ class Util
     * @since 1.0
     */
     public static function maybe_source_connection_data() {
-        if ( isset( $_GET['cff_access_token'] ) && isset( $_GET['cff_final_response'] ) && $_GET['cff_final_response'] === 'true' ) {
+        $nonce = !empty($_GET['cff_con']) ? sanitize_key($_GET['cff_con']) : '';
+		if (!wp_verify_nonce($nonce, 'cff_con')) {
+			return false;
+		}
+
+		if (
+			isset($_GET['cff_access_token'])
+			&& isset($_GET['cff_final_response'])
+			&& $_GET['cff_final_response'] == 'true'
+		) {
 
             $access_token = sanitize_text_field( wp_unslash( $_GET['cff_access_token'] ) );
             $return = Util::retrieve_available_pages($access_token);
@@ -79,7 +90,7 @@ class Util
             if ( $return ) {
                 return $return;
             } else {
-                return array('error' => __('Unable to connect to Facebook to retrieve account information.', 'sb-customizer'));
+                return array('error' => __('Unable to connect to Facebook to retrieve account information.', 'reviews-feed'));
             }
         }
         return false;
@@ -120,7 +131,7 @@ class Util
                 'error' => [
                     'code' => 'HTTP Request',
                     'message' => __('Your server could not complete a remote request to Facebook\'s API. Your host may be blocking access or
-                    there may be a problem with your server.', 'sb-customizer')
+                    there may be a problem with your server.', 'reviews-feed')
                 ]
             ];
         }
@@ -302,8 +313,8 @@ class Util
 			    'wpforms'         => [
 				    'plugin'          => 'wpforms-lite/wpforms.php',
 				    'download_plugin' => 'https://downloads.wordpress.org/plugin/wpforms-lite.zip',
-				    'title'           => __( 'WPForms', 'sb-customizer' ),
-				    'description'     => __( 'The most beginner friendly drag & drop WordPress forms plugin allowing you to create beautiful contact forms, subscription forms, payment forms, and more in minutes, not hours!', 'sb-customizer' ),
+				    'title'           => __( 'WPForms', 'reviews-feed' ),
+				    'description'     => __( 'The most beginner friendly drag & drop WordPress forms plugin allowing you to create beautiful contact forms, subscription forms, payment forms, and more in minutes, not hours!', 'reviews-feed' ),
 				    'icon'            => 'plugin-wpforms.png',
 				    'installed'       => isset( $installed_plugins['wpforms-lite/wpforms.php'] ),
 				    'activated'       => is_plugin_active( 'wpforms-lite/wpforms.php' ),
@@ -311,8 +322,8 @@ class Util
 			    'monsterinsights' => [
 				    'plugin'          => 'google-analytics-for-wordpress/googleanalytics.php',
 				    'download_plugin' => 'https://downloads.wordpress.org/plugin/google-analytics-for-wordpress.zip',
-				    'title'           => __( 'MonsterInsights', 'sb-customizer' ),
-				    'description'     => __( 'MonsterInsights makes it “effortless” to properly connect your WordPress site with Google Analytics, so you can start making data-driven decisions to grow your business.', 'sb-customizer' ),
+				    'title'           => __( 'MonsterInsights', 'reviews-feed' ),
+				    'description'     => __( 'MonsterInsights makes it “effortless” to properly connect your WordPress site with Google Analytics, so you can start making data-driven decisions to grow your business.', 'reviews-feed' ),
 				    'icon'            => 'plugin-mi.png',
 				    'installed'       => isset( $installed_plugins['google-analytics-for-wordpress/googleanalytics.php'] ),
 				    'activated'       => is_plugin_active( 'google-analytics-for-wordpress/googleanalytics.php' ),
@@ -320,8 +331,8 @@ class Util
 			    'optinmonster'    => [
 				    'plugin'          => 'optinmonster/optin-monster-wp-api.php',
 				    'download_plugin' => 'https://downloads.wordpress.org/plugin/optinmonster.zip',
-				    'title'           => __( 'OptinMonster', 'sb-customizer' ),
-				    'description'     => __( 'Our high-converting optin forms like Exit-Intent® popups, Fullscreen Welcome Mats, and Scroll boxes help you dramatically boost conversions and get more email subscribers.', 'sb-customizer' ),
+				    'title'           => __( 'OptinMonster', 'reviews-feed' ),
+				    'description'     => __( 'Our high-converting optin forms like Exit-Intent® popups, Fullscreen Welcome Mats, and Scroll boxes help you dramatically boost conversions and get more email subscribers.', 'reviews-feed' ),
 				    'icon'            => 'plugin-om.png',
 				    'installed'       => isset( $installed_plugins['optinmonster/optin-monster-wp-api.php'] ),
 				    'activated'       => is_plugin_active( 'optinmonster/optin-monster-wp-api.php' ),
@@ -329,8 +340,8 @@ class Util
 			    'wp_mail_smtp'    => [
 				    'plugin'          => 'wp-mail-smtp/wp_mail_smtp.php',
 				    'download_plugin' => 'https://downloads.wordpress.org/plugin/wp-mail-smtp.zip',
-				    'title'           => __( 'WP Mail SMTP', 'sb-customizer' ),
-				    'description'     => __( 'Make sure your website\'s emails reach the inbox. Our goal is to make email deliverability easy and reliable. Trusted by over 1 million websites.', 'sb-customizer' ),
+				    'title'           => __( 'WP Mail SMTP', 'reviews-feed' ),
+				    'description'     => __( 'Make sure your website\'s emails reach the inbox. Our goal is to make email deliverability easy and reliable. Trusted by over 1 million websites.', 'reviews-feed' ),
 				    'icon'            => 'plugin-smtp.png',
 				    'installed'       => isset( $installed_plugins['wp-mail-smtp/wp_mail_smtp.php'] ),
 				    'activated'       => is_plugin_active( 'wp-mail-smtp/wp_mail_smtp.php' ),
@@ -338,8 +349,8 @@ class Util
 			    'rafflepress'     => [
 				    'plugin'          => 'rafflepress/rafflepress.php',
 				    'download_plugin' => 'https://downloads.wordpress.org/plugin/rafflepress.zip',
-				    'title'           => __( 'RafflePress', 'sb-customizer' ),
-				    'description'     => __( 'Turn your visitors into brand ambassadors! Easily grow your email list, website traffic, and social media followers with powerful viral giveaways & contests.', 'sb-customizer' ),
+				    'title'           => __( 'RafflePress', 'reviews-feed' ),
+				    'description'     => __( 'Turn your visitors into brand ambassadors! Easily grow your email list, website traffic, and social media followers with powerful viral giveaways & contests.', 'reviews-feed' ),
 				    'icon'            => 'plugin-rp.png',
 				    'installed'       => isset( $installed_plugins['rafflepress/rafflepress.php'] ),
 				    'activated'       => is_plugin_active( 'rafflepress/rafflepress.php' ),
@@ -347,8 +358,8 @@ class Util
 			    'aioseo'          => [
 				    'plugin'          => 'all-in-one-seo-pack/all_in_one_seo_pack.php',
 				    'download_plugin' => 'https://downloads.wordpress.org/plugin/all-in-one-seo-pack.zip',
-				    'title'           => __( 'All in One SEO Pack', 'sb-customizer' ),
-				    'description'     => __( 'Out-of-the-box SEO for WordPress. Features like XML Sitemaps, SEO for custom post types, SEO for blogs, business sites, or ecommerce sites, and much more.', 'sb-customizer' ),
+				    'title'           => __( 'All in One SEO Pack', 'reviews-feed' ),
+				    'description'     => __( 'Out-of-the-box SEO for WordPress. Features like XML Sitemaps, SEO for custom post types, SEO for blogs, business sites, or ecommerce sites, and much more.', 'reviews-feed' ),
 				    'icon'            => 'plugin-seo.png',
 				    'installed'       => isset( $installed_plugins['all-in-one-seo-pack/all_in_one_seo_pack.php'] ),
 				    'activated'       => is_plugin_active( 'all-in-one-seo-pack/all_in_one_seo_pack.php' ),
@@ -1057,5 +1068,51 @@ class Util
                 'modal' => 'moderationModal'
             ]
         ];
+    }
+
+
+     /**
+     * Transform Single Review for storing purposes
+     *
+     * @since 1.4
+     *
+     * @return array
+     */
+    public static function parse_single_review($review, $provider_id, $review_id)
+    {
+        $name = $review['reviewer']['name'];
+        $name_array = explode(' ',$name);
+        $first_name = isset($review['reviewer']['first_name']) ? $review['reviewer']['first_name'] : $name_array[0];
+        $last_name = isset($review['reviewer']['last_name']) ? $review['reviewer']['last_name'] : (isset($name_array[1]) ? $name_array[1] : '');
+
+        $sanitized_review = [
+			'time' 			=> $review['time'],
+			'rating' 		=> $review['rating'],
+			'provider_id' 	=> $provider_id,
+			'review_id'		=> $review_id,
+			'text' 			=> $review['text'],
+			'title' 		=> isset($review['title']) ? $review['title'] : substr($review['text'], 0, 40),
+			'reviewer'		=> [
+				'name' 			=> $name,
+				'first_name' 	=> $first_name,
+				'last_name' 	=> $last_name,
+				'avatar' 		=> $review['reviewer']['avatar']
+			],
+			'provider'		=> [
+				'name' 	=> $review['provider']['name']
+			],
+			'source'		=> [
+				'id' 	=> $provider_id,
+				'url' 	=> ''
+			]
+		];
+        return $sanitized_review;
+    }
+
+
+    public static function is_facebook_collection_post($post)
+    {
+        return (
+            isset($post['provider']) && isset($post['provider']['name']) && $post['provider']['name'] === 'facebook' &&  ((isset($post['provider_id']) && strpos($post['provider_id'], 'collection') === false ) || !isset($post['provider_id']))) === true;
     }
 }

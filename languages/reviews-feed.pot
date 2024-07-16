@@ -1,1539 +1,2903 @@
-#, fuzzy
+# Copyright (C) 2024 Smash Balloon
+# This file is distributed under the same license as the Reviews Feed plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"POT-Creation-Date: 2023-09-28 16:21+0100\n"
-"PO-Revision-Date: 2023-02-07 14:29-0600\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: en\n"
+"Project-Id-Version: Reviews Feed 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sb-reviews\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 2.3\n"
-"X-Poedit-Basepath: ../class\n"
-"X-Poedit-KeywordsList: __;_e;esc_html_e;esc_html__\n"
-"X-Poedit-SearchPath-0: .\n"
+"POT-Creation-Date: 2024-01-12T22:57:20+05:45\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.9.0\n"
+"X-Domain: reviews-feed\n"
 
-#: Common/Admin/MenuService.php:32
-msgid "All Feeds"
-msgstr ""
-
-#: Common/Admin/MenuService.php:32
-msgid "Set up Plugin"
-msgstr ""
-
-#: Common/Admin/MenuService.php:35
+#. Plugin Name of the plugin
+#: class/Common/Admin/MenuService.php:35
 msgid "Reviews Feed"
 msgstr ""
 
-#: Common/Admin/SBR_Admin_Notice.php:45
-#, php-format
-msgid ""
-"You have reached the maximum sources limit for (%s), Please enter a valid "
-"API key to retrieve new sources. Please add API Key %shere%s"
+#. Plugin URI of the plugin
+msgid "http://smashballoon.com/reviews-feed"
 msgstr ""
 
-#: Common/Admin/SBR_New_User.php:302 Common/Admin/SBR_Notifications.php:648
+#. Description of the plugin
+msgid "Reviews Feeds  allows you to display completely customizable Reviews feeds from many different providers."
+msgstr ""
+
+#. Author of the plugin
+msgid "Smash Balloon"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "http://smashballoon.com/"
+msgstr ""
+
+#: class/Common/Admin/MenuService.php:32
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "All Feeds"
+msgstr ""
+
+#: class/Common/Admin/MenuService.php:32
+msgid "Set up Plugin"
+msgstr ""
+
+#: class/Common/Admin/SBR_Admin_Notice.php:45
+msgid "You have reached the maximum sources limit for (%s), Please enter a valid API key to retrieve new sources. Please add API Key %shere%s"
+msgstr ""
+
+#: class/Common/Admin/SBR_New_User.php:302
+#: class/Common/Admin/SBR_Notifications.php:648
 msgid "Are you enjoying the Reviews Feed Plugin?"
 msgstr ""
 
-#: Common/Admin/SBR_New_User.php:308 Common/Admin/SBR_Notifications.php:636
-#: Common/Settings/Tabs/SBR_Feeds_Tab.php:57
+#: class/Common/Admin/SBR_New_User.php:308
+#: class/Common/Admin/SBR_Notifications.php:636
+#: class/Common/Settings/Tabs/SBR_Feeds_Tab.php:57
 msgid "Yes"
 msgstr ""
 
-#: Common/Admin/SBR_New_User.php:314 Common/Admin/SBR_Notifications.php:641
-#: Common/Settings/Tabs/SBR_Feeds_Tab.php:58
+#: class/Common/Admin/SBR_New_User.php:314
+#: class/Common/Admin/SBR_Notifications.php:641
+#: class/Common/Settings/Tabs/SBR_Feeds_Tab.php:58
 msgid "No"
 msgstr ""
 
-#: Common/Admin/SBR_New_User.php:415 Common/Admin/SBR_Notifications.php:669
-msgid ""
-"Glad to hear you are enjoying it. Would you consider leaving a positive "
-"review?"
+#: class/Common/Admin/SBR_New_User.php:415
+#: class/Common/Admin/SBR_Notifications.php:669
+msgid "Glad to hear you are enjoying it. Would you consider leaving a positive review?"
 msgstr ""
 
-#: Common/Admin/SBR_New_User.php:417
+#: class/Common/Admin/SBR_New_User.php:417
 msgid "Exclusive Offer! 60% OFF"
 msgstr ""
 
-#: Common/Admin/SBR_New_User.php:441 Common/Admin/SBR_Notifications.php:670
-msgid ""
-"It really helps to support the plugin and help others to discover it too!"
+#: class/Common/Admin/SBR_New_User.php:441
+#: class/Common/Admin/SBR_Notifications.php:670
+msgid "It really helps to support the plugin and help others to discover it too!"
 msgstr ""
 
-#: Common/Admin/SBR_New_User.php:443
-msgid ""
-"We don’t run promotions very often, but for a limited time we’re offering "
-"60% Off our Pro version to all users of our free Reviews Feed."
+#: class/Common/Admin/SBR_New_User.php:443
+msgid "We don’t run promotions very often, but for a limited time we’re offering 60% Off our Pro version to all users of our free Reviews Feed."
 msgstr ""
 
-#: Common/Admin/SBR_Plugin_Insltaller.php:43
-msgid ""
-"Could not install addon. Please download from smashballoon.com and install "
-"manually."
+#: class/Common/Admin/SBR_Notifications.php:708
+msgid "Dismiss this message"
 msgstr ""
 
-#: Common/Admin/SBR_Plugin_Insltaller.php:103
+#: class/Common/Admin/SBR_Notifications.php:714
+msgid "Previous message"
+msgstr ""
+
+#: class/Common/Admin/SBR_Notifications.php:715
+msgid "Next message"
+msgstr ""
+
+#: class/Common/Admin/SBR_Plugin_Insltaller.php:43
+msgid "Could not install addon. Please download from smashballoon.com and install manually."
+msgstr ""
+
+#: class/Common/Admin/SBR_Plugin_Insltaller.php:103
 msgid "Plugin Installed & Activated."
 msgstr ""
 
-#: Common/Admin/SBR_Plugin_Insltaller.php:103
+#: class/Common/Admin/SBR_Plugin_Insltaller.php:103
 msgid "Plugin Installed."
 msgstr ""
 
-#: Common/Admin/SBR_Plugin_Insltaller.php:134
+#: class/Common/Admin/SBR_Plugin_Insltaller.php:134
 msgid "Could not Activate the Plugin. Please Activate from the Plugins page."
 msgstr ""
 
-#: Common/Admin/SBR_Plugin_Insltaller.php:162
-msgid ""
-"Could not deactivate the Plugin. Please deactivate from the Plugins page."
+#: class/Common/Admin/SBR_Plugin_Insltaller.php:162
+msgid "Could not deactivate the Plugin. Please deactivate from the Plugins page."
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:63
+#: class/Common/Admin/SBR_Support_Builder.php:65
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Getting Started"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:64
+#: class/Common/Admin/SBR_Support_Builder.php:66
 msgid "Some helpful resources to get you started"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:68
+#: class/Common/Admin/SBR_Support_Builder.php:70
 msgid "Getting Started with Reviews Feed"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:72
+#: class/Common/Admin/SBR_Support_Builder.php:74
 msgid "How to Create a Yelp API Key"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:76
+#: class/Common/Admin/SBR_Support_Builder.php:78
 msgid "How to Create a Google API Key"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:81
+#: class/Common/Admin/SBR_Support_Builder.php:83
 msgid "More help on Getting started"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:86
+#: class/Common/Admin/SBR_Support_Builder.php:88
 msgid "Docs & Troubleshooting"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:87
+#: class/Common/Admin/SBR_Support_Builder.php:89
 msgid "Run into an issue? Check out our help docs."
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:91
+#: class/Common/Admin/SBR_Support_Builder.php:93
 msgid "Why do I only see a few reviews?"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:95
+#: class/Common/Admin/SBR_Support_Builder.php:97
 msgid "How to Resolve Error Messages"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:99
+#: class/Common/Admin/SBR_Support_Builder.php:101
 msgid "Translating Google Reviews"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:104
+#: class/Common/Admin/SBR_Support_Builder.php:106
 msgid "View Documentation"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:109
+#: class/Common/Admin/SBR_Support_Builder.php:111
 msgid "Additional Resources"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:110
+#: class/Common/Admin/SBR_Support_Builder.php:112
 msgid "To help you get the most out of the plugin"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:114
+#: class/Common/Admin/SBR_Support_Builder.php:116
 msgid "Can I Display Multiple Reviews on One Page?"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:118
+#: class/Common/Admin/SBR_Support_Builder.php:120
 msgid "License Tiers Explained (additional review providers)"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:122
+#: class/Common/Admin/SBR_Support_Builder.php:124
 msgid "How do I Embed My Feed Directly in a Template?"
 msgstr ""
 
-#: Common/Admin/SBR_Support_Builder.php:127
+#: class/Common/Admin/SBR_Support_Builder.php:129
 msgid "View Blog"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Builder.php:128
+#: class/Common/Admin/SBR_Support_Tool.php:432
+#: class/Common/Admin/SBR_Support_Tool.php:433
+msgid "Support API tool"
+msgstr ""
+
+#: class/Common/Admin/SBR_Support_Tool.php:500
+msgid "Cannot get info"
+msgstr ""
+
+#: class/Common/Builder/SBR_Feed_Builder.php:129
 msgid "Default"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Builder.php:132
+#: class/Common/Builder/SBR_Feed_Builder.php:133
 msgid "Simple Cards"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Builder.php:137
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:165
+#: class/Common/Builder/SBR_Feed_Builder.php:138
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:165
 msgid "Masonry"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Builder.php:148
+#: class/Common/Builder/SBR_Feed_Builder.php:149
 msgid "Single Review"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Builder.php:153
+#: class/Common/Builder/SBR_Feed_Builder.php:154
 msgid "Showcase Carousel"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Builder.php:158
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:170
+#: class/Common/Builder/SBR_Feed_Builder.php:159
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:170
 msgid "Carousel"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Builder.php:163
+#: class/Common/Builder/SBR_Feed_Builder.php:164
 msgid "Grid Carousel"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Saver_Manager.php:507
+#: class/Common/Builder/SBR_Feed_Saver_Manager.php:459
 msgid "Supports only Json file"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Saver_Manager.php:512
+#: class/Common/Builder/SBR_Feed_Saver_Manager.php:464
 msgid "Don't have file, Please try again"
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Saver_Manager.php:898
+#: class/Common/Builder/SBR_Feed_Saver_Manager.php:850
 msgid "No feed source is included. Cannot upload feed."
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Saver_Manager.php:910
+#: class/Common/Builder/SBR_Feed_Saver_Manager.php:862
 msgid "Feed settings imported successfully."
 msgstr ""
 
-#: Common/Builder/SBR_Feed_Saver_Manager.php:915
+#: class/Common/Builder/SBR_Feed_Saver_Manager.php:867
 msgid "Could not import feed. Please try again"
 msgstr ""
 
-#: Common/Customizer/DB.php:407 Common/Customizer/Tabs/SBR_Customize_Tab.php:77
-#: Common/Feed_Locator.php:368
+#: class/Common/Customizer/DB.php:421
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:77
+#: class/Common/Feed_Locator.php:368
 msgid "Header"
 msgstr ""
 
-#: Common/Customizer/DB.php:409 Common/Feed_Locator.php:378
+#: class/Common/Customizer/DB.php:423
+#: class/Common/Feed_Locator.php:378
 msgid "Footer"
 msgstr ""
 
-#: Common/Customizer/DB.php:411 Common/Feed_Locator.php:373
+#: class/Common/Customizer/DB.php:425
+#: class/Common/Feed_Locator.php:373
 msgid "Sidebar"
 msgstr ""
 
-#: Common/Customizer/DB.php:413
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:592 Common/Feed_Locator.php:364
+#: class/Common/Customizer/DB.php:427
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:592
+#: class/Common/Feed_Locator.php:364
 msgid "Content"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:30
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:30
 msgid "Customize"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:44
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:44
 msgid "Templates"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:58
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:58
 msgid "Layout"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:83 Common/FeedDisplay.php:105
-#: Common/FeedDisplay.php:113
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:83
+#: class/Common/FeedDisplay.php:105
+#: class/Common/FeedDisplay.php:113
+#: templates/frontend/pro/header.php:32
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Reviews"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:89
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:89
 msgid "Load More Button"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:92
-#, php-format
-msgid ""
-"Upgrade to Pro to Load posts asynchronously with Load more button. %sLearn "
-"More%s"
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:92
+msgid "Upgrade to Pro to Load posts asynchronously with Load more button. %sLearn More%s"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:153
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:153
 msgid "List"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:178
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:178
 msgid "Spacing"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:183
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:183
 msgid "Vertical"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:191
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:191
 msgid "Horizontal"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:208
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:208
 msgid "Number of reviews to display"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:244
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:284
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:333
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:244
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:284
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:333
 msgid "Columns"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:324
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:324
 msgid "Columns and Rows"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:426
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:426
 msgid "Pagination"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:439
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:439
 msgid "Loop Type"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:441
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:441
 msgid "Rewind"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:442
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:442
 msgid "Infinity"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:451
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:451
 msgid "Interval Time"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:457
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:457
 msgid "Show Navigation Arrows"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:467
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:467
 msgid "Show Pagination"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:477
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:477
 msgid "Enable Autoplay"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:489
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:489
 msgid "Content Length"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:494
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:335
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:346
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:494
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:335
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:346
 msgid "characters"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:517
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:517
 msgid "Inherit from Theme"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:522
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:522
 msgid "Light"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:527
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:527
 msgid "Dark"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:532
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1569
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:532
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1569
 msgid "Custom"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:567
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:938
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:373
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:567
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:938
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:373
 msgid "Enable"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:577
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1201
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1313
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:577
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1201
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1313
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Name"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:584
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:584
 msgid "Heading"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:609
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:706
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:804
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:992
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1219
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1269
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:609
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:706
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:804
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:992
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1219
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1269
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Color"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:614
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:694
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:714
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:961
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:973
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1004
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1017
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1276
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:614
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:694
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:714
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:961
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:973
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1004
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1017
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1276
 msgid "Text"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:630
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:750
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:838
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1054
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1174
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1229
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1284
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1336
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1381
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1452
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1501
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:630
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:750
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:838
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1054
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1174
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1229
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1284
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1336
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1381
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1452
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1501
 msgid "Element Spacing"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:638
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:756
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:844
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:877
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1064
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1180
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1235
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1290
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1342
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1458
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1507
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:638
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:756
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:844
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:877
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1064
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1180
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1235
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1290
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1342
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1458
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1507
 msgid "Padding"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:645
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:763
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:851
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:887
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1075
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1242
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1297
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1349
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1387
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1465
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1514
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:645
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:763
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:851
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:887
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1075
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1242
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1297
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1349
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1387
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1465
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1514
 msgid "Margin"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:651
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:651
 msgid "Button"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:658
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:658
 msgid "Link to"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:666
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:666
 msgid "Google (Write a Review)"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:667
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:667
 msgid "External Link"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:723
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:723
 msgid "Background"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:732
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:732
 msgid "Text/ Hover"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:741
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:741
 msgid "Bg/ Hover"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:772
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:772
 msgid "Average Review Rating"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:780
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:821
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1206
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:780
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:821
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1206
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Rating"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:792
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:792
 msgid "Rating Subtext"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:812
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:812
 msgid "Rating Icon"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:830
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:830
 msgid "Subtext"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:865
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:865
 msgid "Element Header Spacing"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:908
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:908
 msgid "Post Style"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:916
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:916
 msgid "Edit Individual Elements"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:917
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:917
 msgid "Hide or Show individual elements of a post or edit their options"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1030
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1030
 msgid "Text / Hover"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1043
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1043
 msgid "Bg / Hover"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1103
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1103
 msgid "Boxed"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1109
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1109
 msgid "Regular"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1119
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1478
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1119
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1478
 msgid "Colors"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1124
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1124
 msgid "Background Color"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1139
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1139
 msgid "Properties"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1147
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1147
 msgid "Box Shadow"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1156
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1156
 msgid "Corner Radius"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1162
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1162
 msgid "Stroke"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1213
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1213
 msgid "Icon Color"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1250
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1250
 msgid "Review Paragraph"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1257
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1324
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1402
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1257
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1324
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1402
 msgid "Font"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1305
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1305
 msgid "Author and Date"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1317
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1485
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1317
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1485
 msgid "Author Name"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1357
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1357
 msgid "Author Image"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1370
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1370
 msgid "Border Radius"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1395
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1493
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1395
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1493
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Date"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1414
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1414
 msgid "Format"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1433
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1433
 msgid "Add text before date"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1441
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1441
 msgid "Add text after date"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1522
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1522
 msgid "Images or Videos"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Customize_Tab.php:1549
+#: class/Common/Customizer/Tabs/SBR_Customize_Tab.php:1549
 msgid "2 days ago"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:29 sbr-functions.php:434
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:29
+#: class/sbr-functions.php:434
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Settings"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:43
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:43
 msgid "Sources"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:48
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:48
 msgid "Sort"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:53
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:53
 msgid "Filters"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:57
-#, php-format
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:57
 msgid "Upgrade to Pro to apply filters to your reviews feed. %sLearn More%s"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:65
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:65
 msgid "Moderation"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:70
-#, php-format
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:70
 msgid "Upgrade to Pro to moderate your feed. %sLearn More%s"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:85
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:47
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:85
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:47
 msgid "Language"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:86
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:86
 msgid "Change language of what posts are displayed in"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:133
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:133
 msgid "By Date"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:151
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:151
 msgid "Latest Reviews First"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:152
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:152
 msgid "Oldest Reviews First"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:172
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:172
 msgid "By Rating"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:190
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:190
 msgid "Highest Rated First"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:191
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:191
 msgid "Lowest Rated First"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:209
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:209
 msgid "Randomize"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:210
-msgid ""
-"This will disable “By date” and “By rating” and randomly choose among the "
-"filtered reviews"
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:210
+msgid "This will disable “By date” and “By rating” and randomly choose among the filtered reviews"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:270
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:270
 msgid "By Words"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:278
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:279
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:289
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:278
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:279
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:289
 msgid "Only show reviews containing"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:280
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:280
 msgid "Add words here to only show posts containing these words"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:288
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:288
 msgid "Do not show reviews containing"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:290
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:290
 msgid "Add words here to hide any posts containing these words"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:324
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:324
 msgid "By Character Count"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:334
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:334
 msgid "Minimum"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:345
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:345
 msgid "Maxiumum"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:347
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:347
 msgid "Unset"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:390
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:427
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:390
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:427
 msgid "Allow List"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:391
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:429
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:391
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:429
 msgid "Hides post by default so you can select the ones you want to show"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:395
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:433
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:395
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:433
 msgid "Block List"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:396
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:435
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:396
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:435
 msgid "Show all posts by default so you can select the ones you want to hide"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:412
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:412
 msgid "You can only view and filter through the last 100 reviews"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:413
-msgid ""
-"Due to platform API limitations, we cannot store and provide you with a "
-"complete repository of your reviews."
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:413
+msgid "Due to platform API limitations, we cannot store and provide you with a complete repository of your reviews."
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:458
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:29
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:458
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:29
 msgid "Advanced"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:492
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:53
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:492
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:53
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Reset"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:500
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:500
 msgid "Limited Support"
 msgstr ""
 
-#: Common/Customizer/Tabs/SBR_Settings_Tab.php:501
-msgid ""
-"Only Google supports different languages. Reviews from other providers will "
-"still show up in English or the language they were submitted in."
+#: class/Common/Customizer/Tabs/SBR_Settings_Tab.php:501
+msgid "Only Google supports different languages. Reviews from other providers will still show up in English or the language they were submitted in."
 msgstr ""
 
-#: Common/Feed.php:65 Pro/Feed.php:17
-#, php-format
+#: class/Common/Error_Reporter.php:435
+msgid "Your access token could not be decrypted on this website. Reconnect this account or go to our website to learn how to prevent this."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:439
+msgid "API Error %s:"
+msgstr ""
+
+#: class/Common/Error_Reporter.php:440
+msgid "Error connecting to the Facebook API."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:448
+#: class/Common/Error_Reporter.php:449
+#: class/Common/Error_Reporter.php:452
+#: class/Common/Error_Reporter.php:453
+msgid "Directions on How to Resolve This Issue"
+msgstr ""
+
+#: class/Common/Error_Reporter.php:457
+msgid "An unknown error has occurred."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:497
+msgid "There's an Issue with a Reviews Feed on Your Website"
+msgstr ""
+
+#: class/Common/Error_Reporter.php:498
+msgid "A Custom Reviews Feed on your website is currently unable to connect to Facebook to retrieve new posts. Don't worry, your feed is still being displayed using a cached version, but is no longer able to display new posts."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:499
+msgid "This is caused by an issue with your Facebook account connecting to the Facebook API. For information on the exact issue and directions on how to resolve it, please visit the %sCustom Facebook Feed settings page%s on your website."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:528
+msgid "All Facebook Data has Been Remove."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:529
+msgid "An account admin has deauthorized the Smash Balloon app used to power the Facebook Feed plugin. The page was not reconnected within the 7 day limit and all Facebook data was automatically deleted on your website due to Facebook data privacy rules.<br/><br/>Due to API limitations your feeds will not show new reviews until you enter an API key on the settings page."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:536
+msgid "Action Required Within 7 Days:"
+msgstr ""
+
+#: class/Common/Error_Reporter.php:537
+msgid "Your Facebook Reviews feed has been not viewed in the last 14 days. Due to Facebook data privacy rules, all data for this feed will be deleted in 7 days time. To avoid automated data deletion, simply view the Facebook feed on your website within the next 7 days."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:554
+#: class/Pro/Platform_Data.php:315
+#: class/Pro/Platform_Data.php:333
+msgid "Action Required Within 7 Days"
+msgstr ""
+
+#: class/Common/Error_Reporter.php:556
+#: class/Pro/Platform_Data.php:350
+msgid "An account admin has deauthorized the Smash Balloon app used to power the Facebook Feed plugin."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:558
+msgid "Facebook Feed related data for the account(s) %s was removed due to permission for the Smash Balloon App on Facebook being revoked."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:561
+msgid "To prevent the automated data deletion for the account, please reconnect your account within 7 days."
+msgstr ""
+
+#: class/Common/Error_Reporter.php:562
+#: class/Pro/Platform_Data.php:320
+msgid "More Information"
+msgstr ""
+
+#: class/Common/Feed.php:71
+#: class/Pro/Feed.php:17
 msgid "No feed with the ID %d found."
 msgstr ""
 
-#: Common/Feed.php:65 Pro/Feed.php:17
-#, php-format
+#: class/Common/Feed.php:71
+#: class/Pro/Feed.php:17
 msgid "Please go to the %sReviews Feed%s settings page to create a feed."
 msgstr ""
 
-#: Common/Feed.php:69 Pro/Feed.php:21
+#: class/Common/Feed.php:75
+#: class/Pro/Feed.php:21
 msgid "No sources available for this feed."
 msgstr ""
 
-#: Common/Feed.php:69 Pro/Feed.php:21
-#, php-format
-msgid ""
-"Please go to the %sReviews Feed%s settings page add sources for this feed to "
-"use."
+#: class/Common/Feed.php:75
+#: class/Pro/Feed.php:21
+msgid "Please go to the %sReviews Feed%s settings page add sources for this feed to use."
 msgstr ""
 
-#: Common/Feed.php:180
+#: class/Common/Feed.php:186
 msgid "No Posts Found."
 msgstr ""
 
-#: Common/Feed.php:182
-#, php-format
-msgid ""
-"There were no posts that fit your filters. Try modifying the filters set or "
-"add more sources with reviews that fit the filter by %sediting your feed%s"
+#: class/Common/Feed.php:188
+msgid "There were no posts that fit your filters. Try modifying the filters set or add more sources with reviews that fit the filter by %sediting your feed%s"
 msgstr ""
 
-#: Common/Feed.php:184
-#, php-format
-msgid ""
-"There were no posts found for the sources selected. Make sure reviews are "
-"available for this source or change the source by %sediting your feed%s"
+#: class/Common/Feed.php:190
+msgid "There were no posts found for the sources selected. Make sure reviews are available for this source or change the source by %sediting your feed%s"
 msgstr ""
 
-#: Common/Feed.php:335
-#, php-format
-msgid ""
-"This is affecting the source %s for %s. New reviews will not be fetched "
-"until this is resolved."
+#: class/Common/Feed.php:366
+msgid "This is affecting the source %s for %s. New reviews will not be fetched until this is resolved."
 msgstr ""
 
-#: Common/Feed.php:337
-#, php-format
+#: class/Common/Feed.php:368
 msgid "Troubleshoot by visiting %serror message reference page%s."
 msgstr ""
 
-#: Common/FeedDisplay.php:117 Common/Settings/Tabs/SBR_Translation_Tab.php:72
-#: sbr-functions.php:277
+#: class/Common/FeedDisplay.php:117
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:72
+#: class/sbr-functions.php:277
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Write a Review"
 msgstr ""
 
-#: Common/FeedDisplay.php:238 Common/Settings/Tabs/SBR_Translation_Tab.php:77
-#: sbr-functions.php:262
+#: class/Common/FeedDisplay.php:238
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:77
+#: class/sbr-functions.php:262
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "second"
 msgstr ""
 
-#: Common/FeedDisplay.php:239 Common/Settings/Tabs/SBR_Translation_Tab.php:82
-#: sbr-functions.php:263
+#: class/Common/FeedDisplay.php:239
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:82
+#: class/sbr-functions.php:263
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "seconds"
 msgstr ""
 
-#: Common/FeedDisplay.php:240 Common/Settings/Tabs/SBR_Translation_Tab.php:87
-#: sbr-functions.php:264
+#: class/Common/FeedDisplay.php:240
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:87
+#: class/sbr-functions.php:264
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "minute"
 msgstr ""
 
-#: Common/FeedDisplay.php:241 Common/Settings/Tabs/SBR_Translation_Tab.php:92
-#: sbr-functions.php:265
+#: class/Common/FeedDisplay.php:241
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:92
+#: class/sbr-functions.php:265
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "minutes"
 msgstr ""
 
-#: Common/FeedDisplay.php:242 Common/Settings/Tabs/SBR_Translation_Tab.php:97
-#: sbr-functions.php:266
+#: class/Common/FeedDisplay.php:242
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:97
+#: class/sbr-functions.php:266
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "hour"
 msgstr ""
 
-#: Common/FeedDisplay.php:243 Common/Settings/Tabs/SBR_Translation_Tab.php:102
-#: sbr-functions.php:267
+#: class/Common/FeedDisplay.php:243
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:102
+#: class/sbr-functions.php:267
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "hours"
 msgstr ""
 
-#: Common/FeedDisplay.php:244 Common/Settings/Tabs/SBR_Translation_Tab.php:107
-#: sbr-functions.php:268
+#: class/Common/FeedDisplay.php:244
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:107
+#: class/sbr-functions.php:268
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "day"
 msgstr ""
 
-#: Common/FeedDisplay.php:245 Common/Settings/Tabs/SBR_Translation_Tab.php:112
-#: sbr-functions.php:269
+#: class/Common/FeedDisplay.php:245
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:112
+#: class/sbr-functions.php:269
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "days"
 msgstr ""
 
-#: Common/FeedDisplay.php:246 Common/Settings/Tabs/SBR_Translation_Tab.php:117
-#: sbr-functions.php:270
+#: class/Common/FeedDisplay.php:246
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:117
+#: class/sbr-functions.php:270
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "week"
 msgstr ""
 
-#: Common/FeedDisplay.php:247 Common/Settings/Tabs/SBR_Translation_Tab.php:122
-#: sbr-functions.php:271
+#: class/Common/FeedDisplay.php:247
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:122
+#: class/sbr-functions.php:271
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "weeks"
 msgstr ""
 
-#: Common/FeedDisplay.php:248 Common/Settings/Tabs/SBR_Translation_Tab.php:127
-#: sbr-functions.php:272
+#: class/Common/FeedDisplay.php:248
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:127
+#: class/sbr-functions.php:272
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "month"
 msgstr ""
 
-#: Common/FeedDisplay.php:249 Common/Settings/Tabs/SBR_Translation_Tab.php:132
-#: sbr-functions.php:273
+#: class/Common/FeedDisplay.php:249
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:132
+#: class/sbr-functions.php:273
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "months"
 msgstr ""
 
-#: Common/FeedDisplay.php:250 Common/FeedDisplay.php:251
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:142
+#: class/Common/FeedDisplay.php:250
+#: class/Common/FeedDisplay.php:251
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:142
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "years"
 msgstr ""
 
-#: Common/FeedDisplay.php:252 Common/Settings/Tabs/SBR_Translation_Tab.php:147
-#: sbr-functions.php:276
+#: class/Common/FeedDisplay.php:252
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:147
+#: class/sbr-functions.php:276
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "ago"
 msgstr ""
 
-#: Common/FeedDisplay.php:393 Pro/FeedDisplay.php:158
+#: class/Common/FeedDisplay.php:393
+#: class/Pro/FeedDisplay.php:158
 msgid "This error message is only visible to WordPress admins"
 msgstr ""
 
-#: Common/SBR_Blocks.php:111
+#: class/Common/SBR_Blocks.php:111
 msgid "Add Settings"
 msgstr ""
 
-#: Common/SBR_Blocks.php:112
+#: class/Common/SBR_Blocks.php:112
 msgid "Shortcode Settings"
 msgstr ""
 
-#: Common/SBR_Blocks.php:113
+#: class/Common/SBR_Blocks.php:113
 msgid "Example"
 msgstr ""
 
-#: Common/SBR_Blocks.php:114
+#: class/Common/SBR_Blocks.php:114
 msgid "Apply Changes"
 msgstr ""
 
-#: Common/SBR_Blocks.php:207
+#: class/Common/SBR_Blocks.php:207
 msgid "Only Visible to WordPress Admins"
 msgstr ""
 
-#: Common/SBR_Blocks.php:213
+#: class/Common/SBR_Blocks.php:213
 msgid "Your license key is inactive. Activate it to enable Pro features."
 msgstr ""
 
-#: Common/SBR_Blocks.php:215
+#: class/Common/SBR_Blocks.php:215
 msgid "Your license has expired! Renew it to reactivate Pro features."
 msgstr ""
 
-#: Common/SBR_Blocks.php:219
+#: class/Common/SBR_Blocks.php:219
 msgid "Resolve Now"
 msgstr ""
 
-#: Common/SBR_Blocks.php:269
+#: class/Common/SBR_Blocks.php:269
 msgid "Create a Reviews Feed"
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:109
+#: class/Common/SBR_Education.php:48
+msgid "Bring Your Feeds to Life with Media Content"
+msgstr ""
+
+#: class/Common/SBR_Education.php:49
+msgid "You've done the hard work of getting a visitor onto your site, now keep them there by displaying your Facebook photos and videos directly on your site, rather than sending your visitors away to Facebook."
+msgstr ""
+
+#: class/Common/SBR_Education.php:54
+#: class/Common/SBR_Education.php:81
+msgid "Use Facebook Reviews to Boost Conversions"
+msgstr ""
+
+#: class/Common/SBR_Education.php:55
+#: class/Common/SBR_Education.php:82
+msgid "Reviews for your product or service are the best way to give users the confidence to take action. With the Reviews extension, easily add 5 star reviews and recommendations from Facebook to your website help increase conversions."
+msgstr ""
+
+#: class/Common/SBR_Education.php:60
+msgid "Bring the Conversation to Your Website"
+msgstr ""
+
+#: class/Common/SBR_Education.php:61
+msgid "Include the Facebook comments with each of your posts to engage your website viewers, keep them on your site for longer, and encourage them to interact with your content."
+msgstr ""
+
+#: class/Common/SBR_Education.php:66
+msgid "Automatically Feed Facebook Events to Your Website"
+msgstr ""
+
+#: class/Common/SBR_Education.php:67
+msgid "Save yourself the time and effort of posting events both to Facebook and your website by using the Custom Facebook Feed Pro plugin to automatically feeds events right to your site."
+msgstr ""
+
+#: class/Common/SBR_Education.php:75
+msgid "Automated YouTube Live Streaming"
+msgstr ""
+
+#: class/Common/SBR_Education.php:76
+msgid "You can automatically feed live YouTube videos to your website using our Feeds For YouTube Pro plugin. It takes all the hassle out of publishing live videos to your site by automating the process."
+msgstr ""
+
+#: class/Common/SBR_Education.php:87
+msgid "Adding Social Proof with Twitter Feeds"
+msgstr ""
+
+#: class/Common/SBR_Education.php:88
+msgid "Twitter testimonials are one of the best ways to add verifiable social proof to your website. They add credibility to your brand, product, or service by displaying reviews from real people to your site, helping to convert more visitors into customers. Our free Custom Twitter Feeds plugin makes displaying Tweets on your website a breeze."
+msgstr ""
+
+#: class/Common/SBR_Education.php:93
+msgid "Run Promotions with Instagram Hashtags"
+msgstr ""
+
+#: class/Common/SBR_Education.php:94
+msgid "You can use hashtags on Instagram for so many things; but one of the most effective is for targeted promotions or competitions which engage with your audience and boost your exposure. Our Instagram Feed Pro plugin allows you to bring your hashtagged content into your website and display it in one centralized location."
+msgstr ""
+
+#: class/Common/Services/SBR_Upgrader.php:109
 msgid "You are not allowed to install plugins."
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:121 Common/Services/SBR_Upgrader.php:287
-#: Common/Services/SBR_Upgrader.php:312
+#: class/Common/Services/SBR_Upgrader.php:121
+#: class/Common/Services/SBR_Upgrader.php:287
+#: class/Common/Services/SBR_Upgrader.php:312
 msgid "You are not licensed."
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:227
+#: class/Common/Services/SBR_Upgrader.php:227
 msgid "Could not connect."
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:236
-msgid ""
-"Could not install upgrade. Please download from smashballoon.com and install "
-"manually."
+#: class/Common/Services/SBR_Upgrader.php:236
+msgid "Could not install upgrade. Please download from smashballoon.com and install manually."
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:272 Common/Services/SBR_Upgrader.php:331
+#: class/Common/Services/SBR_Upgrader.php:272
+#: class/Common/Services/SBR_Upgrader.php:331
 msgid "Plugin installed & activated."
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:335
-msgid ""
-"Pro version installed but needs to be activated from the Plugins page inside "
-"your WordPress admin."
+#: class/Common/Services/SBR_Upgrader.php:335
+msgid "Pro version installed but needs to be activated from the Plugins page inside your WordPress admin."
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:408
+#: class/Common/Services/SBR_Upgrader.php:408
 msgid "This license is expired."
 msgstr ""
 
-#: Common/Services/SBR_Upgrader.php:411
-msgid ""
-"We encountered a problem unlocking the PRO features. Please install the PRO "
-"version manually."
+#: class/Common/Services/SBR_Upgrader.php:411
+msgid "We encountered a problem unlocking the PRO features. Please install the PRO version manually."
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:45
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:45
 msgid "Optimize Images"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:46
-msgid ""
-"It will create multiple local copies of images in different sizes and use "
-"smallest size based on where the image is being displayed"
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:46
+msgid "It will create multiple local copies of images in different sizes and use smallest size based on where the image is being displayed"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:58
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:58
 msgid "Images Cleared"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:84
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:84
 msgid "Usage Tracking"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:86
-#, php-format
-msgid ""
-"This helps us prevent plugin and theme conflicts by sending a report in the "
-"background once per week about your settings and relevant site stats. It "
-"does not send sensitive information like access tokens, email addresses, or "
-"user info. This will not affect your site performace as well. %sLearn More%s"
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:86
+msgid "This helps us prevent plugin and theme conflicts by sending a report in the background once per week about your settings and relevant site stats. It does not send sensitive information like access tokens, email addresses, or user info. This will not affect your site performace as well. %sLearn More%s"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:98
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:98
 msgid "Enqueue JavaScript in head"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Advanced_Tab.php:99
-msgid ""
-"Add the JavaScript file for the plugin in the header instead of the footer"
+#: class/Common/Settings/Tabs/SBR_Advanced_Tab.php:99
+msgid "Add the JavaScript file for the plugin in the header instead of the footer"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Feeds_Tab.php:29
+#: class/Common/Settings/Tabs/SBR_Feeds_Tab.php:29
 msgid "Feeds"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Feeds_Tab.php:44
+#: class/Common/Settings/Tabs/SBR_Feeds_Tab.php:44
 msgid "Caching"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Feeds_Tab.php:49
+#: class/Common/Settings/Tabs/SBR_Feeds_Tab.php:49
 msgid "GDPR"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Feeds_Tab.php:51
-#, php-format
-msgid ""
-"We will automatically enable GDPR compliance if we detect a supported "
-"privacy consent plugin.%sLearn more%s."
+#: class/Common/Settings/Tabs/SBR_Feeds_Tab.php:51
+msgid "We will automatically enable GDPR compliance if we detect a supported privacy consent plugin.%sLearn more%s."
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Feeds_Tab.php:56
+#: class/Common/Settings/Tabs/SBR_Feeds_Tab.php:56
 msgid "Automatic"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:29
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:29
 msgid "General"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:44
-#: Common/Settings/Tabs/SBR_General_Tab.php:52
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:44
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:52
 msgid "License Key"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:46
-#: Common/Settings/Tabs/SBR_General_Tab.php:54
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:46
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:54
 msgid "Your license key provides access to updates and support"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:59
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:59
 msgid "Manage Sources"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:60
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:60
 msgid "Add or remove connected accounts"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:64
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:64
 msgid "Manage API Keys"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:66
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:66
 msgid "Update or modify an API key"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:73
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:73
 msgid "Preserve settings if plugin is removed"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:74
-msgid ""
-"This will make sure that all of your feeds and settings are still saved even "
-"if the plugin is uninstalled"
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:74
+msgid "This will make sure that all of your feeds and settings are still saved even if the plugin is uninstalled"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:83
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:83
 msgid "Import Feed Settings"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:85
-msgid ""
-"You will need a JSON file previously exported from the Reviews Feed Plugin"
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:85
+msgid "You will need a JSON file previously exported from the Reviews Feed Plugin"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:88
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:88
 msgid "Export Feed Settings"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_General_Tab.php:90
+#: class/Common/Settings/Tabs/SBR_General_Tab.php:90
 msgid "Export settings for one or more of your feeds"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:31
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:31
 msgid "Language & Translation"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:49
-#, php-format
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:49
 msgid ""
-"Change the displayed language for all feeds and its displayed reviews. You "
-"can override this for each feed from the individual feed settings.%sLearn "
-"more%s <br/>\n"
-"                    %sNote: Currently only Google support translated reviews."
-"%s"
+"Change the displayed language for all feeds and its displayed reviews. You can override this for each feed from the individual feed settings.%sLearn more%s <br/>\n"
+"                    %sNote: Currently only Google support translated reviews.%s"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:64
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:64
 msgid "Custom Text/Translate"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:65
-msgid ""
-"Enter custom text for the words below, or translate it into the language you "
-"would like to use."
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:65
+msgid "Enter custom text for the words below, or translate it into the language you would like to use."
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:68
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:68
 msgid "Dates"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:73
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:73
 msgid "Used for header “Write a Review” button"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:78
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:78
 msgid "Used for “Posted a second ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:83
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:83
 msgid "Used for “Posted a seconds ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:88
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:88
 msgid "Used for “Posted a minute ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:93
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:93
 msgid "Used for “Posted a minutes ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:98
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:98
 msgid "Used for “Posted a hour ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:103
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:103
 msgid "Used for “Posted a hours ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:108
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:108
 msgid "Used for “Posted a day ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:113
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:113
 msgid "Used for “Posted a days ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:118
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:118
 msgid "Used for “Posted a week ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:123
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:123
 msgid "Used for “Posted a weeks ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:128
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:128
 msgid "Used for “Posted a month ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:133
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:133
 msgid "Used for “Posted a months ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:137 sbr-functions.php:274
-#: sbr-functions.php:275
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:137
+#: class/sbr-functions.php:274
+#: class/sbr-functions.php:275
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "year"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:138
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:138
 msgid "Used for “Posted a year ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:143
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:143
 msgid "Used for “Posted a years ago”"
 msgstr ""
 
-#: Common/Settings/Tabs/SBR_Translation_Tab.php:148
+#: class/Common/Settings/Tabs/SBR_Translation_Tab.php:148
 msgid "Used for “Posted a XXX ago”"
 msgstr ""
 
-#: Common/Tooltip_Wizard.php:122
+#: class/Common/Tooltip_Wizard.php:122
 msgid "Add a Block"
 msgstr ""
 
-#: Common/Tooltip_Wizard.php:125
+#: class/Common/Tooltip_Wizard.php:125
 msgid "Click the plus button, search for Reviews Feed"
 msgstr ""
 
-#: Common/Tooltip_Wizard.php:127
+#: class/Common/Tooltip_Wizard.php:127
 msgid "and click the block to embed it."
 msgstr ""
 
-#: Common/Tooltip_Wizard.php:130
+#: class/Common/Tooltip_Wizard.php:130
+#: templates/email.php:63
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Learn More"
 msgstr ""
 
-#: Common/Tooltip_Wizard.php:135
+#: class/Common/Tooltip_Wizard.php:135
 msgid "Done"
 msgstr ""
 
-#: Common/Util.php:22
+#: class/Common/Util.php:22
 msgid "Place ID"
 msgstr ""
 
-#: Common/Util.php:23
+#: class/Common/Util.php:23
 msgid "Enter Place ID"
 msgstr ""
 
-#: Common/Util.php:34 Common/Util.php:42 Common/Util.php:50 Common/Util.php:57
+#: class/Common/Util.php:34
+#: class/Common/Util.php:42
+#: class/Common/Util.php:50
+#: class/Common/Util.php:57
 msgid "Page URL"
 msgstr ""
 
-#: Common/Util.php:35
+#: class/Common/Util.php:35
 msgid "https://tripadvisor.com/..."
 msgstr ""
 
-#: Common/Util.php:43
+#: class/Common/Util.php:43
 msgid "https://yelp.com/..."
 msgstr ""
 
-#: Common/Util.php:51
+#: class/Common/Util.php:51
 msgid "https://trustpilot.com/review/..."
 msgstr ""
 
-#: Common/Util.php:58
+#: class/Common/Util.php:58
 msgid "https://wordpress.org/..."
 msgstr ""
 
-#: Common/Util.php:82
+#: class/Common/Util.php:82
 msgid "Unable to connect to Facebook to retrieve account information."
 msgstr ""
 
-#: Common/Util.php:122
+#: class/Common/Util.php:122
 msgid ""
-"Your server could not complete a remote request to Facebook's API. Your host "
-"may be blocking access or\n"
-"                    there may be a problem with your server."
+"Your server could not complete a remote request to Facebook's API. Your host may be blocking access or\n"
+"\t\t\t\t\tthere may be a problem with your server."
 msgstr ""
 
-#: Common/Util.php:152
-msgid ""
-"New reviews will not display until an API key is entered for your sources."
+#: class/Common/Util.php:172
+msgid "New reviews will not display until an API key is entered for your sources."
 msgstr ""
 
-#: Common/Util.php:153
-msgid ""
-"Due to API limitations your feeds will not show new reviews until you enter "
-"an API key on the settings page."
+#: class/Common/Util.php:173
+msgid "Due to API limitations your feeds will not show new reviews until you enter an API key on the settings page."
 msgstr ""
 
-#: Common/Util.php:157
+#: class/Common/Util.php:177
 msgid "How to create an API key"
 msgstr ""
 
-#: Common/Util.php:162
+#: class/Common/Util.php:182
 msgid "Go to Settings page"
 msgstr ""
 
-#: Common/Util.php:174
+#: class/Common/Util.php:195
 msgid "You have reached the number of allowed sources."
 msgstr ""
 
-#: Common/Util.php:175
-msgid ""
-"Due to API limitations your feeds will not show new reviews because you have "
-"reached the number of allowed sources."
+#: class/Common/Util.php:196
+msgid "Due to API limitations your feeds will not show new reviews because you have reached the number of allowed sources."
 msgstr ""
 
-#: Common/Util.php:235
+#: class/Common/Util.php:259
 msgid "Custom Facebook Feed"
 msgstr ""
 
-#: Common/Util.php:236
+#: class/Common/Util.php:260
 msgid "Add Facebook posts from your timeline, albums and much more."
 msgstr ""
 
-#: Common/Util.php:245
+#: class/Common/Util.php:269
 msgid "Instagram Feed"
 msgstr ""
 
-#: Common/Util.php:246
+#: class/Common/Util.php:270
 msgid "A quick and elegant way to add your Instagram posts to your website. "
 msgstr ""
 
-#: Common/Util.php:255
+#: class/Common/Util.php:279
 msgid "Custom Twitter Feeds"
 msgstr ""
 
-#: Common/Util.php:256
+#: class/Common/Util.php:280
 msgid "A customizable way to display tweets from your Twitter account. "
 msgstr ""
 
-#: Common/Util.php:265
+#: class/Common/Util.php:289
 msgid "Feeds for YouTube"
 msgstr ""
 
-#: Common/Util.php:266
+#: class/Common/Util.php:290
 msgid "A simple yet powerful way to display videos from YouTube. "
 msgstr ""
 
-#: Common/Util.php:286
+#: class/Common/Util.php:310
 msgid "WPForms"
 msgstr ""
 
-#: Common/Util.php:287
-msgid ""
-"The most beginner friendly drag & drop WordPress forms plugin allowing you "
-"to create beautiful contact forms, subscription forms, payment forms, and "
-"more in minutes, not hours!"
+#: class/Common/Util.php:311
+msgid "The most beginner friendly drag & drop WordPress forms plugin allowing you to create beautiful contact forms, subscription forms, payment forms, and more in minutes, not hours!"
 msgstr ""
 
-#: Common/Util.php:295
+#: class/Common/Util.php:319
 msgid "MonsterInsights"
 msgstr ""
 
-#: Common/Util.php:296
-msgid ""
-"MonsterInsights makes it “effortless” to properly connect your WordPress "
-"site with Google Analytics, so you can start making data-driven decisions to "
-"grow your business."
+#: class/Common/Util.php:320
+msgid "MonsterInsights makes it “effortless” to properly connect your WordPress site with Google Analytics, so you can start making data-driven decisions to grow your business."
 msgstr ""
 
-#: Common/Util.php:304
+#: class/Common/Util.php:328
 msgid "OptinMonster"
 msgstr ""
 
-#: Common/Util.php:305
-msgid ""
-"Our high-converting optin forms like Exit-Intent® popups, Fullscreen Welcome "
-"Mats, and Scroll boxes help you dramatically boost conversions and get more "
-"email subscribers."
+#: class/Common/Util.php:329
+msgid "Our high-converting optin forms like Exit-Intent® popups, Fullscreen Welcome Mats, and Scroll boxes help you dramatically boost conversions and get more email subscribers."
 msgstr ""
 
-#: Common/Util.php:313
+#: class/Common/Util.php:337
 msgid "WP Mail SMTP"
 msgstr ""
 
-#: Common/Util.php:314
-msgid ""
-"Make sure your website's emails reach the inbox. Our goal is to make email "
-"deliverability easy and reliable. Trusted by over 1 million websites."
+#: class/Common/Util.php:338
+msgid "Make sure your website's emails reach the inbox. Our goal is to make email deliverability easy and reliable. Trusted by over 1 million websites."
 msgstr ""
 
-#: Common/Util.php:322
+#: class/Common/Util.php:346
 msgid "RafflePress"
 msgstr ""
 
-#: Common/Util.php:323
-msgid ""
-"Turn your visitors into brand ambassadors! Easily grow your email list, "
-"website traffic, and social media followers with powerful viral giveaways & "
-"contests."
+#: class/Common/Util.php:347
+msgid "Turn your visitors into brand ambassadors! Easily grow your email list, website traffic, and social media followers with powerful viral giveaways & contests."
 msgstr ""
 
-#: Common/Util.php:331
+#: class/Common/Util.php:355
 msgid "All in One SEO Pack"
 msgstr ""
 
-#: Common/Util.php:332
-msgid ""
-"Out-of-the-box SEO for WordPress. Features like XML Sitemaps, SEO for custom "
-"post types, SEO for blogs, business sites, or ecommerce sites, and much more."
+#: class/Common/Util.php:356
+msgid "Out-of-the-box SEO for WordPress. Features like XML Sitemaps, SEO for custom post types, SEO for blogs, business sites, or ecommerce sites, and much more."
 msgstr ""
 
-#: Common/Util.php:859
+#: class/Common/Util.php:883
 msgid "Upgrade to Pro to display Facebook reviews"
 msgstr ""
 
-#: Common/Util.php:860
-msgid ""
-"Upgrade to our \"Plus\" tier to display reviews from the well known social "
-"media platform."
+#: class/Common/Util.php:884
+msgid "Upgrade to our \"Plus\" tier to display reviews from the well known social media platform."
 msgstr ""
 
-#: Common/Util.php:871
+#: class/Common/Util.php:895
 msgid "Upgrade to Pro to display TrustPilot reviews"
 msgstr ""
 
-#: Common/Util.php:872
-msgid ""
-"Upgrade to our \"Plus\" tier to display reviews from the well known business "
-"review site."
+#: class/Common/Util.php:896
+msgid "Upgrade to our \"Plus\" tier to display reviews from the well known business review site."
 msgstr ""
 
-#: Common/Util.php:881
+#: class/Common/Util.php:905
 msgid "Upgrade to Pro to display TripAdvisor reviews"
 msgstr ""
 
-#: Common/Util.php:882
-msgid ""
-"Upgrade to our \"Elite\" tier to display reviews from the well known travel "
-"advice site."
+#: class/Common/Util.php:906
+msgid "Upgrade to our \"Elite\" tier to display reviews from the well known travel advice site."
 msgstr ""
 
-#: Common/Util.php:891
+#: class/Common/Util.php:915
 msgid "Upgrade to Pro to display WordPress.org reviews"
 msgstr ""
 
-#: Common/Util.php:892
-msgid ""
-"Upgrade to our \"Elite\" tier to display reviews for plugins and themes."
+#: class/Common/Util.php:916
+msgid "Upgrade to our \"Elite\" tier to display reviews for plugins and themes."
 msgstr ""
 
-#: Common/Util.php:901
+#: class/Common/Util.php:925
 msgid "Upgrade to Pro to get Carousel layout"
 msgstr ""
 
-#: Common/Util.php:902
-msgid ""
-"An eye-catching rotating slider of your videos to add extra content in "
-"minimal space on your website."
+#: class/Common/Util.php:926
+msgid "An eye-catching rotating slider of your videos to add extra content in minimal space on your website."
 msgstr ""
 
-#: Common/Util.php:911
+#: class/Common/Util.php:935
 msgid "Upgrade to Pro to display more reviews"
 msgstr ""
 
-#: Common/Util.php:912
-msgid ""
-"More layout settings to customize the look and feel of your reviews even "
-"more."
+#: class/Common/Util.php:936
+msgid "More layout settings to customize the look and feel of your reviews even more."
 msgstr ""
 
-#: Common/Util.php:921
+#: class/Common/Util.php:945
 msgid "Upgrade to Pro to display average rating"
 msgstr ""
 
-#: Common/Util.php:922
-msgid ""
-"Boost social proof to make more sales conversions with the number of ratings "
-"and an average rating."
+#: class/Common/Util.php:946
+msgid "Boost social proof to make more sales conversions with the number of ratings and an average rating."
 msgstr ""
 
-#: Common/Util.php:931
+#: class/Common/Util.php:955
 msgid "Upgrade to Pro to add load more functionality"
 msgstr ""
 
-#: Common/Util.php:932
-msgid ""
-"Overwhelm (in a good way) your visitors with additional reviews loaded on "
-"the page with a click."
+#: class/Common/Util.php:956
+msgid "Overwhelm (in a good way) your visitors with additional reviews loaded on the page with a click."
 msgstr ""
 
-#: Common/Util.php:941
+#: class/Common/Util.php:965
 msgid "Upgrade to Pro to add images"
 msgstr ""
 
-#: Common/Util.php:942
+#: class/Common/Util.php:966
 msgid "Display images from Yelp and Tripadvisor reviews."
 msgstr ""
 
-#: Common/Util.php:951
+#: class/Common/Util.php:975
 msgid "Upgrade to Pro to display author images"
 msgstr ""
 
-#: Common/Util.php:952
+#: class/Common/Util.php:976
 msgid "Build brand trust with positive reviews from real customers."
 msgstr ""
 
-#: Common/Util.php:961
+#: class/Common/Util.php:985
 msgid "Upgrade to Pro to filter your reviews"
 msgstr ""
 
-#: Common/Util.php:962
-msgid ""
-"Show only the most positive reviews and build brand trust with review "
-"filtering."
+#: class/Common/Util.php:986
+msgid "Show only the most positive reviews and build brand trust with review filtering."
 msgstr ""
 
-#: Common/Util.php:971
+#: class/Common/Util.php:995
 msgid "Upgrade to Pro to moderate your reviews"
 msgstr ""
 
-#: Common/Util.php:972
-msgid ""
-"Take complete control of what reviews show in the feed using keyword filters "
-"and a visual moderation system."
+#: class/Common/Util.php:996
+msgid "Take complete control of what reviews show in the feed using keyword filters and a visual moderation system."
 msgstr ""
 
-#: Common/Util.php:981
+#: class/Common/Util.php:1005
 msgid "Upgrade to Pro to get one-click templates!"
 msgstr ""
 
-#: Common/Util.php:982
-msgid ""
-"Quickly create and preview new feeds with pre-configured options based on "
-"popular feed types."
+#: class/Common/Util.php:1006
+msgid "Quickly create and preview new feeds with pre-configured options based on popular feed types."
 msgstr ""
 
-#: Common/Util.php:991
+#: class/Common/Util.php:1015
 msgid "Upgrade to Pro for responsive layouts"
 msgstr ""
 
-#: Common/Util.php:992
-msgid ""
-"Take control of your feed layouts by customizing number of reviews & columns"
+#: class/Common/Util.php:1016
+msgid "Take control of your feed layouts by customizing number of reviews & columns"
 msgstr ""
 
-#: Common/Util.php:1017
+#: class/Common/Util.php:1041
 msgid "Display images"
 msgstr ""
 
-#: Common/Util.php:1018
+#: class/Common/Util.php:1042
 msgid "With the Pro version enable images like avatars and review  photos"
 msgstr ""
 
-#: Common/Util.php:1023
+#: class/Common/Util.php:1047
 msgid "Get carousel layout"
 msgstr ""
 
-#: Common/Util.php:1024
+#: class/Common/Util.php:1048
 msgid "Show your reviews in a neat carousel with Review Feed Pro"
 msgstr ""
 
-#: Common/Util.php:1029
+#: class/Common/Util.php:1053
 msgid "Change your feed style with one-click templates!"
 msgstr ""
 
-#: Common/Util.php:1030
+#: class/Common/Util.php:1054
 msgid "Over 12 templates to choose from"
 msgstr ""
 
-#: Common/Util.php:1035
+#: class/Common/Util.php:1059
 msgid "Only show selected reviews with Moderation mode"
 msgstr ""
 
-#: Common/Util.php:1036
+#: class/Common/Util.php:1060
 msgid "Hide or show only certain reviews"
 msgstr ""
 
-#: Pro/FeedDisplay.php:74 Pro/FeedDisplay.php:82
+#: class/Pro/FeedDisplay.php:74
+#: class/Pro/FeedDisplay.php:82
 msgid "Load More"
 msgstr ""
 
-#: sbr-functions.php:440 sbr-functions.php:488
+#: class/Pro/Platform_Data.php:156
+msgid "An account admin has deauthorized the Smash Balloon app used to power the Facebook Feed plugin. The page was not reconnected within the 7 day limit and all Facebook data was automatically deleted on your website due to Facebook data privacy rules."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:252
+msgid "Your Facebook feed has been not viewed in the last 14 days. Due to Facebook data privacy rules, all data for this feed will be deleted in 7 days time. To avoid automated data deletion, simply view the Facebook feed on your website within the next 7 days."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:287
+msgid "Success! Your Facebook Feeds will continue to work normally."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:314
+#: class/Pro/Platform_Data.php:332
+msgid "There has been a problem with your Facebook Feed."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:316
+#: class/Pro/Platform_Data.php:334
+#: class/Pro/Platform_Data.php:351
+msgid "your website"
+msgstr ""
+
+#: class/Pro/Platform_Data.php:317
+msgid "An account admin has deauthorized the Smash Balloon app used to power the Facebook Feed plugin on %s. If the Facebook source is not reconnected within 7 days then all Facebook data will be automatically deleted on your website due to Facebook data privacy rules."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:318
+#: class/Pro/Platform_Data.php:353
+msgid "Settings Page"
+msgstr ""
+
+#: class/Pro/Platform_Data.php:319
+msgid "To prevent the automated deletion of data for the source, please reconnect your source for the Facebook Feed plugin %s within 7 days."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:335
+msgid "An Facebook feed on %s has been not viewed in the last 14 days. Due to Facebook data privacy rules, all data for this feed will be deleted in 7 days time."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:336
+msgid "To avoid automated data deletion, simply view the Facebook feed on your website within the next 7 days."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:349
+msgid "All Facebook Data has Been Removed"
+msgstr ""
+
+#: class/Pro/Platform_Data.php:352
+msgid "The page was not reconnected within the 7 day limit and all Facebook data was automatically deleted on %s due to Facebook data privacy rules."
+msgstr ""
+
+#: class/Pro/Platform_Data.php:354
+msgid "To fix your feeds, reconnect all accounts that were in use on the Settings page."
+msgstr ""
+
+#: class/sbr-functions.php:440
+#: class/sbr-functions.php:488
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: sbr-functions.php:447
+#: class/sbr-functions.php:447
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
 msgid "Support"
 msgstr ""
 
-#: sbr-functions.php:489
-msgid ""
-"<div class=\"sb-pro-upgradelink-bg\"></div><strong class=\"sb-pro-upgradelink"
-"\">Upgrade to Pro</strong>"
+#: class/sbr-functions.php:489
+msgid "<div class=\"sb-pro-upgradelink-bg\"></div><strong class=\"sb-pro-upgradelink\">Upgrade to Pro</strong>"
+msgstr ""
+
+#. translators: the plugin name.
+#: EDD_SL_Plugin_Updater.php:232
+msgid "There is a new version of %1$s available."
+msgstr ""
+
+#: EDD_SL_Plugin_Updater.php:238
+msgid "Contact your network administrator to install the update."
+msgstr ""
+
+#. translators: 1. opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate.
+#: EDD_SL_Plugin_Updater.php:243
+msgid "%1$sView version %2$s details%3$s."
+msgstr ""
+
+#: EDD_SL_Plugin_Updater.php:251
+msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
+msgstr ""
+
+#: EDD_SL_Plugin_Updater.php:262
+msgid "Update now."
+msgstr ""
+
+#: EDD_SL_Plugin_Updater.php:494
+msgid "You do not have permission to install plugin updates"
+msgstr ""
+
+#: EDD_SL_Plugin_Updater.php:494
+msgid "Error"
+msgstr ""
+
+#. translators: %s - link to a site.
+#: templates/email.php:82
+msgid "This is a courtesy email sent from the Smash Balloon Custom Facebook Feed plugin on your website to alert you when there is an issue with one of your Facebook feeds."
+msgstr ""
+
+#: templates/email.php:89
+msgid "Sent from %s"
+msgstr ""
+
+#: templates/email.php:93
+msgid "%sLog in and disable these emails%s"
+msgstr ""
+
+#: templates/frontend/pro/header.php:30
+msgid "Over"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Unsported Format"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Copied to Clipboard"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "You need to add an API key to fetch new reviews"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add API Key"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "You're using Reviews Feed Lite. To unlock more features consider"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "upgrading to Pro"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Preview updated successfully"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Feed saved succesfully"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Facebook reviews are only based upon a positive or negative recommendation"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Filter"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Search Reviews"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Show All"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Show Selected"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Provider"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "From"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "To"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Apply"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Filters Applied"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Cancel"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Preview"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Moderation Mode Started"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Weight"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "400 (Regular)"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Size"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Inherit"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Height"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Edit Stroke"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Thickness"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Edit Box Shadow"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Blur"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Spread"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Edit Corner Radius"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Radius"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Select another template"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Templates updated"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Update"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Changing a template will override your layout, header and button settings"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Change"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Changing a template might override your customizations"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "You can also skip this step, but you will need to add an API key later to keep the reviews updated."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "You have reached the maximum sources limit, Please enter a valid API key to retrieve new sources."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Are you using a local host? API keys may be required for all review retrieving."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Select Source Type"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add Source Details"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Your URL must contain \"/themes/\" or \"/plugins/\". Examples: <a href=\"#\">https://wordpress.org/plugins/instagram-feed/</a>, <a href=\"#\">https://wordpress.org/themes/twentytwentythree/</a>"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Unknown error occured!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Source Limit Exceeded. Please enter API Key."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Source Limit Exceeded."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "API Key Added"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Invalid API Key"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Invalid Location ID or URL"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Source added successfully"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "\"Elite\""
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "\"Plus\" and \"Elite\""
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "reviews are available for the"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "license tiers only, please upgrade your license on "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "in order to connect a "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "source."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add Sources"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "ADVANCED SOURCES"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "You have reached the allowed the number of sources for "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add an API Key for "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid " (Optional)"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "API key gives us permission to fetch data from "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid ". You only need to add this once. For any future "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid " accounts, we will use the same API key."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "The TripAdvisor API has a significant monthly cost. Your feeds will still update without entering an API key but you can choose to add your own."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "How to Create an API key."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Skip this step if you don't plan on purchasing your own API key."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "This helps us identify which page to fetch reviews from"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Find your source's"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "place ID here"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Showing"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Facebook Pages"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "connected to"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Skip"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Finish"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Next"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Connect with Facebook"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add Pages as Source"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Facebook Sources Added"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Select one or more sources you would like to add"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add New"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add another Source"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Save and Exit"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "API Key Updated"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add API Key for "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Currently the "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid " API does not allow us to update your feed without you creating an app and adding an API key."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Enter or Paste API Key"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Learn more about how to create and add an API Key here"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Embed Feed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add to Page"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add the unique shortcode to any page, post, or widget:"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Copy"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Or use the built in WordPress block or widget"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add to a Page"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add to a Widget"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Select Page"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Close Editor"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Are you Sure?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Are you sure you want to leave this page, all unsaved settings will be lost, please make sure to save before leaving."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Exit without Saving"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Help"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Embed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Save"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Page"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Group"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add a Source Manually"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Source Type"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Facebook Page or Group ID"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Enter ID"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Facebook Access Token"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Enter Token"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "There was a problem connecting this account. Please make sure your access token and ID are correct."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "API Response: Invalid OAuth access token - Cannot parse access token"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Source Added Successfully"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Something went wrong"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Docs"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Plugins"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "All Access Bundle"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Upgrade to the"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid " All Access Bundle"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid " to get all of our Pro Plugins"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Includes all Smash Balloon plugins for one low price: Instagram, Facebook, Twitter, YouTube and Social Wall"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "BONUS"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Lite users get"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "50% Off"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "automatically applied at checkout"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Display Reviews<br/>from Facebook"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Display Reviews<br/>from TripAdvisor"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Moderate your<br/>Review Feeds"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Display Images<br/>and Videos"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "One-click templates"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Advanced filtering"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Carousel layout"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Mobile design support"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Custom icons"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Pro support"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Get more features with Reviews Feed Pro"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Get reviews from more platforms, review moderation, carousel layouts, and much more!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Lite Plugin Users get 50% OFF (auto-applied at checkout)"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "And much more!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Hide Features"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Show Features"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Made with"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "by the Smash Balloon Team"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Bulk Actions"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Delete"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Feed Deleted"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Delete \""
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Delete Feeds?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "You are going to delete this feed. You will lose all the settings. Are you sure you want to continue?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Feed List Updated"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Items"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "of"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Shortcode"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Instances"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Actions"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Copy Shortcode"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Used in "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "place"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "places"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Edit"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Duplicate"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Feed Duplicated"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Create your feed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Connect your Google, Facebook, Yelp or Tripadvisor account and choose a feed type"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Customize your feed type"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Choose layouts, color schemes, filters and more"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Embed your feed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Easily add the feed anywhere on your website"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Looks like you have not added any source. Use “Add Source” to add a new one."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Add Source"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Select a Template"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Back"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Review Feed Pro by Smash Balloon"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Activate your plugin to get started"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Paste license key here"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Activate"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "License Activated!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Invalid License!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "License Dactivated!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Don’t have a license key?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Buy a License"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "After activating your plugin, you can..."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Collect New Reviews"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "New reviews and data related to the reviews for your business are collected from external sites. Your license key can be used to access this data using Smash Balloon's API site."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Recieve Critical Updates"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "With constant changes to WordPress and the APIs that your reviews are retrieved from, your plugin needs to stay up to date. Activating your license allows automatic updates from the Plugins page."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Receive Technical Support"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Although we pride ourselves on creating reliable, easy-to-use products our expert support team is here to help with any questions. Activating your license key is recommended to receive efficient support."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Amazing Support Team."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Having trouble using the plugin?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Contact our friendly support team."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Go to Support Form"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Create a feed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Dashboard"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Create a Review feed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Confirm"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Please your "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "License Key "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Your "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid " License is "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Active"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Inactive"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Expired"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Manage License"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Test Connection"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Connection successful"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Connection Error"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Upgrade"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Deactivate"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Delete "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "If you delete this source then new posts can no longer be retrieved for feeds using this source."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Source Deleted!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Select Feed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Export"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Original Text"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Custom text/translation"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Context"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "New Reviews collected twice daily."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "New Reviews collected daily."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Clear All Caches"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Cleared all Caches"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "You are using the Lite version of the plugin–no license needed. Enjoy! 🙂 To unlock more features, consider "
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Upgrading to Pro"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "As a valued user of our Lite plugin, you receive 50% OFF - automatically applied at checkout!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Install Pro"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Settings saved succesfully"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Save Changes"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Plugin Installed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Unknown Error"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Plugin Activated"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Plugin Deactivated"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "About Us"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "SmashBalloon Team"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "At Smash Balloon, we build software that helps you create beautiful responsive social media feeds for your website in minutes."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "We're on a mission to make it super simple to add social media feeds in WordPress. No more complicated setup steps, ugly iframe widgets, or negative page speed scores."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Our plugins aren't just easy to use, but completely customizable, reliable, and fast! Which is why over 1.6 million awesome users, just like you, choose to use them on their site."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Our Other Social Media Feed Plugins"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "We're more than just a Reviews plugin! Check out our other plugins and add more content to your site."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Facebook Plugin"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Install"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Installed"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Social Wall"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Combine feeds from all of our plugins into a single wall"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Plugins we recommend"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "What are they used for?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Solving an issue in your plugin might sometime require testing API access but with your setup. We do not want to expose your API keys over support messages and hence we use a temporary login link system to securely access it."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "What can a support executive access?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "A support team member can only access Smash Balloon plugin to make API requests. They can NOT access any other plugins, create posts or in any way modify your WordPress website."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Can I disable or delete the temporary login link?"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "The login link is auto-destroyed in 14 days. You can also manually delete it any time you want."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Temporary Login Links"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Dismiss"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Search Documentation"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Need more support? We're here to help."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Submit a Support Ticket"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Get Help in the WordPress.org Forum"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Our fast and friendly support team is always happy to help!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "System Info"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Collapse"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Expand"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Export Settings"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Share your plugin settings easily with Support"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Temporary Login"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Our team might require temporary login access with limited access to only our plugin to help you test your issues"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Create Temporary Login Link"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Temporary User Created"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Temporary Login link for support access created by you. This is auto-destructed 14 days after creation. To create a new link, please delete the old one."
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Link"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Expires in"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Temporary User Deleted"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Copy Link"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "TripAdvisor & Facebook Support"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Moderate review feeds"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Display images and videos"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "<span className=\"sb-reviews-extpp-lite-btn-texts\"> Lite Plugin Users get a 50% OFF <span className=\"sb-reviews-extpp-lite-btn-discount-applied\">auto-applied at checkout</span></span>"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Upsell Modal Icon"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "And get much more!"
+msgstr ""
+
+#: vendor/smashballoon/customizer/sb-common/sb-customizer/build/static/js/main.js:2
+msgid "Video Demo"
 msgstr ""

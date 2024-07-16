@@ -146,7 +146,6 @@ class FeedDisplay {
 	}
 
 	public function more_link( $post ) {
-
 		if ( ! $this->is_truncated_yelp_review( $post ) ) {
 			return '';
 		}
@@ -177,7 +176,7 @@ class FeedDisplay {
 	}
 
 	public function star_rating_display( $post, $settings ) {
-		$star_rating = intval( $this->parser->get_rating( $post ) );
+		$star_rating = intval( $this->parser->get_rating($post) );
 		$return = '';
 		for ($i = 0; $i < 5; $i++) {
 			$iconClass = $star_rating - $i < 1 ? ' sb-item-rating-icon-dimmed' : '';
@@ -400,5 +399,11 @@ class FeedDisplay {
 		$html = ob_get_contents();
 		ob_get_clean();
 		return $html;
+	}
+
+	public function get_header_reviews_number( $number )
+	{
+		$the_text = isset($this->translations['reviewsHeader']) && !$this->feed->is_init_wpml() ? $this->translations['reviewsHeader'] : __('Over %s Reviews', 'sb-customizer');
+		return !empty($number) ? str_replace('%s', $number, $the_text) : '';
 	}
 }

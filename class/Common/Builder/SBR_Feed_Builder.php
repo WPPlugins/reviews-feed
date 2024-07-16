@@ -78,6 +78,7 @@ class SBR_Feed_Builder extends Feed_Builder {
             'apiKeys' => get_option('sbr_apikeys', []),
             'apiKeyLimits' => get_option('sbr_apikeys_limit', []),
             'sourcesList' => $this->get_sources_list(),
+            'sourcesCount' => SBR_Sources::get_sources_count(),
             'providers' => Util::get_providers(),
             'pluginSettings' => sbr_recursive_parse_args(get_option('sbr_settings', []), sbr_plugin_settings_defaults()),
             'connectFBUrls' => sbr_get_fb_connection_urls(),
@@ -89,7 +90,9 @@ class SBR_Feed_Builder extends Feed_Builder {
             'upsellSidebarCards' => Util::sidebar_upsell_cards(),
             'adminNoticeContent' => apply_filters('sbr_admin_notices_filter', 1),
             'themeSupportsWidgets' => current_theme_supports( 'widgets' ),
+            'collectionsPageUrl' => admin_url('admin.php?page=sbr-collections'),
             'aboutPageUrl' => admin_url('admin.php?page=sbr-about'),
+            'builderUrl'           => admin_url( 'admin.php?page=sbr')
         ];
         if( isset( $_GET['manualsource'] ) && $_GET['manualsource'] == true){
 			$builder_data['manualSourcePopupInit'] = true;
@@ -126,42 +129,42 @@ class SBR_Feed_Builder extends Feed_Builder {
         return [
             [
                 'type' => 'default',
-				'title'=> __( 'Default', 'sb-customizer' ),
+				'title'=> __( 'Default', 'reviews-feed' ),
             ],
             [
                 'type' => 'simplecards',
-				'title'=> __( 'Simple Cards', 'sb-customizer' ),
+				'title'=> __( 'Simple Cards', 'reviews-feed' ),
                 'upsellModal' => 'templateModal',
             ],
             [
                 'type' => 'masonry',
-				'title'=> __( 'Masonry', 'sb-customizer' ),
+				'title'=> __( 'Masonry', 'reviews-feed' ),
                 'upsellModal' => 'templateModal',
             ],
             /*
             [
                 'type' => 'grid',
-				'title'=> __( 'Grid', 'sb-customizer' ),
+				'title'=> __( 'Grid', 'reviews-feed' ),
             ],
             */
             [
                 'type' => 'singlereview',
-				'title'=> __( 'Single Review', 'sb-customizer' ),
+				'title'=> __( 'Single Review', 'reviews-feed' ),
                 'upsellModal' => 'templateModal',
             ],
             [
                 'type' => 'showcasecarousel',
-				'title'=> __( 'Showcase Carousel', 'sb-customizer' ),
+				'title'=> __( 'Showcase Carousel', 'reviews-feed' ),
                 'upsellModal' => 'templateModal',
             ],
             [
                 'type' => 'carousel',
-				'title'=> __( 'Carousel', 'sb-customizer' ),
+				'title'=> __( 'Carousel', 'reviews-feed' ),
                 'upsellModal' => 'templateModal',
             ],
             [
                 'type' => 'gridcarousel',
-				'title'=> __( 'Grid Carousel', 'sb-customizer' ),
+				'title'=> __( 'Grid Carousel', 'reviews-feed' ),
                 'upsellModal' => 'templateModal',
             ]
         ];
