@@ -3,7 +3,7 @@ Contributors: smashballoon, craig-at-smash-balloon, am, smub
 Tags: google reviews, reviews widget, trustpilot, tripadvisor, testimonials
 Requires at least: 4.1
 Tested up to: 7.1
-Stable tag: 2.17.0
+Stable tag: 2.18.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -179,6 +179,17 @@ Only if you switch on Usage Tracking under Settings → Advanced. It's off by de
 10. Your reviews look right on every screen, desktop and phone.
 
 == Changelog ==
+= 2.18.0 =
+* New: The Embed Feed window has a "Create Page and Go" option. It creates a new page and opens it in the block editor with your feed already added.
+* Fix: "Add and Go to Page" in the Embed Feed window now opens the block editor with your feed already added, instead of an empty page. The page's existing content stays.
+* Fix: When Yelp stops accepting your own Yelp API key because its free trial ended or the key was revoked, the feed now tells you what to fix instead of showing "reviewsError".
+* Fix: After you add a Google API key to a source that started without one, your feed now fills in the reviews between your first import and Google's latest 5, instead of skipping them.
+* Fix: Saving a feed with no changes no longer shows "Error saving Feed".
+* Fix: If you open the editor for a feed that was deleted, it now tells you the feed no longer exists, instead of Save and Embed doing nothing.
+* Tweak: The Embed Feed window is updated, with page and post search. On WordPress versions older than 5.8, Embed shows the feed shortcode to add to a page instead.
+* Tweak: Add Source on the free plan now explains that it fetches up to your 10 latest reviews, and that an API key or an upgrade keeps adding new reviews as they come in.
+* Tweak: If you had turned on usage tracking before, Data Sharing stays on after you update, so you don't have to opt in again. Sites that never opted in stay off and are asked.
+
 = 2.17.0 =
 * New: If a review platform has trouble sending reviews, your feeds keep showing the reviews already saved, and visitors don't see an error or an empty reviews box. The source is retried in the background, a little later after each failed try.
 * New: The All Feeds page now names the sources that need your attention.
